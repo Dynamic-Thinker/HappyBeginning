@@ -8,9 +8,18 @@ export function useSectionScroll() {
   useEffect(() => {
     // Array of section selectors to snap between
     const getSectionOffsets = () => {
-      const selectors = ['#hero', '#menu', '#featured', '#about', '#gallery', '#contact']
+      const selectors = [
+        '#hero',
+        '#menu-desserts',
+        '#menu-shakes',
+        '#menu-specials',
+        '#featured',
+        '#about',
+        '#gallery',
+        '#contact',
+      ]
       const offsets: { id: string; top: number; bottom: number; height: number }[] = []
-      
+
       for (const sel of selectors) {
         const el = document.querySelector(sel) as HTMLElement | null
         if (el) {
@@ -32,8 +41,8 @@ export function useSectionScroll() {
       // Fast/continuous scroll or touchpad flick -> allow normal continuous smooth scroll
       if (timeSinceLast < 180) {
         accumulatedDeltaRef.current += Math.abs(e.deltaY)
-        if (accumulatedDeltaRef.current > 400) {
-          // Continuous long scroll: do not snap, let user glide
+        if (accumulatedDeltaRef.current > 350) {
+          // Continuous long scroll: do not snap, let user glide freely
           return
         }
       } else {
@@ -42,7 +51,7 @@ export function useSectionScroll() {
       }
 
       // Check if this is a distinct single deliberate wheel gesture
-      if (Math.abs(e.deltaY) < 35 || isScrollingRef.current) {
+      if (Math.abs(e.deltaY) < 30 || isScrollingRef.current) {
         return
       }
 
@@ -50,25 +59,25 @@ export function useSectionScroll() {
       const vh = window.innerHeight
       const sections = getSectionOffsets()
 
-      // Find current section
+      // Find current active section
       const currentSec = sections.find(
-        (s) => currentScrollY >= s.top - 100 && currentScrollY < s.bottom - 100
+        (s) => currentScrollY >= s.top - 80 && currentScrollY < s.bottom - 80
       )
 
       if (!currentSec) return
 
-      // If the section is taller than screen and user is in the middle of it, let them scroll normally
+      // If the section is taller than screen and user is in the middle of it, let them scroll naturally
       const distFromSecTop = currentScrollY - currentSec.top
       const distFromSecBottom = currentSec.bottom - (currentScrollY + vh)
 
       if (e.deltaY > 0) {
         // Scrolling DOWN
-        if (currentSec.height > vh * 1.2 && distFromSecBottom > 150) {
-          // Still content inside this section to read, scroll normally
+        if (currentSec.height > vh * 1.15 && distFromSecBottom > 120) {
+          // Still content inside this slide, scroll normally
           return
         }
 
-        // Snap to next section
+        // Advance 1 slide
         const nextIndex = sections.findIndex((s) => s.id === currentSec.id) + 1
         if (nextIndex < sections.length) {
           e.preventDefault()
@@ -79,16 +88,16 @@ export function useSectionScroll() {
           })
           setTimeout(() => {
             isScrollingRef.current = false
-          }, 850)
+          }, 800)
         }
       } else if (e.deltaY < 0) {
         // Scrolling UP
-        if (currentSec.height > vh * 1.2 && distFromSecTop > 150) {
-          // Still content above in this section, scroll normally
+        if (currentSec.height > vh * 1.15 && distFromSecTop > 120) {
+          // Still content above in this slide, scroll normally
           return
         }
 
-        // Snap to previous section
+        // Advance 1 slide up
         const prevIndex = sections.findIndex((s) => s.id === currentSec.id) - 1
         if (prevIndex >= 0) {
           e.preventDefault()
@@ -99,7 +108,7 @@ export function useSectionScroll() {
           })
           setTimeout(() => {
             isScrollingRef.current = false
-          }, 850)
+          }, 800)
         }
       }
     }

@@ -28,15 +28,15 @@ export default function FeaturedItems() {
             <Sparkles size={14} />
             <span>Highlights</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl font-bold" style={{ color: 'var(--color-text)', fontFamily: 'Playfair Display, serif' }}>
+          <h2 className="text-4xl sm:text-5xl font-black text-[#015de4] dark:text-[#3b82f6]" style={{ fontFamily: 'Playfair Display, serif' }}>
             Our Signature Collection
           </h2>
-          <p className="mt-3 text-sm sm:text-base opacity-75 max-w-xl mx-auto" style={{ color: 'var(--color-text)' }}>
+          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto font-light">
             The icons that made Happy Beginning famous across the city.
           </p>
         </div>
 
-        {/* Grid */}
+        {/* Grid - Cobalt & White Aesthetic, ZERO black shades in Light Mode */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {FEATURED.map((item, i) => (
             <motion.div
@@ -45,9 +45,8 @@ export default function FeaturedItems() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative h-88 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer group"
+              className="relative h-92 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer group border border-blue-100 dark:border-blue-900/40"
             >
-              {/* Full-bleed image (NO HB BADGE OVERLAY) */}
               <img
                 src={item.image}
                 alt={item.name}
@@ -56,22 +55,23 @@ export default function FeaturedItems() {
                   (e.target as HTMLImageElement).src = '/images/gallery-1.jpg'
                 }}
               />
-              {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+
+              {/* Cobalt Feel Laban Gradient Overlay (NOT black) */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#015de4]/90 via-[#015de4]/35 to-transparent" />
               
               {/* Category Badge label */}
               {item.badge && (
-                <div className="absolute top-5 left-5 bg-white/95 dark:bg-gray-900/90 text-[#015de4] dark:text-[#3b82f6] text-xs font-bold tracking-wider px-3.5 py-1.5 rounded-full shadow-md backdrop-blur-sm">
+                <div className="absolute top-5 left-5 bg-white text-[#015de4] text-xs font-extrabold tracking-wider px-4 py-1.5 rounded-full shadow-md">
                   {item.badge}
                 </div>
               )}
 
               {/* Content */}
               <div className="absolute bottom-0 left-0 right-0 p-7 text-white">
-                <h3 className="text-2xl font-bold mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+                <h3 className="text-2xl font-black mb-2 leading-tight" style={{ fontFamily: 'Playfair Display, serif' }}>
                   {item.name}
                 </h3>
-                <p className="text-xs sm:text-sm text-white/80 leading-relaxed font-light">
+                <p className="text-xs sm:text-sm text-blue-50 font-light leading-relaxed">
                   {item.description}
                 </p>
               </div>

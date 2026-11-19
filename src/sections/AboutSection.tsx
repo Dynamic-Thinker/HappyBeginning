@@ -1,4 +1,43 @@
-import { motion } from 'framer-motion'
+import { useEffect, useState, useRef } from 'react'
+import { motion, useInView } from 'framer-motion'
+import { Sparkles } from 'lucide-react'
+
+function AnimatedCounter({ target, suffix = '', duration = 2000 }: { target: number; suffix?: string; duration?: number }) {
+  const [count, setCount] = useState(1)
+  const ref = useRef<HTMLDivElement>(null)
+  const isInView = useInView(ref, { once: true, margin: '-50px' })
+
+  useEffect(() => {
+    if (!isInView) return
+
+    let startTimestamp: number | null = null
+    const startValue = 1
+
+    const step = (timestamp: number) => {
+      if (!startTimestamp) startTimestamp = timestamp
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1)
+      // Ease out cubic
+      const easedProgress = 1 - Math.pow(1 - progress, 3)
+      const current = Math.floor(startValue + (target - startValue) * easedProgress)
+      setCount(current)
+
+      if (progress < 1) {
+        requestAnimationFrame(step)
+      } else {
+        setCount(target)
+      }
+    }
+
+    requestAnimationFrame(step)
+  }, [isInView, target, duration])
+
+  return (
+    <div ref={ref} className="text-3xl sm:text-4xl font-extrabold text-[#015de4] dark:text-[#3b82f6]" style={{ fontFamily: 'Playfair Display, serif' }}>
+      {count.toLocaleString()}
+      {suffix}
+    </div>
+  )
+}
 
 const textVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -21,29 +60,26 @@ export default function AboutSection() {
   ]
 
   return (
-    <section id="about" className="py-20" style={{ backgroundColor: 'var(--color-bg)' }}>
+    <section id="about" className="py-24 relative" style={{ backgroundColor: 'var(--color-bg)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          {/* Left: text */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left: Brand Story Copy */}
           <div className="order-2 md:order-1">
-            <motion.span
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="text-[#015de4] text-sm font-semibold tracking-widest uppercase"
-            >
-              Our Story
-            </motion.span>
+            <div className="inline-flex items-center gap-1.5 text-[#015de4] dark:text-[#3b82f6] text-xs font-bold tracking-widest uppercase mb-2">
+              <Sparkles size={14} />
+              <span>Our Heritage</span>
+            </div>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl sm:text-5xl font-bold mt-2 mb-8"
-              style={{ color: 'var(--color-text)' }}
+              className="text-4xl sm:text-5xl font-black mt-2 mb-8 text-[#015de4] dark:text-[#3b82f6]"
+              style={{ fontFamily: 'Playfair Display, serif' }}
             >
               Sweet Beginnings,<br />Lasting Memories
             </motion.h2>
+            
             <div className="space-y-1">
               {lines.map((line, i) =>
                 line === '' ? (
@@ -56,48 +92,57 @@ export default function AboutSection() {
                     whileInView="visible"
                     viewport={{ once: true }}
                     variants={textVariants}
-                    className="text-lg leading-relaxed opacity-80"
-                    style={{ color: 'var(--color-text)' }}
+                    className="text-lg leading-relaxed text-slate-700 dark:text-slate-300 font-light"
                   >
                     {line}
                   </motion.p>
                 )
               )}
             </div>
+
+            {/* Smooth Animated Counters */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.8 }}
-              className="mt-8 flex gap-10"
+              transition={{ duration: 0.6, delay: 0.6 }}
+              className="mt-12 flex gap-8 sm:gap-12 pt-8 border-t border-blue-100 dark:border-blue-900/40"
             >
-              {[['2024', 'Founded'], ['5000+', 'Happy Guests'], ['50+', 'Menu Items']].map(([num, label]) => (
-                <div key={label} className="text-center">
-                  <div className="text-3xl font-bold text-[#015de4]" style={{ fontFamily: 'Playfair Display, serif' }}>
-                    {num}
-                  </div>
-                  <div className="text-sm mt-1 opacity-60" style={{ color: 'var(--color-text)' }}>
-                    {label}
-                  </div>
+              <div className="text-left">
+                <AnimatedCounter target={5000} suffix="+" duration={2200} />
+                <div className="text-xs uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1">
+                  Happy Guests
                 </div>
-              ))}
+              </div>
+              <div className="text-left">
+                <AnimatedCounter target={2024} duration={1800} />
+                <div className="text-xs uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1">
+                  Founded
+                </div>
+              </div>
+              <div className="text-left">
+                <AnimatedCounter target={50} suffix="+" duration={1600} />
+                <div className="text-xs uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1">
+                  Artisan Recipes
+                </div>
+              </div>
             </motion.div>
           </div>
 
-          {/* Right: image */}
+          {/* Right: Kitchen Photo with Clean White / Blue Styling */}
           <div className="order-1 md:order-2 flex justify-center">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, rotate: -1 }}
-              whileInView={{ opacity: 1, scale: 1, rotate: 2 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="relative"
             >
-              <div className="absolute inset-0 rounded-3xl bg-[#015de4] translate-x-4 translate-y-4" />
+              <div className="absolute inset-0 rounded-3xl bg-[#015de4] translate-x-3 translate-y-3 shadow-xl opacity-20 dark:opacity-40" />
               <img
                 src="/images/about.jpg"
-                alt="Happy Beginning kitchen"
-                className="relative w-full max-w-sm rounded-3xl object-cover shadow-2xl"
+                alt="Happy Beginning artisan kitchen"
+                className="relative w-full max-w-md rounded-3xl object-cover shadow-2xl border-4 border-white dark:border-gray-800"
                 style={{ aspectRatio: '4/5' }}
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/images/gallery-1.jpg'

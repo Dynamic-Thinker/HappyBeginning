@@ -10,7 +10,7 @@ interface NavbarProps {
 }
 
 const NAV_LINKS_LEFT = [
-  { label: 'Menu', href: '#menu' },
+  { label: 'Menu', href: '#menu-desserts' },
   { label: 'Our Story', href: '#about' },
 ]
 
@@ -25,8 +25,7 @@ export default function Navbar({ scrollY }: NavbarProps) {
 
   useEffect(() => {
     const unsubscribe = scrollY.on('change', (val) => {
-      // Switch when scrolled past the top hero trigger
-      setIsScrolled(val > 80)
+      setIsScrolled(val > 40)
     })
     return unsubscribe
   }, [scrollY])
@@ -43,52 +42,42 @@ export default function Navbar({ scrollY }: NavbarProps) {
         className={clsx(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
           isScrolled
-            ? 'bg-white/95 dark:bg-[#0a0f1e]/95 backdrop-blur-md shadow-md border-b border-blue-100/60 dark:border-blue-900/30 py-3'
-            : 'bg-transparent py-5'
+            ? 'bg-white shadow-md border-b border-blue-100 py-3.5 dark:bg-[#0a0f1e] dark:border-blue-900/40'
+            : 'bg-white/80 backdrop-blur-md border-b border-blue-50 py-4.5 dark:bg-[#0a0f1e]/80'
         )}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* True 3-Column Grid for exact center alignment */}
-          <div className="grid grid-cols-2 md:grid-cols-3 items-center">
+        <div className="w-full px-6 sm:px-10 lg:px-14">
+          {/* True 3-Part Layout: Left links at left end, Brand centered, Right links at right end */}
+          <div className="flex items-center justify-between">
             
-            {/* Left Column: Navigation links */}
-            <div className="hidden md:flex items-center gap-8">
+            {/* Left End: Menu, Our Story */}
+            <div className="hidden md:flex items-center gap-8 w-1/3 justify-start">
               {NAV_LINKS_LEFT.map((link) => (
                 <button
                   key={link.href}
                   onClick={() => handleNav(link.href)}
-                  className={clsx(
-                    'text-sm font-semibold tracking-wide transition-colors duration-200 cursor-pointer',
-                    isScrolled
-                      ? 'text-[#1e293b] dark:text-gray-200 hover:text-[#015de4] dark:hover:text-[#3b82f6]'
-                      : 'text-white/90 hover:text-white drop-shadow-sm'
-                  )}
+                  className="text-sm font-black tracking-wide transition-colors duration-200 cursor-pointer text-[#015de4] hover:text-[#013ec4] dark:text-blue-300 dark:hover:text-white"
                 >
                   {link.label}
                 </button>
               ))}
             </div>
 
-            {/* Center Column: Brand Title (Always geometrically centered) */}
-            <div className="flex justify-start md:justify-center">
+            {/* Center: Happy Beginning Brand Title (Always geometrically centered) */}
+            <div className="flex justify-center flex-1 md:w-1/3">
               <a
                 href="#"
                 onClick={(e) => {
                   e.preventDefault()
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                 }}
-                className="flex items-center gap-2 group cursor-pointer"
+                className="flex items-center gap-2.5 group cursor-pointer"
               >
                 <div className="w-8 h-8 rounded-full bg-[#015de4] flex items-center justify-center text-white text-xs font-black shadow-md group-hover:scale-105 transition-transform">
                   HB
                 </div>
                 <span
-                  className={clsx(
-                    'text-xl sm:text-2xl font-extrabold tracking-tight transition-colors duration-200',
-                    isScrolled
-                      ? 'text-[#015de4] dark:text-[#3b82f6]'
-                      : 'text-white drop-shadow-md'
-                  )}
+                  className="text-xl sm:text-2xl font-black tracking-tight text-[#015de4] dark:text-[#3b82f6]"
                   style={{ fontFamily: 'Playfair Display, serif' }}
                 >
                   Happy Beginning
@@ -96,19 +85,14 @@ export default function Navbar({ scrollY }: NavbarProps) {
               </a>
             </div>
 
-            {/* Right Column: Links, Theme Toggle & CTA */}
-            <div className="flex items-center justify-end gap-5">
+            {/* Right End: Gallery, Contact, Theme Toggle & ORDER NOW */}
+            <div className="flex items-center justify-end gap-6 w-1/3">
               <div className="hidden md:flex items-center gap-7">
                 {NAV_LINKS_RIGHT.map((link) => (
                   <button
                     key={link.href}
                     onClick={() => handleNav(link.href)}
-                    className={clsx(
-                      'text-sm font-semibold tracking-wide transition-colors duration-200 cursor-pointer',
-                      isScrolled
-                        ? 'text-[#1e293b] dark:text-gray-200 hover:text-[#015de4] dark:hover:text-[#3b82f6]'
-                        : 'text-white/90 hover:text-white drop-shadow-sm'
-                    )}
+                    className="text-sm font-black tracking-wide transition-colors duration-200 cursor-pointer text-[#015de4] hover:text-[#013ec4] dark:text-blue-300 dark:hover:text-white"
                   >
                     {link.label}
                   </button>
@@ -118,21 +102,18 @@ export default function Navbar({ scrollY }: NavbarProps) {
               {/* Theme Switcher */}
               <ThemeToggle />
 
-              {/* Order Now CTA */}
+              {/* ORDER NOW CTA Button */}
               <button
-                onClick={() => handleNav('#menu')}
-                className="hidden sm:inline-flex items-center justify-center bg-[#015de4] hover:bg-[#013ec4] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg hover:scale-105 cursor-pointer"
+                onClick={() => handleNav('#menu-desserts')}
+                className="hidden sm:inline-flex items-center justify-center bg-[#015de4] hover:bg-[#013ec4] text-white text-xs font-black uppercase tracking-wider px-5 py-2.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
               >
-                Order Now
+                ORDER NOW
               </button>
 
-              {/* Mobile menu trigger */}
+              {/* Mobile hamburger trigger */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className={clsx(
-                  'md:hidden p-2 rounded-lg transition-colors cursor-pointer',
-                  isScrolled ? 'text-[#1e293b] dark:text-white' : 'text-white'
-                )}
+                className="md:hidden p-2 rounded-lg text-[#015de4] dark:text-white cursor-pointer"
                 aria-label="Toggle Menu"
               >
                 {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -150,22 +131,22 @@ export default function Navbar({ scrollY }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-16 z-40 bg-white/98 dark:bg-[#0a0f1e]/98 backdrop-blur-xl border-b border-blue-100 dark:border-blue-900 shadow-2xl p-6 md:hidden flex flex-col gap-4"
+            className="fixed inset-x-0 top-16 z-40 bg-white dark:bg-[#0a0f1e] border-b border-blue-100 dark:border-blue-900 shadow-2xl p-6 md:hidden flex flex-col gap-4"
           >
             {[...NAV_LINKS_LEFT, ...NAV_LINKS_RIGHT].map((link) => (
               <button
                 key={link.href}
                 onClick={() => handleNav(link.href)}
-                className="text-left text-base font-bold text-[#1e293b] dark:text-gray-100 hover:text-[#015de4] py-2 border-b border-gray-100 dark:border-gray-800"
+                className="text-left text-base font-bold text-[#015de4] dark:text-gray-100 hover:text-[#013ec4] py-2 border-b border-blue-50 dark:border-gray-800"
               >
                 {link.label}
               </button>
             ))}
             <button
-              onClick={() => handleNav('#menu')}
+              onClick={() => handleNav('#menu-desserts')}
               className="w-full bg-[#015de4] text-white font-bold text-center py-3 rounded-full mt-2"
             >
-              Explore Full Menu
+              ORDER NOW
             </button>
           </motion.div>
         )}

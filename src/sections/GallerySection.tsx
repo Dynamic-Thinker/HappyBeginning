@@ -22,7 +22,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
 
 export default function GallerySection() {
   return (
-    <section id="gallery" className="py-24" style={{ backgroundColor: 'var(--color-surface)' }}>
+    <section id="gallery" className="py-24 relative" style={{ backgroundColor: 'var(--color-bg)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -31,20 +31,19 @@ export default function GallerySection() {
             <span>Visual Feast</span>
           </div>
           <h2
-            className="text-4xl sm:text-5xl font-bold mt-2 mb-4"
-            style={{ color: 'var(--color-text)', fontFamily: 'Playfair Display, serif' }}
+            className="text-4xl sm:text-5xl font-black mt-2 mb-4 text-[#015de4] dark:text-[#3b82f6]"
+            style={{ fontFamily: 'Playfair Display, serif' }}
           >
             A Feast for the Eyes
           </h2>
           <p
-            className="text-base sm:text-lg opacity-75"
-            style={{ color: 'var(--color-text)' }}
+            className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-light"
           >
             Explore our handcrafted moments of sweetness, freshly served every single day.
           </p>
         </div>
 
-        {/* Mosaic Grid (NO HB LOGO WATERMARKS) */}
+        {/* Mosaic Grid - Pure White Card Banners, ZERO dark/black shades */}
         <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           {GALLERY_ITEMS.map((item, index) => (
             <motion.div
@@ -53,26 +52,28 @@ export default function GallerySection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.08 }}
-              className={`relative group rounded-3xl overflow-hidden shadow-md cursor-pointer h-72 sm:h-80 ${item.span || ''}`}
+              className={`relative group rounded-3xl overflow-hidden shadow-md hover:shadow-2xl cursor-pointer h-72 sm:h-84 border-2 border-blue-100 dark:border-blue-900/40 flex flex-col justify-end ${item.span || ''}`}
             >
               <img
                 src={item.image}
                 alt={item.title}
-                className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/images/gallery-1.jpg'
                 }}
               />
 
-              {/* Gradient & hover overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                <span className="text-[#00aaff] text-xs font-semibold uppercase tracking-wider mb-1">
+              {/* Pure White Elegant Banner with Cobalt Blue Typography */}
+              <div className="relative z-10 m-3 sm:m-4 p-4 rounded-2xl bg-white shadow-xl border-2 border-blue-100 dark:bg-[#111827] dark:border-blue-900 transition-all duration-300 group-hover:border-[#015de4]">
+                <span className="text-[#015de4] dark:text-[#3b82f6] text-[10px] sm:text-xs font-bold uppercase tracking-wider block mb-0.5">
                   {item.category}
                 </span>
-                <h3 className="text-white font-bold text-xl" style={{ fontFamily: 'Playfair Display, serif' }}>
+                <h3
+                  className="text-[#015de4] dark:text-white font-black text-base sm:text-lg leading-tight"
+                  style={{ fontFamily: 'Playfair Display, serif' }}
+                >
                   {item.title}
                 </h3>
-                <span className="text-white/80 text-xs mt-1">Happy Beginning Crafted</span>
               </div>
             </motion.div>
           ))}
