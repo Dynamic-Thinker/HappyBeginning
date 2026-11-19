@@ -1,9 +1,20 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, Sparkles } from 'lucide-react'
+import { useState, useRef, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, Sparkles, ChevronDown, Check } from 'lucide-react'
+
+const INQUIRY_OPTIONS = [
+  { value: 'Table Reservation', label: 'Table Reservation' },
+  { value: 'Celebration & Cake Order', label: 'Celebration & Custom Cake' },
+  { value: 'Bulk Desserts & Catering', label: 'Party & Event Catering' },
+  { value: 'Franchise Opportunity', label: 'Franchise Inquiry' },
+  { value: 'Chef Workshop', label: 'Artisan Workshop' },
+]
 
 export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false)
+  const [dropdownOpen, setDropdownOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -11,6 +22,17 @@ export default function ContactSection() {
     category: 'Table Reservation',
     message: '',
   })
+
+  // Close custom dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -227,20 +249,65 @@ export default function ContactSection() {
                     />
                   </div>
 
-                  <div>
+                  <div className="relative" ref={dropdownRef}>
                     <label className="block text-xs font-black uppercase tracking-wider mb-2 text-[#015de4] dark:text-[#3b82f6]">
                       Inquiry Type
                     </label>
-                    <select
-                      value={formData.category}
-                      onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-2xl border-2 border-blue-200 bg-white text-slate-900 font-semibold focus:outline-none focus:border-[#015de4] dark:bg-gray-800 dark:border-gray-700 dark:text-white transition-all text-sm shadow-sm cursor-pointer"
+                    <button
+                      type="button"
+                      onClick={() => setDropdownOpen(!dropdownOpen)}
+                      className="w-full px-4 py-3.5 rounded-2xl border-2 border-blue-200 bg-white text-slate-900 font-semibold focus:outline-none focus:border-[#015de4] dark:bg-gray-800 dark:border-gray-700 dark:text-white transition-all text-sm shadow-sm flex items-center justify-between cursor-pointer"
+                      aria-haspopup="listbox"
+                      aria-expanded={dropdownOpen}
                     >
-                      <option value="Table Reservation">Table Reservation</option>
-                      <option value="Celebration & Cake Order">Celebration &amp; Custom Cake</option>
-                      <option value="Bulk Desserts & Catering">Party &amp; Event Catering</option>
-                      <option value="Franchise Opportunity">Franchise Inquiry</option>
-                    </select>
+                      <span className="truncate">
+                        {INQUIRY_OPTIONS.find(o => o.value === formData.category)?.label || formData.category}
+                      </span>
+                      <ChevronDown
+                        size={18}
+                        className={`text-[#015de4] dark:text-blue-400 transition-transform duration-200 shrink-0 ${
+                          dropdownOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+
+                    <input type="hidden" name="category" value={formData.category} />
+
+                    <AnimatePresence>
+                      {dropdownOpen && (
+                        <motion.ul
+                          initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                          transition={{ duration: 0.15 }}
+                          className="absolute z-50 left-0 right-0 mt-2 p-1.5 rounded-2xl bg-white dark:bg-gray-900 border-2 border-blue-100 dark:border-blue-900 shadow-2xl overflow-hidden list-none"
+                          role="listbox"
+                        >
+                          {INQUIRY_OPTIONS.map((opt) => {
+                            const isSelected = formData.category === opt.value
+                            return (
+                              <li
+                                key={opt.value}
+                                role="option"
+                                aria-selected={isSelected}
+                                onClick={() => {
+                                  setFormData({ ...formData, category: opt.value })
+                                  setDropdownOpen(false)
+                                }}
+                                className={`px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between cursor-pointer transition-colors duration-150 ${
+                                  isSelected
+                                    ? 'bg-[#015de4] text-white shadow-sm'
+                                    : 'text-slate-800 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-[#015de4] dark:hover:text-blue-300'
+                                }`}
+                              >
+                                <span>{opt.label}</span>
+                                {isSelected && <Check size={16} className="text-white shrink-0" />}
+                              </li>
+                            )
+                          })}
+                        </motion.ul>
+                      )}
+                    </AnimatePresence>
                   </div>
                 </div>
 

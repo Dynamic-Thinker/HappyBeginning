@@ -80,12 +80,12 @@ export default function CategorySection({ id, title, subtitle, items }: Category
                   {item.description}
                 </p>
                 <div className="flex items-center justify-between pt-4 border-t border-blue-50 dark:border-gray-800">
-                  <span
-                    className="text-[#015de4] dark:text-[#3b82f6] text-2xl font-black"
-                    style={{ fontFamily: 'Playfair Display, serif' }}
-                  >
-                    {item.price}
-                  </span>
+                  <div className="flex items-baseline gap-0.5 text-[#015de4] dark:text-[#3b82f6]">
+                    <span className="font-sans font-bold text-base">₹</span>
+                    <span className="font-sans font-black text-2xl tracking-tight">
+                      {item.price.replace('₹', '')}
+                    </span>
+                  </div>
                   <button
                     onClick={() => alert(`Added ${item.name} to order!`)}
                     className="bg-[#015de4] hover:bg-[#013ec4] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full transition-all shadow-md hover:shadow-lg active:scale-95 cursor-pointer"

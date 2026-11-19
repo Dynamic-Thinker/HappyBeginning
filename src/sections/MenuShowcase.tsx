@@ -16,7 +16,7 @@ interface MenuItem {
 
 const MENU_ITEMS: MenuItem[] = [
   // Desserts
-  { id: 'creme-brulee', name: 'Crème Brûlée', description: 'Classic French vanilla custard with an artisan blowtorched caramel crust', price: '₹299', category: 'Desserts', image: '/images/creme-brulee.jpg' },
+  { id: 'creme-brulee', name: 'Creme Brulee', description: 'Classic French vanilla custard with an artisan blowtorched caramel crust', price: '₹299', category: 'Desserts', image: '/images/creme-brulee.jpg' },
   { id: 'mango-sticky', name: 'Mango Sticky Rice', description: 'Warm coconut-infused sweet sticky rice with fresh Alphonso mango slices', price: '₹249', category: 'Desserts', image: '/images/mango-sticky.jpg' },
   { id: 'lava-cake', name: 'Chocolate Lava Cake', description: 'Decadent dark chocolate molten center served with rich cream and cocoa nibs', price: '₹319', category: 'Desserts', image: '/images/lava-cake.jpg' },
   { id: 'tiramisu', name: 'Tiramisu Cup', description: 'Espresso-dipped Italian savoiardi layered with whipped mascarpone cream', price: '₹279', category: 'Desserts', image: '/images/tiramisu.jpg' },
@@ -31,7 +31,7 @@ const MENU_ITEMS: MenuItem[] = [
   
   // Specials
   { id: 'waffle', name: 'Belgian Berry Waffle', description: 'Crispy deep-pocket waffle loaded with organic berries and pure maple syrup', price: '₹349', category: 'Specials', image: '/images/waffle.jpg' },
-  { id: 'crepe', name: 'Berry Suzette Crepe', description: 'Delicate French folded crêpes filled with warm berries and dusted with sugar', price: '₹299', category: 'Specials', image: '/images/berry-crepe.jpg' },
+  { id: 'crepe', name: 'Berry Suzette Crepe', description: 'Delicate French folded crepes filled with warm berries and dusted with sugar', price: '₹299', category: 'Specials', image: '/images/berry-crepe.jpg' },
   { id: 'kunafa', name: 'Royal Cheese Kunafa', description: 'Golden spun pastry with gooey melted sweet cheese and crushed green pistachio', price: '₹279', category: 'Specials', image: '/images/pistachio-kunafa.jpg' },
   { id: 'cheesecake', name: 'New York Cheesecake Jar', description: 'Silky smooth baked cream cheese over a spiced buttery graham crust', price: '₹259', category: 'Specials', image: '/images/cheesecake.jpg' },
   { id: 'choco-lava-waffle', name: 'Choco Lava Waffle', description: 'Warm toasted waffle drenched in hot Belgian chocolate ganache and pearls', price: '₹379', category: 'Specials', image: '/images/choco-waffle.jpg' },

@@ -2,6 +2,12 @@ import { useEffect, useRef } from 'react'
 import { useMotionValue } from 'framer-motion'
 import Lenis from 'lenis'
 
+let globalLenis: Lenis | null = null
+
+export function getLenis(): Lenis | null {
+  return globalLenis
+}
+
 export function useLenis() {
   const scrollY = useMotionValue(0)
   const lenisRef = useRef<Lenis | null>(null)
@@ -10,9 +16,11 @@ export function useLenis() {
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
     })
 
     lenisRef.current = lenis
+    globalLenis = lenis
 
     function raf(time: number) {
       lenis.raf(time)
@@ -28,6 +36,7 @@ export function useLenis() {
     return () => {
       cancelAnimationFrame(rafId)
       lenis.destroy()
+      globalLenis = null
     }
   }, [scrollY])
 

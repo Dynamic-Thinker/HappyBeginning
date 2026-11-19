@@ -1,23 +1,49 @@
+import { useEffect } from 'react'
 import { useTheme } from './hooks/useTheme'
-import { useLenis } from './hooks/useLenis'
-import { useSectionScroll } from './hooks/useSectionScroll'
+import { useLenis, getLenis } from './hooks/useLenis'
 import Navbar from './components/Navbar'
-import HeroSection from './sections/HeroSection'
 import Marquee from './components/Marquee'
-import CategorySection from './sections/CategorySection'
+import MenuStackSection from './sections/MenuStackSection'
 import FeaturedItems from './sections/FeaturedItems'
 import AboutSection from './sections/AboutSection'
 import GallerySection from './sections/GallerySection'
 import ContactSection from './sections/ContactSection'
 import Footer from './components/Footer'
 import MascotWidget from './components/Mascot'
-import ZoomStackSection from './components/ZoomStackSection'
-import { DESSERT_ITEMS, SHAKE_ITEMS, SPECIAL_ITEMS } from './data/menuData'
 
 export default function App() {
   const { theme } = useTheme()
   const scrollY = useLenis()
-  useSectionScroll()
+
+  // Transition from Highlights (#featured) up to Menu Stack (Slide 3: Specials)
+  useEffect(() => {
+    let isTransitioning = false
+
+    const handleWheel = (e: WheelEvent) => {
+      if (isTransitioning) return
+      const featuredEl = document.querySelector('#featured') as HTMLElement | null
+      if (!featuredEl) return
+
+      // If user is at or above the top of #featured and scrolls UP:
+      if (e.deltaY < 0 && window.scrollY <= featuredEl.offsetTop + 40 && window.scrollY > 0) {
+        isTransitioning = true
+        // Set Slide 3 (Specials) active in the menu stack
+        window.dispatchEvent(new CustomEvent('app:go-slide', { detail: { index: 3 } }))
+        const lenis = getLenis()
+        if (lenis) {
+          lenis.scrollTo(0, { duration: 0.8 })
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
+        setTimeout(() => {
+          isTransitioning = false
+        }, 1000)
+      }
+    }
+
+    window.addEventListener('wheel', handleWheel, { passive: true })
+    return () => window.removeEventListener('wheel', handleWheel)
+  }, [])
 
   return (
     <div
@@ -28,63 +54,25 @@ export default function App() {
       <Navbar scrollY={scrollY} />
 
       <main className="relative">
-        {/* Hero Section with 118-Frame Dessert Scroll Animation */}
-        <div id="hero">
-          <HeroSection scrollY={scrollY} />
+        {/* Unified 4-Slide Stack: Home (118-Frame Canvas) -> Desserts -> Milkshakes -> Specials */}
+        <MenuStackSection />
+
+        {/* Highlights Section: Normal Document-Flow Section with Feel Laban Cobalt Gradients */}
+        <FeaturedItems />
+
+        {/* Marquee Separator Ribbon */}
+        <div id="marquee-after-menu">
+          <Marquee />
         </div>
 
-        {/* Marquee Separator in Feel Laban Royal Cobalt Blue */}
-        <Marquee />
+        {/* Brand Heritage & Animated Counter */}
+        <AboutSection />
 
-        {/* Slide 1: Handcrafted Desserts (Grid View, ZoomStack) */}
-        <ZoomStackSection id="menu-desserts">
-          <CategorySection
-            id="menu-desserts"
-            title="Handcrafted Desserts"
-            subtitle="Classic French custards, warm molten chocolate creations, and golden honeyed baklava."
-            items={DESSERT_ITEMS}
-          />
-        </ZoomStackSection>
+        {/* Visual Feast Gallery */}
+        <GallerySection />
 
-        {/* Slide 2: Artisan Milkshakes (Grid View, ZoomStack) */}
-        <ZoomStackSection id="menu-shakes">
-          <CategorySection
-            id="menu-shakes"
-            title="Artisan Milkshakes"
-            subtitle="Velvety thickshakes churned with farm-fresh whole cream, organic berries, and gourmet confections."
-            items={SHAKE_ITEMS}
-          />
-        </ZoomStackSection>
-
-        {/* Slide 3: Signature Specials (Grid View, ZoomStack) */}
-        <ZoomStackSection id="menu-specials">
-          <CategorySection
-            id="menu-specials"
-            title="Signature Specials"
-            subtitle="Our chef’s most celebrated sweet creations, prepared to order with artisan passion."
-            items={SPECIAL_ITEMS}
-          />
-        </ZoomStackSection>
-
-        {/* Slide 4: Highlights Signature Collection */}
-        <ZoomStackSection id="featured">
-          <FeaturedItems />
-        </ZoomStackSection>
-
-        {/* Slide 5: Brand Heritage & Animated Counter */}
-        <ZoomStackSection id="about">
-          <AboutSection />
-        </ZoomStackSection>
-
-        {/* Slide 6: Visual Feast Gallery (Clean White Overlays, No Black) */}
-        <ZoomStackSection id="gallery">
-          <GallerySection />
-        </ZoomStackSection>
-
-        {/* Slide 7: Boutique Location & Contact */}
-        <ZoomStackSection id="contact" isLast={true}>
-          <ContactSection />
-        </ZoomStackSection>
+        {/* Boutique Location & Contact */}
+        <ContactSection />
       </main>
 
       <Footer />

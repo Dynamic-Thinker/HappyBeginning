@@ -32,7 +32,11 @@ function AnimatedCounter({ target, suffix = '', duration = 2000 }: { target: num
   }, [isInView, target, duration])
 
   return (
-    <div ref={ref} className="text-3xl sm:text-4xl font-extrabold text-[#015de4] dark:text-[#3b82f6]" style={{ fontFamily: 'Playfair Display, serif' }}>
+    <div
+      ref={ref}
+      className="text-3xl sm:text-4xl font-extrabold text-[#015de4] dark:text-[#3b82f6] tabular-nums inline-block min-h-[2.5rem] sm:min-h-[3rem] leading-none"
+      style={{ fontFamily: 'Playfair Display, serif', fontVariantNumeric: 'tabular-nums' }}
+    >
       {count.toLocaleString()}
       {suffix}
     </div>
@@ -100,29 +104,29 @@ export default function AboutSection() {
               )}
             </div>
 
-            {/* Smooth Animated Counters */}
+            {/* Smooth Animated Counters - Fixed 3-Column Grid */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="mt-12 flex gap-8 sm:gap-12 pt-8 border-t border-blue-100 dark:border-blue-900/40"
+              className="mt-12 grid grid-cols-3 gap-3 sm:gap-6 pt-8 border-t border-blue-100 dark:border-blue-900/40 w-full"
             >
-              <div className="text-left">
+              <div className="text-left overflow-hidden">
                 <AnimatedCounter target={5000} suffix="+" duration={2200} />
-                <div className="text-xs uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1">
+                <div className="text-xs uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1 truncate">
                   Happy Guests
                 </div>
               </div>
-              <div className="text-left">
+              <div className="text-left overflow-hidden">
                 <AnimatedCounter target={2024} duration={1800} />
-                <div className="text-xs uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1">
+                <div className="text-xs uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1 truncate">
                   Founded
                 </div>
               </div>
-              <div className="text-left">
+              <div className="text-left overflow-hidden">
                 <AnimatedCounter target={50} suffix="+" duration={1600} />
-                <div className="text-xs uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1">
+                <div className="text-xs uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1 truncate">
                   Artisan Recipes
                 </div>
               </div>

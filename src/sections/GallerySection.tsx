@@ -10,14 +10,15 @@ interface GalleryItem {
 }
 
 const GALLERY_ITEMS: GalleryItem[] = [
-  { id: '1', image: '/images/gallery-1.jpg', title: 'Artisan Berry Tart', category: 'Handcrafted Pastry', span: 'col-span-1 row-span-1' },
-  { id: '2', image: '/images/gallery-2.jpg', title: 'Caramel Macchiato Parfait', category: 'Signature Dessert', span: 'col-span-1 sm:col-span-2 row-span-1' },
-  { id: '3', image: '/images/gallery-3.jpg', title: 'Golden Bakery Selection', category: 'Morning Bakes', span: 'col-span-1 row-span-1' },
-  { id: '4', image: '/images/strawberry-shake.jpg', title: 'Strawberry Bliss Shake', category: 'Chilled Milkshake', span: 'col-span-1 row-span-1' },
-  { id: '5', image: '/images/lava-cake.jpg', title: 'Molten Ganache Cake', category: 'Chocolate Indulgence', span: 'col-span-1 row-span-1' },
-  { id: '6', image: '/images/gallery-4.jpg', title: 'Baklava & Kunafa Platter', category: 'Royal Delights', span: 'col-span-1 sm:col-span-2 row-span-1' },
-  { id: '7', image: '/images/creme-brulee.jpg', title: 'French Crème Brûlée', category: 'Chef Special', span: 'col-span-1 row-span-1' },
-  { id: '8', image: '/images/biscoff-shake.jpg', title: 'Lotus Biscoff Shake', category: 'Thick Milkshake', span: 'col-span-1 row-span-1' },
+  { id: '1', image: '/images/gallery-1.jpg', title: 'Artisan Berry Tart', category: 'Handcrafted Pastry', span: 'col-span-1' },
+  { id: '2', image: '/images/gallery-2.jpg', title: 'Caramel Macchiato Parfait', category: 'Signature Dessert', span: 'col-span-1 sm:col-span-2 lg:col-span-2' },
+  { id: '3', image: '/images/gallery-3.jpg', title: 'Golden Bakery Selection', category: 'Morning Bakes', span: 'col-span-1' },
+  { id: '4', image: '/images/strawberry-shake.jpg', title: 'Strawberry Bliss Shake', category: 'Chilled Milkshake', span: 'col-span-1' },
+  { id: '5', image: '/images/lava-cake.jpg', title: 'Molten Ganache Cake', category: 'Chocolate Indulgence', span: 'col-span-1' },
+  { id: '6', image: '/images/gallery-4.jpg', title: 'Baklava & Kunafa Platter', category: 'Royal Delights', span: 'col-span-1 sm:col-span-2 lg:col-span-2' },
+  { id: '7', image: '/images/pistachio-kunafa.jpg', title: 'Pistachio Kunafa Crunch', category: 'Artisan Signature', span: 'col-span-1 sm:col-span-2 lg:col-span-2' },
+  { id: '8', image: '/images/creme-brulee.jpg', title: 'French Creme Brulee', category: 'Chef Special', span: 'col-span-1' },
+  { id: '9', image: '/images/biscoff-shake.jpg', title: 'Lotus Biscoff Shake', category: 'Thick Milkshake', span: 'col-span-1' },
 ]
 
 export default function GallerySection() {
@@ -43,15 +44,15 @@ export default function GallerySection() {
           </p>
         </div>
 
-        {/* Mosaic Grid - Pure White Card Banners, ZERO dark/black shades */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+        {/* Dynamic Mosaic Grid with Varied Dimensions */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {GALLERY_ITEMS.map((item, index) => (
             <motion.div
               key={item.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.08 }}
+              transition={{ duration: 0.6, delay: index * 0.06 }}
               className={`relative group rounded-3xl overflow-hidden shadow-md hover:shadow-2xl cursor-pointer h-72 sm:h-84 border-2 border-blue-100 dark:border-blue-900/40 flex flex-col justify-end ${item.span || ''}`}
             >
               <img

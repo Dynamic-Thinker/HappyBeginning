@@ -4,13 +4,15 @@ import { useState, useEffect } from 'react'
 import { Menu, X } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import clsx from 'clsx'
+import { getLenis } from '../hooks/useLenis'
+import { useTheme } from '../hooks/useTheme'
 
 interface NavbarProps {
   scrollY: MotionValue<number>
 }
 
 const NAV_LINKS_LEFT = [
-  { label: 'Menu', href: '#menu-desserts' },
+  { label: 'Menu', href: '#menu' },
   { label: 'Our Story', href: '#about' },
 ]
 
@@ -22,6 +24,7 @@ const NAV_LINKS_RIGHT = [
 export default function Navbar({ scrollY }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { theme } = useTheme()
 
   useEffect(() => {
     const unsubscribe = scrollY.on('change', (val) => {
@@ -32,19 +35,36 @@ export default function Navbar({ scrollY }: NavbarProps) {
 
   const handleNav = (href: string) => {
     setMobileOpen(false)
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+
+    if (href === '#menu' || href === '#menu-desserts') {
+      window.dispatchEvent(new CustomEvent('app:go-slide', { detail: { index: 1 } }))
+      const lenis = getLenis()
+      if (lenis) lenis.scrollTo(0, { duration: 0.8 })
+      else window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+
+    if (href === '#featured') {
+      const lenis = getLenis()
+      if (lenis) lenis.scrollTo('#featured', { duration: 1.2 })
+      else document.querySelector('#featured')?.scrollIntoView({ behavior: 'smooth' })
+      return
+    }
+
+    const lenis = getLenis()
+    if (lenis) {
+      lenis.scrollTo(href, { duration: 1.2 })
+    } else {
+      const el = document.querySelector(href)
+      if (el) el.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
   return (
     <>
       <nav
-        className={clsx(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-          isScrolled
-            ? 'bg-white shadow-md border-b border-blue-100 py-3.5 dark:bg-[#0a0f1e] dark:border-blue-900/40'
-            : 'bg-white/80 backdrop-blur-md border-b border-blue-50 py-4.5 dark:bg-[#0a0f1e]/80'
-        )}
+        className="fixed top-0 left-0 right-0 z-[101] transition-colors duration-300 border-b border-blue-50 dark:border-neutral-800 py-3.5 bg-white dark:bg-black"
+        style={{ backgroundColor: theme === 'dark' ? '#000000' : '#ffffff' }}
       >
         <div className="w-full px-6 sm:px-10 lg:px-14">
           {/* True 3-Part Layout: Left links at left end, Brand centered, Right links at right end */}
@@ -56,7 +76,7 @@ export default function Navbar({ scrollY }: NavbarProps) {
                 <button
                   key={link.href}
                   onClick={() => handleNav(link.href)}
-                  className="text-sm font-black tracking-wide transition-colors duration-200 cursor-pointer text-[#015de4] hover:text-[#013ec4] dark:text-blue-300 dark:hover:text-white"
+                  className="text-sm font-black tracking-wide transition-colors duration-200 cursor-pointer text-[#015de4] hover:text-[#013ec4] dark:text-white dark:hover:text-blue-400"
                 >
                   {link.label}
                 </button>
@@ -69,15 +89,23 @@ export default function Navbar({ scrollY }: NavbarProps) {
                 href="#"
                 onClick={(e) => {
                   e.preventDefault()
-                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                  window.dispatchEvent(new CustomEvent('app:go-slide', { detail: { index: 0 } }))
+                  const lenis = getLenis()
+                  if (lenis) {
+                    lenis.scrollTo(0, { duration: 0.8 })
+                  } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                  }
                 }}
                 className="flex items-center gap-2.5 group cursor-pointer"
               >
-                <div className="w-8 h-8 rounded-full bg-[#015de4] flex items-center justify-center text-white text-xs font-black shadow-md group-hover:scale-105 transition-transform">
-                  HB
-                </div>
+                <img
+                  src="/logo.svg"
+                  alt="Happy Beginning Logo"
+                  className="w-8 h-8 sm:w-9 sm:h-9 object-contain drop-shadow-sm group-hover:scale-105 transition-transform"
+                />
                 <span
-                  className="text-xl sm:text-2xl font-black tracking-tight text-[#015de4] dark:text-[#3b82f6]"
+                  className="text-xl sm:text-2xl font-black tracking-tight text-[#015de4] dark:text-white transition-colors duration-200"
                   style={{ fontFamily: 'Playfair Display, serif' }}
                 >
                   Happy Beginning
@@ -92,7 +120,7 @@ export default function Navbar({ scrollY }: NavbarProps) {
                   <button
                     key={link.href}
                     onClick={() => handleNav(link.href)}
-                    className="text-sm font-black tracking-wide transition-colors duration-200 cursor-pointer text-[#015de4] hover:text-[#013ec4] dark:text-blue-300 dark:hover:text-white"
+                    className="text-sm font-black tracking-wide transition-colors duration-200 cursor-pointer text-[#015de4] hover:text-[#013ec4] dark:text-white dark:hover:text-blue-400"
                   >
                     {link.label}
                   </button>
@@ -104,8 +132,8 @@ export default function Navbar({ scrollY }: NavbarProps) {
 
               {/* ORDER NOW CTA Button */}
               <button
-                onClick={() => handleNav('#menu-desserts')}
-                className="hidden sm:inline-flex items-center justify-center bg-[#015de4] hover:bg-[#013ec4] text-white text-xs font-black uppercase tracking-wider px-5 py-2.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
+                onClick={() => handleNav('#menu')}
+                className="hidden sm:inline-flex items-center justify-center bg-[#015de4] hover:bg-[#013ec4] dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs font-black uppercase tracking-wider px-5 py-2.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
               >
                 ORDER NOW
               </button>
@@ -113,7 +141,7 @@ export default function Navbar({ scrollY }: NavbarProps) {
               {/* Mobile hamburger trigger */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="md:hidden p-2 rounded-lg text-[#015de4] dark:text-white cursor-pointer"
+                className="md:hidden p-2 rounded-lg text-[#015de4] dark:text-white hover:bg-blue-50 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
                 aria-label="Toggle Menu"
               >
                 {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -123,7 +151,7 @@ export default function Navbar({ scrollY }: NavbarProps) {
         </div>
       </nav>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer with highest z-axis to prevent being hidden by slides */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -131,20 +159,21 @@ export default function Navbar({ scrollY }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-16 z-40 bg-white dark:bg-[#0a0f1e] border-b border-blue-100 dark:border-blue-900 shadow-2xl p-6 md:hidden flex flex-col gap-4"
+            className="fixed inset-x-0 top-16 z-[100] bg-white dark:bg-black border-b border-blue-100 dark:border-neutral-800 shadow-2xl p-6 md:hidden flex flex-col gap-4"
+            style={{ backgroundColor: theme === 'dark' ? '#000000' : '#ffffff' }}
           >
             {[...NAV_LINKS_LEFT, ...NAV_LINKS_RIGHT].map((link) => (
               <button
                 key={link.href}
                 onClick={() => handleNav(link.href)}
-                className="text-left text-base font-bold text-[#015de4] dark:text-gray-100 hover:text-[#013ec4] py-2 border-b border-blue-50 dark:border-gray-800"
+                className="text-left text-base font-bold text-[#015de4] dark:text-white hover:text-[#013ec4] dark:hover:text-blue-400 py-2 border-b border-blue-50 dark:border-neutral-800 transition-colors cursor-pointer"
               >
                 {link.label}
               </button>
             ))}
             <button
               onClick={() => handleNav('#menu-desserts')}
-              className="w-full bg-[#015de4] text-white font-bold text-center py-3 rounded-full mt-2"
+              className="w-full bg-[#015de4] dark:bg-blue-600 hover:bg-[#013ec4] dark:hover:bg-blue-500 text-white font-bold text-center py-3 rounded-full mt-2 transition-colors cursor-pointer"
             >
               ORDER NOW
             </button>

@@ -3,7 +3,7 @@ import { MenuItem } from '../sections/CategorySection'
 export const DESSERT_ITEMS: MenuItem[] = [
   {
     id: 'creme-brulee',
-    name: 'Crème Brûlée',
+    name: 'Creme Brulee',
     description: 'Classic French vanilla custard with an artisan blowtorched golden caramel crust',
     price: '₹299',
     image: '/images/creme-brulee.jpg',
@@ -108,7 +108,7 @@ export const SPECIAL_ITEMS: MenuItem[] = [
   {
     id: 'crepe',
     name: 'Berry Suzette Crepe',
-    description: 'Delicate French folded crêpes filled with warm berries, citrus glaze, and powdered sugar',
+    description: 'Delicate French folded crepes filled with warm berries, citrus glaze, and powdered sugar',
     price: '₹299',
     image: '/images/berry-crepe.jpg',
   },
@@ -130,7 +130,7 @@ export const SPECIAL_ITEMS: MenuItem[] = [
   {
     id: 'tart',
     name: 'Artisan Berry Tart',
-    description: 'Buttery shortbread crust filled with crème pâtissière and glazed seasonal forest berries',
+    description: 'Buttery shortbread crust filled with creme patissiere and glazed seasonal forest berries',
     price: '₹289',
     image: '/images/gallery-1.jpg',
   },

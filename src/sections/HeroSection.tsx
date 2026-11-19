@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { MotionValue } from 'framer-motion'
 import { motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
+import { getLenis } from '../hooks/useLenis'
 
 interface HeroSectionProps {
   scrollY: MotionValue<number>
@@ -15,6 +16,7 @@ export default function HeroSection({ scrollY }: HeroSectionProps) {
   const imagesRef = useRef<HTMLImageElement[]>([])
   const [loaded, setLoaded] = useState(false)
   const currentFrameRef = useRef(0)
+  const hasTriggeredMenuSlideRef = useRef(false)
 
   // 1. Preload the 118 PNG frames
   useEffect(() => {
@@ -95,13 +97,44 @@ export default function HeroSection({ scrollY }: HeroSectionProps) {
         currentFrameRef.current = targetFrame
         requestAnimationFrame(() => drawFrame(targetFrame))
       }
+
+      // Reset menu slide trigger flag if user scrolled back up
+      if (progress < 0.85) {
+        hasTriggeredMenuSlideRef.current = false
+      }
     })
 
     return unsubscribe
   }, [scrollY, loaded])
 
+  // Wheel listener: when user scrolls in home page and animation gets over, use slide effect to scroll to menu
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+
+    const handleWheel = (e: WheelEvent) => {
+      if (hasTriggeredMenuSlideRef.current) return
+      const scrollHeight = container.offsetHeight - window.innerHeight
+      const currentScroll = window.scrollY
+
+      // If at or past 90% of animation and scrolling down: trigger slide to menu
+      if (e.deltaY > 0 && currentScroll >= scrollHeight * 0.9) {
+        hasTriggeredMenuSlideRef.current = true
+        const lenis = getLenis()
+        if (lenis) {
+          lenis.scrollTo('#menu', { duration: 1.2 })
+        } else {
+          document.querySelector('#menu')?.scrollIntoView({ behavior: 'smooth' })
+        }
+      }
+    }
+
+    window.addEventListener('wheel', handleWheel, { passive: true })
+    return () => window.removeEventListener('wheel', handleWheel)
+  }, [])
+
   return (
-    <div ref={containerRef} className="relative h-[250vh]">
+    <div ref={containerRef} className="relative h-[200vh]">
       {/* Sticky full-screen viewport */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center">
         {/* Canvas background for smooth 118-frame scroll animation */}
@@ -127,7 +160,7 @@ export default function HeroSection({ scrollY }: HeroSectionProps) {
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[0.95] mb-5 text-[#015de4] dark:text-[#3b82f6]"
+              className="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[0.95] mb-5 text-[#015de4]"
               style={{ fontFamily: 'Playfair Display, serif' }}
             >
               HAPPY<br />BEGINNING
@@ -138,7 +171,7 @@ export default function HeroSection({ scrollY }: HeroSectionProps) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-lg sm:text-2xl text-slate-700 dark:text-blue-100 font-light mb-8 max-w-md tracking-wide leading-relaxed"
+              className="text-lg sm:text-2xl text-slate-700 font-light mb-8 max-w-md tracking-wide leading-relaxed"
             >
               Where Every Bite Tells a Story of Sweet Indulgence
             </motion.p>
@@ -151,13 +184,27 @@ export default function HeroSection({ scrollY }: HeroSectionProps) {
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
             >
               <button
-                onClick={() => document.querySelector('#menu-desserts')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => {
+                  const lenis = getLenis()
+                  if (lenis) {
+                    lenis.scrollTo('#menu', { duration: 1.2 })
+                  } else {
+                    document.querySelector('#menu')?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                }}
                 className="bg-[#015de4] hover:bg-[#013ec4] text-white font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-full transition-all duration-300 shadow-xl shadow-blue-500/25 hover:shadow-2xl hover:scale-105 active:scale-95 cursor-pointer text-center"
               >
                 Explore Menu
               </button>
               <button
-                onClick={() => document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => {
+                  const lenis = getLenis()
+                  if (lenis) {
+                    lenis.scrollTo('#about', { duration: 1.2 })
+                  } else {
+                    document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                }}
                 className="bg-white/90 hover:bg-[#015de4] text-[#015de4] hover:text-white border-2 border-[#015de4] font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-full transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer text-center"
               >
                 Our Story
@@ -172,9 +219,11 @@ export default function HeroSection({ scrollY }: HeroSectionProps) {
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           onClick={() => {
-            const container = containerRef.current
-            if (container) {
-              window.scrollTo({ top: container.offsetHeight, behavior: 'smooth' })
+            const lenis = getLenis()
+            if (lenis) {
+              lenis.scrollTo('#menu', { duration: 1.2 })
+            } else {
+              document.querySelector('#menu')?.scrollIntoView({ behavior: 'smooth' })
             }
           }}
         >

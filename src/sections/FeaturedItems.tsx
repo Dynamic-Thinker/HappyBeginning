@@ -20,10 +20,10 @@ const FEATURED: FeaturedItem[] = [
 
 export default function FeaturedItems() {
   return (
-    <section className="py-24" style={{ backgroundColor: 'var(--color-surface)' }}>
+    <section id="featured" className="pt-24 pb-20 relative scroll-mt-16" style={{ backgroundColor: 'var(--color-surface)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-1.5 text-[#015de4] dark:text-[#3b82f6] text-xs font-bold tracking-widest uppercase mb-2">
             <Sparkles size={14} />
             <span>Highlights</span>

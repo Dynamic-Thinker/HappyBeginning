@@ -1,8 +1,15 @@
 import { Heart, Instagram, Facebook, Phone, ArrowUp } from 'lucide-react'
+import { getLenis } from '../hooks/useLenis'
 
 export default function Footer() {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.dispatchEvent(new CustomEvent('app:go-slide', { detail: { index: 0 } }))
+    const lenis = getLenis()
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 1.0 })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
   }
 
   const handleNav = (id: string) => {
@@ -20,9 +27,11 @@ export default function Footer() {
           {/* Col 1 & 2: Brand */}
           <div className="lg:col-span-2 space-y-6">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#015de4] font-black text-xl shadow-md">
-                HB
-              </div>
+              <img
+                src="/logo.svg"
+                alt="Happy Beginning Logo"
+                className="w-12 h-12 object-contain drop-shadow-md rounded-full bg-white p-0.5"
+              />
               <div>
                 <span className="font-extrabold text-2xl tracking-tight block" style={{ fontFamily: 'Playfair Display, serif' }}>
                   Happy Beginning
