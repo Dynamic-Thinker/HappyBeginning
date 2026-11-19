@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Sparkles, ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react'
 import Lenis from 'lenis'
 import { DESSERT_ITEMS, SHAKE_ITEMS, SPECIAL_ITEMS } from '../data/menuData'
@@ -312,30 +312,6 @@ export default function MenuStackSection() {
     window.addEventListener('app:go-slide', handleCustomNav)
     return () => window.removeEventListener('app:go-slide', handleCustomNav)
   }, [goToSlide])
-
-  // Strict Home Section Scroll Guard: if (progress !== 100) { don't scroll }
-  // Only applies to the Home section (Slide 0) and nowhere else
-  useEffect(() => {
-    const isHomeIncomplete = activeIndex === 0 && currentFrameDisplay < TOTAL_FRAMES - 1
-    if (isHomeIncomplete) {
-      document.body.style.overflow = 'hidden'
-      document.documentElement.style.overflow = 'hidden'
-      getLenis()?.stop()
-      if (window.scrollY > 0) {
-        window.scrollTo(0, 0)
-      }
-    } else {
-      document.body.style.overflow = ''
-      document.documentElement.style.overflow = ''
-      getLenis()?.start()
-    }
-
-    return () => {
-      document.body.style.overflow = ''
-      document.documentElement.style.overflow = ''
-      getLenis()?.start()
-    }
-  }, [activeIndex, currentFrameDisplay])
 
   // 5. Manage internal Lenis smooth scroll instance (Duration: 1.2s) for active content slides (1..4)
   useEffect(() => {
@@ -717,27 +693,13 @@ export default function MenuStackSection() {
         {/* Dynamic Synchronized Hero Content Overlay */}
         {(() => {
           const scrubP = currentFrameDisplay / (TOTAL_FRAMES - 1)
-          const badgeP = Math.min(1, Math.max(0, (scrubP - 0.02) / 0.28))
-          const titleP = Math.min(1, Math.max(0, (scrubP - 0.12) / 0.40))
-          const subP = Math.min(1, Math.max(0, (scrubP - 0.38) / 0.36))
-          const btnP = Math.min(1, Math.max(0, (scrubP - 0.60) / 0.32))
+          const titleP = Math.min(1, Math.max(0, (scrubP - 0.05) / 0.45))
+          const subP = Math.min(1, Math.max(0, (scrubP - 0.25) / 0.45))
+          const btnP = Math.min(1, Math.max(0, (scrubP - 0.45) / 0.45))
 
           return (
             <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 pointer-events-none">
               <div className="max-w-xl pointer-events-auto">
-                {/* Artisan Patisserie Badge */}
-                <div
-                  style={{
-                    opacity: badgeP,
-                    transform: `translate3d(0, ${(1 - badgeP) * -30}px, 0)`,
-                    transition: prefersReducedMotion ? 'none' : 'opacity 100ms linear, transform 100ms ease-out',
-                  }}
-                  className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border border-blue-100 dark:border-blue-900 text-[#015de4] dark:text-blue-400 text-xs font-bold tracking-widest uppercase mb-4 shadow-sm"
-                >
-                  <Sparkles size={14} />
-                  <span>Artisan Gourmet Patisserie</span>
-                </div>
-
                 <h1
                   style={{
                     fontFamily: 'Playfair Display, serif',
@@ -765,7 +727,7 @@ export default function MenuStackSection() {
                   style={{
                     opacity: btnP,
                     transform: `translate3d(0, ${(1 - btnP) * -25}px, 0) scale(${0.92 + btnP * 0.08})`,
-                    pointerEvents: btnP > 0.4 ? 'auto' : 'none',
+                    pointerEvents: 'auto',
                     transition: prefersReducedMotion ? 'none' : 'opacity 120ms linear, transform 120ms ease-out',
                   }}
                   className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
@@ -796,56 +758,54 @@ export default function MenuStackSection() {
         })()}
 
         {/* Dynamic Real-time Assembly / Crafting Hint Indicator */}
-        <div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 cursor-pointer"
-          onClick={() => {
-            if (currentFrameRef.current < TOTAL_FRAMES - 1) {
-              const next = Math.min(TOTAL_FRAMES - 1, currentFrameRef.current + 35)
-              currentFrameRef.current = next
-              setCurrentFrameDisplay(next)
-              drawFrame(next)
-              window.dispatchEvent(
-                new CustomEvent('app:hero-progress', {
-                  detail: { progress: next / (TOTAL_FRAMES - 1), activeIndex: 0 },
-                })
-              )
-            } else {
-              goToSlide(1)
-            }
-          }}
-        >
-          {currentFrameDisplay < 10 ? (
+        <AnimatePresence>
+          {currentFrameDisplay < TOTAL_FRAMES - 1 && (
             <motion.div
-              animate={{ y: [0, 6, 0] }}
-              transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 dark:bg-black/90 backdrop-blur-md shadow-xl border border-blue-100 dark:border-blue-900 text-[#015de4] dark:text-blue-300 text-xs font-bold uppercase tracking-widest"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10, transition: { duration: 0.4 } }}
+              transition={{ duration: 0.3 }}
+              className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 cursor-pointer"
+              onClick={() => {
+                const next = Math.min(TOTAL_FRAMES - 1, currentFrameRef.current + 35)
+                currentFrameRef.current = next
+                setCurrentFrameDisplay(next)
+                drawFrame(next)
+                window.dispatchEvent(
+                  new CustomEvent('app:hero-progress', {
+                    detail: { progress: next / (TOTAL_FRAMES - 1), activeIndex: 0 },
+                  })
+                )
+                if (next >= TOTAL_FRAMES - 1) {
+                  isAnimationDoneRef.current = true
+                }
+              }}
             >
-              <span>Scroll or Swipe to Craft</span>
-              <ChevronDown size={16} />
-            </motion.div>
-          ) : currentFrameDisplay < TOTAL_FRAMES - 4 ? (
-            <div className="flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/95 dark:bg-black/90 backdrop-blur-md shadow-xl border border-blue-100 dark:border-blue-900">
-              <div className="w-24 h-1.5 rounded-full bg-blue-100 dark:bg-blue-950 overflow-hidden">
-                <div
-                  className="h-full bg-[#015de4] rounded-full transition-all duration-75"
-                  style={{ width: `${Math.round((currentFrameDisplay / (TOTAL_FRAMES - 1)) * 100)}%` }}
-                />
-              </div>
-              <span className="text-xs font-black text-[#015de4] dark:text-blue-300 tabular-nums">
-                Crafting: {Math.round((currentFrameDisplay / (TOTAL_FRAMES - 1)) * 100)}%
-              </span>
-            </div>
-          ) : (
-            <motion.div
-              animate={{ scale: [1, 1.05, 1] }}
-              transition={{ duration: 1.2, repeat: Infinity }}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#015de4] text-white shadow-xl text-xs font-bold uppercase tracking-widest"
-            >
-              <span>✦ Masterpiece Ready • Scroll to Menu</span>
-              <ChevronDown size={16} />
+              {currentFrameDisplay < 10 ? (
+                <motion.div
+                  animate={{ y: [0, 6, 0] }}
+                  transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 dark:bg-black/90 backdrop-blur-md shadow-xl border border-blue-100 dark:border-blue-900 text-[#015de4] dark:text-blue-300 text-xs font-bold uppercase tracking-widest"
+                >
+                  <span>Scroll or Swipe to Craft</span>
+                  <ChevronDown size={16} />
+                </motion.div>
+              ) : (
+                <div className="flex items-center gap-3 px-4 sm:px-5 py-2.5 rounded-full bg-white/95 dark:bg-black/90 backdrop-blur-md shadow-xl border border-blue-100 dark:border-blue-900">
+                  <div className="w-24 sm:w-28 h-2 rounded-full bg-blue-100 dark:bg-blue-950 overflow-hidden">
+                    <div
+                      className="h-full bg-[#015de4] rounded-full transition-all duration-75"
+                      style={{ width: `${Math.round((currentFrameDisplay / (TOTAL_FRAMES - 1)) * 100)}%` }}
+                    />
+                  </div>
+                  <span className="hidden sm:inline text-xs font-black text-[#015de4] dark:text-blue-300 tabular-nums">
+                    Crafting: {Math.round((currentFrameDisplay / (TOTAL_FRAMES - 1)) * 100)}%
+                  </span>
+                </div>
+              )}
             </motion.div>
           )}
-        </div>
+        </AnimatePresence>
       </div>
 
       {/* ========================================================================= */}

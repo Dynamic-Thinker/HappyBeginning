@@ -5,13 +5,14 @@ import { Sparkles } from 'lucide-react'
 function AnimatedCounter({ target, suffix = '', duration = 2000 }: { target: number; suffix?: string; duration?: number }) {
   const [count, setCount] = useState(1)
   const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: true, margin: '-50px' })
+  const isInView = useInView(ref, { once: true, amount: 'some', margin: '0px 0px 120px 0px' })
 
   useEffect(() => {
     if (!isInView) return
 
     let startTimestamp: number | null = null
     const startValue = 1
+    let animationFrameId: number
 
     const step = (timestamp: number) => {
       if (!startTimestamp) startTimestamp = timestamp
@@ -22,13 +23,14 @@ function AnimatedCounter({ target, suffix = '', duration = 2000 }: { target: num
       setCount(current)
 
       if (progress < 1) {
-        requestAnimationFrame(step)
+        animationFrameId = requestAnimationFrame(step)
       } else {
         setCount(target)
       }
     }
 
-    requestAnimationFrame(step)
+    animationFrameId = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(animationFrameId)
   }, [isInView, target, duration])
 
   return (
@@ -108,8 +110,8 @@ export default function AboutSection() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.6 }}
+              viewport={{ once: true, margin: '0px 0px 100px 0px' }}
+              transition={{ duration: 0.5, delay: 0.2 }}
               className="mt-12 grid grid-cols-3 gap-3 sm:gap-6 pt-8 border-t border-blue-100 dark:border-blue-900/40 w-full"
             >
               <div className="text-left overflow-hidden">
