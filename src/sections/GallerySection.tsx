@@ -49,10 +49,10 @@ export default function GallerySection() {
           {GALLERY_ITEMS.map((item, index) => (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 40, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.06 }}
+              transition={{ duration: 0.65, delay: index * 0.07 }}
               className={`relative group rounded-3xl overflow-hidden shadow-md hover:shadow-2xl cursor-pointer h-72 sm:h-84 border-2 border-blue-100 dark:border-blue-900/40 flex flex-col justify-end ${item.span || ''}`}
             >
               <img

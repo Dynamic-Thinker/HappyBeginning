@@ -18,6 +18,7 @@ export default function App() {
   // Transition from Highlights (#featured) up to Menu Stack (Slide 3: Specials)
   useEffect(() => {
     let isTransitioning = false
+    let touchStartY = 0
 
     const handleWheel = (e: WheelEvent) => {
       if (isTransitioning) return
@@ -41,8 +42,41 @@ export default function App() {
       }
     }
 
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0].clientY
+    }
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (isTransitioning) return
+      const featuredEl = document.querySelector('#featured') as HTMLElement | null
+      if (!featuredEl) return
+
+      const deltaY = touchStartY - e.touches[0].clientY
+      // If user swipes down (scrolling up) while at the top of #featured:
+      if (deltaY < -25 && window.scrollY <= featuredEl.offsetTop + 40 && window.scrollY > 0) {
+        isTransitioning = true
+        window.dispatchEvent(new CustomEvent('app:go-slide', { detail: { index: 3 } }))
+        const lenis = getLenis()
+        if (lenis) {
+          lenis.scrollTo(0, { duration: 0.8 })
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
+        setTimeout(() => {
+          isTransitioning = false
+        }, 1000)
+      }
+    }
+
     window.addEventListener('wheel', handleWheel, { passive: true })
-    return () => window.removeEventListener('wheel', handleWheel)
+    window.addEventListener('touchstart', handleTouchStart, { passive: true })
+    window.addEventListener('touchmove', handleTouchMove, { passive: true })
+
+    return () => {
+      window.removeEventListener('wheel', handleWheel)
+      window.removeEventListener('touchstart', handleTouchStart)
+      window.removeEventListener('touchmove', handleTouchMove)
+    }
   }, [])
 
   return (

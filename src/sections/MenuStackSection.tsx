@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
-import { Sparkles, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Sparkles, ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react'
 import Lenis from 'lenis'
 import { DESSERT_ITEMS, SHAKE_ITEMS, SPECIAL_ITEMS } from '../data/menuData'
 import { MenuItem } from './CategorySection'
@@ -49,6 +49,8 @@ export default function MenuStackSection() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
   const [framesLoaded, setFramesLoaded] = useState(false)
   const [currentFrameDisplay, setCurrentFrameDisplay] = useState(0)
+  const [tappedCard, setTappedCard] = useState<string | null>(null)
+  const [swipeHintDismissed, setSwipeHintDismissed] = useState(false)
 
   const stageRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -66,6 +68,7 @@ export default function MenuStackSection() {
   const lastScrollTimeRef = useRef(0)
   const homeEndAccumulatorRef = useRef(0)
   const touchStartYRef = useRef(0)
+  const touchStartXRef = useRef(0)
   const isTouchActiveRef = useRef(false)
 
   // Mouse drag-to-scroll support for horizontal carousel
@@ -103,21 +106,34 @@ export default function MenuStackSection() {
   const scrollRow = (categoryIdx: number, direction: 'left' | 'right') => {
     const row = rowRefs.current[categoryIdx]
     if (!row) return
-    const cardStep = 340
     const oneSetWidth = row.scrollWidth / 3
     if (oneSetWidth <= 0) return
 
-    if (direction === 'right') {
-      if (row.scrollLeft >= oneSetWidth * 1.8) {
-        row.scrollLeft -= oneSetWidth
-      }
-      row.scrollBy({ left: cardStep, behavior: 'smooth' })
-    } else {
-      if (row.scrollLeft <= oneSetWidth * 0.5) {
-        row.scrollLeft += oneSetWidth
-      }
-      row.scrollBy({ left: -cardStep, behavior: 'smooth' })
+    // Snap-to-card: find exact pitch from adjacent cards
+    const firstCard = row.querySelector('[data-card]') as HTMLElement | null
+    const secondCard = firstCard?.nextElementSibling as HTMLElement | null
+    let cardPitch = 285
+    if (firstCard && secondCard) {
+      cardPitch = secondCard.getBoundingClientRect().left - firstCard.getBoundingClientRect().left
+    } else if (firstCard) {
+      cardPitch = firstCard.offsetWidth + (window.innerWidth < 640 ? 16 : 24)
     }
+
+    const currentPos = row.scrollLeft
+    const nearestCardIndex = Math.round(currentPos / cardPitch)
+    const targetIndex = direction === 'right' ? nearestCardIndex + 1 : nearestCardIndex - 1
+    let targetPos = targetIndex * cardPitch
+
+    // Circular boundary wrap — keep within middle copy territory
+    if (direction === 'right' && row.scrollLeft >= oneSetWidth * 1.8) {
+      row.scrollLeft -= oneSetWidth
+      targetPos -= oneSetWidth
+    } else if (direction === 'left' && row.scrollLeft <= oneSetWidth * 0.5) {
+      row.scrollLeft += oneSetWidth
+      targetPos += oneSetWidth
+    }
+
+    row.scrollTo({ left: targetPos, behavior: 'smooth' })
   }
 
   const handleRowScroll = (categoryIdx: number) => {
@@ -263,6 +279,20 @@ export default function MenuStackSection() {
 
     setActiveIndex(targetIndex)
 
+    if (targetIndex > 0) {
+      window.dispatchEvent(
+        new CustomEvent('app:hero-progress', {
+          detail: { progress: 1, activeIndex: targetIndex },
+        })
+      )
+    } else {
+      window.dispatchEvent(
+        new CustomEvent('app:hero-progress', {
+          detail: { progress: currentFrameRef.current / (TOTAL_FRAMES - 1), activeIndex: 0 },
+        })
+      )
+    }
+
     setTimeout(() => {
       setIsAnimating(false)
       isAnimatingRef.current = false
@@ -282,6 +312,30 @@ export default function MenuStackSection() {
     window.addEventListener('app:go-slide', handleCustomNav)
     return () => window.removeEventListener('app:go-slide', handleCustomNav)
   }, [goToSlide])
+
+  // Strict Home Section Scroll Guard: if (progress !== 100) { don't scroll }
+  // Only applies to the Home section (Slide 0) and nowhere else
+  useEffect(() => {
+    const isHomeIncomplete = activeIndex === 0 && currentFrameDisplay < TOTAL_FRAMES - 1
+    if (isHomeIncomplete) {
+      document.body.style.overflow = 'hidden'
+      document.documentElement.style.overflow = 'hidden'
+      getLenis()?.stop()
+      if (window.scrollY > 0) {
+        window.scrollTo(0, 0)
+      }
+    } else {
+      document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
+      getLenis()?.start()
+    }
+
+    return () => {
+      document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
+      getLenis()?.start()
+    }
+  }, [activeIndex, currentFrameDisplay])
 
   // 5. Manage internal Lenis smooth scroll instance (Duration: 1.2s) for active content slides (1..4)
   useEffect(() => {
@@ -338,14 +392,18 @@ export default function MenuStackSection() {
       // --- SLIDE 0: HOME / HERO (118-Frame Video Animation) ---
       if (activeIndex === 0) {
         if (e.deltaY > 0) {
-          // Scrolling DOWN on Home
+          // Scrolling DOWN on Home: Scrub forward 2X FASTER
           if (currentFrameRef.current < TOTAL_FRAMES - 1) {
-            // Scrub forward through the waffle assembly frames
-            const step = Math.max(1, Math.round(e.deltaY / 28))
+            const step = Math.max(2, Math.round(Math.abs(e.deltaY) / 14))
             const nextFrame = Math.min(TOTAL_FRAMES - 1, currentFrameRef.current + step)
             currentFrameRef.current = nextFrame
             setCurrentFrameDisplay(nextFrame)
             requestAnimationFrame(() => drawFrame(nextFrame))
+            window.dispatchEvent(
+              new CustomEvent('app:hero-progress', {
+                detail: { progress: nextFrame / (TOTAL_FRAMES - 1), activeIndex: 0 },
+              })
+            )
 
             if (nextFrame >= TOTAL_FRAMES - 1) {
               isAnimationDoneRef.current = true
@@ -354,14 +412,14 @@ export default function MenuStackSection() {
             return
           }
 
-          // Video animation is OVER: require deliberate extra scroll before moving to Menu
+          // Video animation is OVER: light flick advances directly to Menu Course 1
           if (now - lastScrollTimeRef.current > 400) {
             homeEndAccumulatorRef.current = 0
           }
           lastScrollTimeRef.current = now
           homeEndAccumulatorRef.current += Math.abs(e.deltaY)
 
-          if (homeEndAccumulatorRef.current < 240) {
+          if (homeEndAccumulatorRef.current < 50) {
             return
           }
 
@@ -370,11 +428,16 @@ export default function MenuStackSection() {
         } else if (e.deltaY < 0) {
           // Scrolling UP on Home
           if (currentFrameRef.current > 0) {
-            const step = Math.max(1, Math.round(Math.abs(e.deltaY) / 28))
+            const step = Math.max(2, Math.round(Math.abs(e.deltaY) / 14))
             const nextFrame = Math.max(0, currentFrameRef.current - step)
             currentFrameRef.current = nextFrame
             setCurrentFrameDisplay(nextFrame)
             requestAnimationFrame(() => drawFrame(nextFrame))
+            window.dispatchEvent(
+              new CustomEvent('app:hero-progress', {
+                detail: { progress: nextFrame / (TOTAL_FRAMES - 1), activeIndex: 0 },
+              })
+            )
 
             if (nextFrame < TOTAL_FRAMES - 1) {
               isAnimationDoneRef.current = false
@@ -400,55 +463,26 @@ export default function MenuStackSection() {
         return
       }
 
-      const currentWrapper = slideWrapperRefs.current[activeIndex]
-      if (!currentWrapper) return
-
-      const maxScroll = currentWrapper.scrollHeight - currentWrapper.clientHeight
-      const currentScroll = currentWrapper.scrollTop
-      const isAtBottom = maxScroll <= 10 || currentScroll >= maxScroll - 10
-      const isAtTop = currentScroll <= 10
-
       if (e.deltaY > 0) {
         // SCROLLING DOWN
-        if (!isAtBottom) {
-          lastBoundaryHitRef.current = { edge: null, time: 0 }
-          boundaryScrollAccumulatorRef.current = 0
-          return
-        }
-
-        // Reached bottom / ready to transition: slow down slide transition with deliberate scroll requirement
         if (now - lastScrollTimeRef.current > 400) {
           boundaryScrollAccumulatorRef.current = 0
         }
         lastScrollTimeRef.current = now
-
-        if (lastBoundaryHitRef.current.edge !== 'bottom') {
-          lastBoundaryHitRef.current = { edge: 'bottom', time: now }
-          boundaryScrollAccumulatorRef.current = Math.abs(e.deltaY)
-          return
-        }
-
-        if (now - lastBoundaryHitRef.current.time < 350) {
-          boundaryScrollAccumulatorRef.current += Math.abs(e.deltaY)
-          return // Momentum guard cooldown
-        }
-
         boundaryScrollAccumulatorRef.current += Math.abs(e.deltaY)
 
-        // Require deliberate extra scroll delta before advancing to next slide
-        if (boundaryScrollAccumulatorRef.current < 260) {
+        // Require deliberate smooth scroll delta before advancing to next slide
+        if (boundaryScrollAccumulatorRef.current < 150) {
           return
         }
 
         boundaryScrollAccumulatorRef.current = 0
-        lastBoundaryHitRef.current = { edge: null, time: 0 }
 
         if (activeIndex < TOTAL_SLIDES - 1) {
           // Advance to next slide via curtain-reveal (Slide 1 -> Slide 2 -> Slide 3)
           goToSlide(activeIndex + 1)
         } else {
-          // 3rd CATEGORY (Specials) REACHED & AT BOTTOM:
-          // Smoothly release to Highlights (#featured) so it aligns directly below header!
+          // 3rd CATEGORY (Specials) REACHED: Smoothly release to Highlights (#featured)
           const mainLenis = getLenis()
           if (mainLenis) {
             mainLenis.scrollTo('#featured', { duration: 1.2 })
@@ -458,36 +492,17 @@ export default function MenuStackSection() {
         }
       } else if (e.deltaY < 0) {
         // SCROLLING UP
-        if (!isAtTop) {
-          lastBoundaryHitRef.current = { edge: null, time: 0 }
-          boundaryScrollAccumulatorRef.current = 0
-          return
-        }
-
         if (now - lastScrollTimeRef.current > 400) {
           boundaryScrollAccumulatorRef.current = 0
         }
         lastScrollTimeRef.current = now
-
-        if (lastBoundaryHitRef.current.edge !== 'top') {
-          lastBoundaryHitRef.current = { edge: 'top', time: now }
-          boundaryScrollAccumulatorRef.current = Math.abs(e.deltaY)
-          return
-        }
-
-        if (now - lastBoundaryHitRef.current.time < 350) {
-          boundaryScrollAccumulatorRef.current += Math.abs(e.deltaY)
-          return
-        }
-
         boundaryScrollAccumulatorRef.current += Math.abs(e.deltaY)
 
-        if (boundaryScrollAccumulatorRef.current < 260) {
+        if (boundaryScrollAccumulatorRef.current < 150) {
           return
         }
 
         boundaryScrollAccumulatorRef.current = 0
-        lastBoundaryHitRef.current = { edge: null, time: 0 }
 
         // Drop previous slide back down
         goToSlide(activeIndex - 1)
@@ -504,58 +519,88 @@ export default function MenuStackSection() {
     if (!stage) return
 
     const handleTouchStart = (e: TouchEvent) => {
+      // Record initial touch coordinates - NEVER preventDefault() here so clicks & taps work!
       touchStartYRef.current = e.touches[0].clientY
+      touchStartXRef.current = e.touches[0].clientX
       isTouchActiveRef.current = true
     }
 
     const handleTouchMove = (e: TouchEvent) => {
       if (!isTouchActiveRef.current || isAnimatingRef.current) return
 
+      const touchCurrentX = e.touches[0].clientX
       const touchCurrentY = e.touches[0].clientY
+      const deltaX = touchStartXRef.current - touchCurrentX
       const deltaY = touchStartYRef.current - touchCurrentY
+      const absX = Math.abs(deltaX)
+      const absY = Math.abs(deltaY)
+
+      // If user is swiping horizontally on a carousel row, allow native smooth horizontal touch scroll!
+      const target = e.target as HTMLElement | null
+      const isOverCarousel = target?.closest('.carousel-track')
+      if (isOverCarousel && absX > absY) {
+        return // Let horizontal touch drag happen naturally!
+      }
+
+      // If vertical motion is dominant, prevent window scroll hijacking and drive slides/frames
+      if (absY > 8) {
+        if (e.cancelable) e.preventDefault()
+      }
 
       if (activeIndex === 0) {
-        if (deltaY > 30) {
-          if (currentFrameRef.current < TOTAL_FRAMES - 1) {
-            const nextFrame = Math.min(TOTAL_FRAMES - 1, currentFrameRef.current + 4)
+        // ALWAYS prevent browser native page scroll while on Home section
+        if (e.cancelable) e.preventDefault()
+
+        const isComplete = currentFrameRef.current >= TOTAL_FRAMES - 1
+
+        if (deltaY > 15) {
+          // Swipe UP: scrub frames forward 2X FASTER
+          if (!isComplete) {
+            const step = Math.max(2, Math.round(absY / 8))
+            const nextFrame = Math.min(TOTAL_FRAMES - 1, currentFrameRef.current + step)
             currentFrameRef.current = nextFrame
             setCurrentFrameDisplay(nextFrame)
             drawFrame(nextFrame)
+            window.dispatchEvent(
+              new CustomEvent('app:hero-progress', {
+                detail: { progress: nextFrame / (TOTAL_FRAMES - 1), activeIndex: 0 },
+              })
+            )
+            touchStartYRef.current = touchCurrentY
           } else {
+            // ONLY when waffle is 100% complete: advance to Menu Slide 1!
+            setSwipeHintDismissed(true)
             goToSlide(1)
             isTouchActiveRef.current = false
           }
-        } else if (deltaY < -30) {
+        } else if (deltaY < -15) {
+          // Swipe DOWN: scrub backwards
           if (currentFrameRef.current > 0) {
-            const nextFrame = Math.max(0, currentFrameRef.current - 4)
+            const step = Math.max(2, Math.round(absY / 8))
+            const nextFrame = Math.max(0, currentFrameRef.current - step)
             currentFrameRef.current = nextFrame
             setCurrentFrameDisplay(nextFrame)
             drawFrame(nextFrame)
+            window.dispatchEvent(
+              new CustomEvent('app:hero-progress', {
+                detail: { progress: nextFrame / (TOTAL_FRAMES - 1), activeIndex: 0 },
+              })
+            )
+            touchStartYRef.current = touchCurrentY
           }
         }
         return
       }
 
-      const currentWrapper = slideWrapperRefs.current[activeIndex]
-      if (!currentWrapper) return
-
-      const maxScroll = currentWrapper.scrollHeight - currentWrapper.clientHeight
-      const currentScroll = currentWrapper.scrollTop
-      const isAtBottom = maxScroll <= 10 || currentScroll >= maxScroll - 10
-      const isAtTop = currentScroll <= 10
-
-      if (deltaY > 40) {
-        if (!isAtBottom) return
-        e.preventDefault()
+      // Menu Courses (Slides 1, 2, 3)
+      if (deltaY > 35) {
         if (activeIndex < TOTAL_SLIDES - 1) {
           goToSlide(activeIndex + 1)
         } else {
           getLenis()?.scrollTo('#featured', { duration: 1.2 })
         }
         isTouchActiveRef.current = false
-      } else if (deltaY < -40) {
-        if (!isAtTop) return
-        e.preventDefault()
+      } else if (deltaY < -35) {
         goToSlide(activeIndex - 1)
         isTouchActiveRef.current = false
       }
@@ -582,30 +627,63 @@ export default function MenuStackSection() {
       id="menu"
       data-lenis-prevent="true"
       className="relative w-full h-[100dvh] overflow-hidden select-none"
-      style={{ backgroundColor: 'var(--color-bg)' }}
+      style={{ backgroundColor: 'var(--color-bg)', touchAction: activeIndex === 0 ? 'none' : 'pan-y' }}
     >
       {/* Floating Category Indicator Tabs (Visible on Menu Course Slides 1, 2, 3) */}
       {activeIndex >= 1 && activeIndex <= 3 && (
-        <div className="absolute top-20 sm:top-22 left-1/2 -translate-x-1/2 z-[55] flex items-center gap-2 p-1.5 rounded-full bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md shadow-lg border border-blue-100 dark:border-blue-900 transition-all duration-300">
+        <div className="absolute top-[68px] sm:top-20 left-1/2 -translate-x-1/2 z-[55] flex items-center gap-1 sm:gap-2 p-1 sm:p-1.5 rounded-full bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md shadow-lg border border-blue-100 dark:border-blue-900 transition-all duration-300 max-w-[95vw]">
           {MENU_CATEGORIES.map((cat, idx) => {
             const slideIndex = idx + 1 // Slide 1, 2, 3
             const isActive = activeIndex === slideIndex
+            const shortTitle = cat.title.replace('Handcrafted ', '').replace('Artisan ', '').replace('Signature ', '')
+            const desktopTitle = idx === 2 ? 'Signature Specials' : shortTitle
             return (
               <button
                 key={cat.id}
                 onClick={() => goToSlide(slideIndex)}
-                className={`px-4 sm:px-5 py-2 text-xs font-bold rounded-full transition-all duration-300 cursor-pointer ${
+                className={`px-3 sm:px-5 py-1 sm:py-2 text-[11px] sm:text-xs font-bold rounded-full transition-all duration-300 cursor-pointer whitespace-nowrap ${
                   isActive
                     ? 'bg-[#015de4] text-white shadow-md shadow-blue-500/25 scale-105'
                     : 'text-[#015de4] dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/40'
                 }`}
               >
                 <span className="hidden sm:inline mr-1 opacity-70">0{idx + 1}.</span>
-                <span>{cat.title.replace('Handcrafted ', '').replace('Artisan ', '')}</span>
+                <span className="sm:hidden">{shortTitle}</span>
+                <span className="hidden sm:inline">{desktopTitle}</span>
               </button>
             )
           })}
         </div>
+      )}
+
+      {/* Mobile Slide Indicator Dots — bottom of slides 1-3, hidden on md+ */}
+      {activeIndex >= 1 && activeIndex <= 3 && (
+        <div className="absolute bottom-2 sm:bottom-6 left-1/2 -translate-x-1/2 z-[60] flex md:hidden gap-2 items-center">
+          {MENU_CATEGORIES.map((_, i) => (
+            <motion.button
+              key={i}
+              onClick={() => goToSlide(i + 1)}
+              animate={{
+                width: activeIndex === i + 1 ? 22 : 8,
+                backgroundColor: activeIndex === i + 1 ? '#015de4' : 'rgba(1,93,228,0.3)',
+              }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
+              className="h-2 rounded-full border border-[#015de4]/50"
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Mobile "Swipe Up" hint on Home slide (Slide 0) — hidden on md+ */}
+      {activeIndex === 0 && !swipeHintDismissed && (
+        <motion.div
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 md:hidden z-20 pointer-events-none"
+          animate={{ y: [0, -8, 0] }}
+          transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <span className="text-[10px] text-white/80 font-bold tracking-widest uppercase drop-shadow-md">Swipe up</span>
+          <ChevronUp size={18} className="text-white/80 drop-shadow-md" />
+        </motion.div>
       )}
 
       {/* ========================================================================= */}
@@ -619,6 +697,7 @@ export default function MenuStackSection() {
           transform: `translate3d(0, ${activeIndex > 0 ? '-100%' : '0%'}, 0)`,
           transition: prefersReducedMotion ? 'none' : 'transform 700ms cubic-bezier(0.65, 0, 0.35, 1)',
           willChange: 'transform',
+          touchAction: 'none',
         }}
         className="absolute inset-0 w-full h-full shadow-2xl overflow-hidden flex items-center justify-center"
       >
@@ -635,80 +714,138 @@ export default function MenuStackSection() {
           />
         )}
 
-        {/* Hero content overlay */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 pointer-events-none">
-          <div className="max-w-xl pointer-events-auto">
-            <motion.h1
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[0.95] mb-5 text-[#015de4]"
-              style={{ fontFamily: 'Playfair Display, serif' }}
-            >
-              HAPPY<br />BEGINNING
-            </motion.h1>
+        {/* Dynamic Synchronized Hero Content Overlay */}
+        {(() => {
+          const scrubP = currentFrameDisplay / (TOTAL_FRAMES - 1)
+          const badgeP = Math.min(1, Math.max(0, (scrubP - 0.02) / 0.28))
+          const titleP = Math.min(1, Math.max(0, (scrubP - 0.12) / 0.40))
+          const subP = Math.min(1, Math.max(0, (scrubP - 0.38) / 0.36))
+          const btnP = Math.min(1, Math.max(0, (scrubP - 0.60) / 0.32))
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-lg sm:text-2xl text-slate-700 font-light mb-8 max-w-md tracking-wide leading-relaxed"
-            >
-              Where Every Bite Tells a Story of Sweet Indulgence
-            </motion.p>
+          return (
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 pointer-events-none">
+              <div className="max-w-xl pointer-events-auto">
+                {/* Artisan Patisserie Badge */}
+                <div
+                  style={{
+                    opacity: badgeP,
+                    transform: `translate3d(0, ${(1 - badgeP) * -30}px, 0)`,
+                    transition: prefersReducedMotion ? 'none' : 'opacity 100ms linear, transform 100ms ease-out',
+                  }}
+                  className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border border-blue-100 dark:border-blue-900 text-[#015de4] dark:text-blue-400 text-xs font-bold tracking-widest uppercase mb-4 shadow-sm"
+                >
+                  <Sparkles size={14} />
+                  <span>Artisan Gourmet Patisserie</span>
+                </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
-            >
-              <button
-                onClick={() => goToSlide(1)}
-                className="bg-[#015de4] hover:bg-[#013ec4] text-white font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-full transition-all duration-300 shadow-xl shadow-blue-500/25 hover:shadow-2xl hover:scale-105 active:scale-95 cursor-pointer text-center"
-              >
-                Explore Menu
-              </button>
-              <button
-                onClick={() => {
-                  const lenis = getLenis()
-                  if (lenis) {
-                    lenis.scrollTo('#about', { duration: 1.2 })
-                  } else {
-                    document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' })
-                  }
-                }}
-                className="bg-white/90 hover:bg-[#015de4] text-[#015de4] hover:text-white border-2 border-[#015de4] font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-full transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer text-center"
-              >
-                Our Story
-              </button>
-            </motion.div>
-          </div>
-        </div>
+                <h1
+                  style={{
+                    fontFamily: 'Playfair Display, serif',
+                    opacity: titleP,
+                    transform: `translate3d(0, ${(1 - titleP) * -55}px, 0)`,
+                    transition: prefersReducedMotion ? 'none' : 'opacity 120ms linear, transform 120ms ease-out',
+                  }}
+                  className="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[0.95] mb-5 text-[#015de4]"
+                >
+                  HAPPY<br />BEGINNING
+                </h1>
 
-        {/* Scroll hint indicator */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 cursor-pointer z-10"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                <p
+                  style={{
+                    opacity: subP,
+                    transform: `translate3d(0, ${(1 - subP) * -40}px, 0)`,
+                    transition: prefersReducedMotion ? 'none' : 'opacity 120ms linear, transform 120ms ease-out',
+                  }}
+                  className="text-lg sm:text-2xl text-slate-700 dark:text-slate-200 font-light mb-8 max-w-md tracking-wide leading-relaxed"
+                >
+                  Where Every Bite Tells a Story of Sweet Indulgence
+                </p>
+
+                <div
+                  style={{
+                    opacity: btnP,
+                    transform: `translate3d(0, ${(1 - btnP) * -25}px, 0) scale(${0.92 + btnP * 0.08})`,
+                    pointerEvents: btnP > 0.4 ? 'auto' : 'none',
+                    transition: prefersReducedMotion ? 'none' : 'opacity 120ms linear, transform 120ms ease-out',
+                  }}
+                  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
+                >
+                  <button
+                    onClick={() => goToSlide(1)}
+                    className="bg-[#015de4] hover:bg-[#013ec4] text-white font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-full transition-all duration-300 shadow-xl shadow-blue-500/25 hover:shadow-2xl hover:scale-105 active:scale-95 cursor-pointer text-center"
+                  >
+                    Explore Menu
+                  </button>
+                  <button
+                    onClick={() => {
+                      const lenis = getLenis()
+                      if (lenis) {
+                        lenis.scrollTo('#about', { duration: 1.2 })
+                      } else {
+                        document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' })
+                      }
+                    }}
+                    className="bg-white/90 hover:bg-[#015de4] text-[#015de4] hover:text-white border-2 border-[#015de4] font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-full transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer text-center"
+                  >
+                    Our Story
+                  </button>
+                </div>
+              </div>
+            </div>
+          )
+        })()}
+
+        {/* Dynamic Real-time Assembly / Crafting Hint Indicator */}
+        <div
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 cursor-pointer"
           onClick={() => {
             if (currentFrameRef.current < TOTAL_FRAMES - 1) {
-              const next = Math.min(TOTAL_FRAMES - 1, currentFrameRef.current + 30)
+              const next = Math.min(TOTAL_FRAMES - 1, currentFrameRef.current + 35)
               currentFrameRef.current = next
               setCurrentFrameDisplay(next)
               drawFrame(next)
+              window.dispatchEvent(
+                new CustomEvent('app:hero-progress', {
+                  detail: { progress: next / (TOTAL_FRAMES - 1), activeIndex: 0 },
+                })
+              )
             } else {
               goToSlide(1)
             }
           }}
         >
-          <span className="text-[11px] tracking-widest uppercase font-bold text-[#015de4] dark:text-[#3b82f6]">
-            {currentFrameDisplay < TOTAL_FRAMES - 1
-              ? `Scroll to Craft (${Math.round((currentFrameDisplay / (TOTAL_FRAMES - 1)) * 100)}%)`
-              : 'Scroll to Explore Menu ↓'}
-          </span>
-          <ChevronDown size={18} className="text-[#015de4] dark:text-[#3b82f6]" />
-        </motion.div>
+          {currentFrameDisplay < 10 ? (
+            <motion.div
+              animate={{ y: [0, 6, 0] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 dark:bg-black/90 backdrop-blur-md shadow-xl border border-blue-100 dark:border-blue-900 text-[#015de4] dark:text-blue-300 text-xs font-bold uppercase tracking-widest"
+            >
+              <span>Scroll or Swipe to Craft</span>
+              <ChevronDown size={16} />
+            </motion.div>
+          ) : currentFrameDisplay < TOTAL_FRAMES - 4 ? (
+            <div className="flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/95 dark:bg-black/90 backdrop-blur-md shadow-xl border border-blue-100 dark:border-blue-900">
+              <div className="w-24 h-1.5 rounded-full bg-blue-100 dark:bg-blue-950 overflow-hidden">
+                <div
+                  className="h-full bg-[#015de4] rounded-full transition-all duration-75"
+                  style={{ width: `${Math.round((currentFrameDisplay / (TOTAL_FRAMES - 1)) * 100)}%` }}
+                />
+              </div>
+              <span className="text-xs font-black text-[#015de4] dark:text-blue-300 tabular-nums">
+                Crafting: {Math.round((currentFrameDisplay / (TOTAL_FRAMES - 1)) * 100)}%
+              </span>
+            </div>
+          ) : (
+            <motion.div
+              animate={{ scale: [1, 1.05, 1] }}
+              transition={{ duration: 1.2, repeat: Infinity }}
+              className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#015de4] text-white shadow-xl text-xs font-bold uppercase tracking-widest"
+            >
+              <span>✦ Masterpiece Ready • Scroll to Menu</span>
+              <ChevronDown size={16} />
+            </motion.div>
+          )}
+        </div>
       </div>
 
       {/* ========================================================================= */}
@@ -741,7 +878,7 @@ export default function MenuStackSection() {
             <div
               ref={(el) => { slideWrapperRefs.current[slideIndex] = el }}
               data-lenis-prevent="true"
-              className="w-full h-full overflow-y-auto overscroll-contain pt-36 sm:pt-40 pb-6 px-3 sm:px-6"
+              className="w-full h-full overflow-y-auto overscroll-contain pt-[124px] sm:pt-[144px] pb-4 sm:pb-6 px-2 sm:px-6"
               style={{
                 backgroundColor: 'var(--color-bg)',
                 scrollbarWidth: 'none',
@@ -753,34 +890,34 @@ export default function MenuStackSection() {
                 className="max-w-7xl mx-auto w-full"
               >
                 {/* Category Header */}
-                <div className="text-center mb-6 sm:mb-8">
-                  <div className="inline-flex items-center gap-1.5 text-[#015de4] dark:text-[#3b82f6] text-xs font-bold tracking-widest uppercase mb-1.5">
-                    <Sparkles size={14} />
+                <div className="text-center mb-2.5 sm:mb-6">
+                  <div className="inline-flex items-center gap-1.5 text-[#015de4] dark:text-[#3b82f6] text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-1">
+                    <Sparkles size={12} />
                     <span>Course 0{idx + 1} of 03</span>
                   </div>
                   <h2
-                    className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#015de4] dark:text-[#3b82f6]"
+                    className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#015de4] dark:text-[#3b82f6] leading-tight"
                     style={{ fontFamily: 'Playfair Display, serif' }}
                   >
                     {category.title}
                   </h2>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto font-light">
+                  <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto font-light line-clamp-2 px-4">
                     {category.subtitle}
                   </p>
                 </div>
 
                 {/* Horizontal Scrollable Row with Feel Laban Custom Blue Transparent Left/Right Arrows */}
-                <div className="relative max-w-7xl mx-auto px-2 sm:px-12 group/carousel">
+                <div className="relative max-w-7xl mx-auto px-1 sm:px-12 group/carousel">
                   {/* Left Scroll Arrow */}
                   <button
                     onClick={() => scrollRow(idx, 'left')}
-                    className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#015de4]/20 hover:bg-[#015de4] text-[#015de4] hover:text-white backdrop-blur-md border border-[#015de4]/40 shadow-lg flex items-center justify-center transition-all duration-300 cursor-pointer hover:scale-110 active:scale-95 group/btn"
+                    className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-40 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#015de4]/20 hover:bg-[#015de4] text-[#015de4] hover:text-white backdrop-blur-md border border-[#015de4]/40 shadow-lg flex items-center justify-center transition-all duration-300 cursor-pointer hover:scale-110 active:scale-95 group/btn"
                     aria-label="Scroll left"
                   >
-                    <ChevronLeft size={22} className="group-hover/btn:-translate-x-0.5 transition-transform" />
+                    <ChevronLeft size={18} className="group-hover/btn:-translate-x-0.5 transition-transform" />
                   </button>
 
-                  {/* Horizontal Scroll Track - Circular Doubly Linked List with Mouse Wheel & Drag Support */}
+                  {/* Horizontal Scroll Track - Circular Doubly Linked List with Native Touch Drag & Mouse Support */}
                   <div
                     ref={(el) => { rowRefs.current[idx] = el }}
                     onScroll={() => handleRowScroll(idx)}
@@ -788,70 +925,85 @@ export default function MenuStackSection() {
                     onMouseMove={(e) => handleMouseMove(e, idx)}
                     onMouseUp={handleMouseUp}
                     onMouseLeave={handleMouseUp}
-                    className="carousel-track flex gap-5 sm:gap-6 overflow-x-auto pt-2 pb-6 px-2 select-none cursor-grab active:cursor-grabbing"
+                    className="carousel-track flex gap-4 sm:gap-6 overflow-x-auto pt-2 pb-6 px-2 select-none cursor-grab active:cursor-grabbing"
                     style={{
                       scrollbarWidth: 'none',
                       msOverflowStyle: 'none',
+                      touchAction: 'pan-x',
                     }}
                   >
                     {[0, 1, 2].map((copyIdx) =>
-                      category.items.map((item) => (
-                        <div
-                          key={`${category.id}-${item.id}-copy-${copyIdx}`}
-                          className="flex-none w-72 sm:w-80 h-[430px] sm:h-[450px] flex flex-col justify-between rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 ease-out cursor-pointer hover:-translate-y-2 border-2 border-blue-100 dark:border-blue-900/40 bg-white dark:bg-[#111827]"
-                        >
-                          {/* Product Photo */}
-                          <div className="relative h-48 sm:h-52 overflow-hidden bg-slate-50 dark:bg-slate-900 flex-shrink-0">
-                            <img
-                              src={item.image}
-                              alt={item.name}
-                              className="w-full h-full object-cover transition-transform duration-700 hover:scale-108"
-                              loading="lazy"
-                              onError={(e) => {
-                                (e.target as HTMLImageElement).src = '/images/gallery-1.jpg'
-                              }}
-                            />
-                            {item.badge && (
-                              <div className="absolute top-3.5 left-3.5 bg-[#015de4] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
-                                {item.badge}
-                              </div>
-                            )}
-                          </div>
-
-                          {/* Card Content */}
-                          <div className="p-5 sm:p-6 flex flex-col justify-between flex-1">
-                            <div>
-                              <h3
-                                className="font-black text-lg sm:text-xl mb-1.5 text-[#015de4] dark:text-blue-300 truncate"
-                                style={{ fontFamily: 'Playfair Display, serif' }}
-                                title={item.name}
-                              >
-                                {item.name}
-                              </h3>
-                              <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2 font-normal">
-                                {item.description}
-                              </p>
-                            </div>
-                            <div className="flex items-center justify-between pt-3 border-t border-blue-50 dark:border-gray-800">
-                              <div className="flex items-baseline gap-0.5 text-[#015de4] dark:text-[#3b82f6]">
-                                <span className="font-sans font-bold text-sm sm:text-base">₹</span>
-                                <span className="font-sans font-black text-xl sm:text-2xl tracking-tight">
-                                  {item.price.replace('₹', '')}
-                                </span>
-                              </div>
-                              <button
-                                onClick={() => {
-                                  if (hasMovedRef.current) return
-                                  alert(`Added ${item.name} to order!`)
+                      category.items.map((item) => {
+                        const cardKey = `${category.id}-${item.id}-copy-${copyIdx}`
+                        const isTapped = tappedCard === cardKey
+                        return (
+                          <motion.div
+                            key={cardKey}
+                            data-card="true"
+                            whileTap={{ scale: 0.97 }}
+                            className="flex-none w-[265px] sm:w-80 h-[360px] sm:h-[440px] flex flex-col justify-between rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow duration-300 ease-out cursor-pointer border-2 border-blue-100 dark:border-blue-900/40 bg-white dark:bg-[#111827]"
+                          >
+                            {/* Product Photo */}
+                            <div className="relative h-36 sm:h-52 overflow-hidden bg-slate-50 dark:bg-slate-900 flex-shrink-0">
+                              <img
+                                src={item.image}
+                                alt={item.name}
+                                className="w-full h-full object-cover transition-transform duration-700 hover:scale-108"
+                                loading="lazy"
+                                onError={(e) => {
+                                  (e.target as HTMLImageElement).src = '/images/gallery-1.jpg'
                                 }}
-                                className="bg-[#015de4] hover:bg-[#013ec4] text-white text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full transition-all shadow-md hover:shadow-lg active:scale-95 cursor-pointer"
-                              >
-                                Order Now
-                              </button>
+                              />
+                              {item.badge && (
+                                <div className="absolute top-3 left-3 sm:top-3.5 sm:left-3.5 bg-[#015de4] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded-full shadow-md">
+                                  {item.badge}
+                                </div>
+                              )}
                             </div>
-                          </div>
-                        </div>
-                      ))
+
+                            {/* Card Content */}
+                            <div className="p-4 sm:p-6 flex flex-col justify-between flex-1">
+                              <div>
+                                <h3
+                                  className="font-black text-base sm:text-xl mb-1 text-[#015de4] dark:text-blue-300 truncate"
+                                  style={{ fontFamily: 'Playfair Display, serif' }}
+                                  title={item.name}
+                                >
+                                  {item.name}
+                                </h3>
+                                <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2 font-normal">
+                                  {item.description}
+                                </p>
+                              </div>
+                              <div className="flex items-center justify-between pt-2.5 border-t border-blue-50 dark:border-gray-800">
+                                <div className="flex items-baseline gap-0.5 text-[#015de4] dark:text-[#3b82f6]">
+                                  <span className="font-sans font-bold text-sm sm:text-base">₹</span>
+                                  <span className="font-sans font-black text-xl sm:text-2xl tracking-tight">
+                                    {item.price.replace('₹', '')}
+                                  </span>
+                                </div>
+                                <motion.button
+                                  whileTap={{ scale: 0.9 }}
+                                  animate={isTapped ? { scale: [1, 1.1, 1] } : { scale: 1 }}
+                                  transition={{ duration: 0.3, ease: 'easeOut' }}
+                                  onClick={() => {
+                                    if (hasMovedRef.current) return
+                                    setTappedCard(cardKey)
+                                    setTimeout(() => setTappedCard(null), 1500)
+                                  }}
+                                  className={`text-white text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full transition-colors shadow-md hover:shadow-lg cursor-pointer ${
+                                    isTapped
+                                      ? 'bg-emerald-500'
+                                      : 'bg-[#015de4] hover:bg-[#013ec4]'
+                                  }`}
+                                >
+                                  {isTapped ? '✓ Added!' : 'Order Now'}
+                                </motion.button>
+                              </div>
+                            </div>
+                          </motion.div>
+                        )
+                      })
                     )}
                   </div>
 

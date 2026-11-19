@@ -24,7 +24,39 @@ const NAV_LINKS_RIGHT = [
 export default function Navbar({ scrollY }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [heroProgress, setHeroProgress] = useState(0)
+  const [currentSlideIndex, setCurrentSlideIndex] = useState(0)
   const { theme } = useTheme()
+
+  useEffect(() => {
+    const handleHeroProgress = (e: Event) => {
+      const customEvent = e as CustomEvent<{ progress: number; activeIndex: number }>
+      if (customEvent.detail) {
+        if (typeof customEvent.detail.progress === 'number') {
+          setHeroProgress(customEvent.detail.progress)
+        }
+        if (typeof customEvent.detail.activeIndex === 'number') {
+          setCurrentSlideIndex(customEvent.detail.activeIndex)
+        }
+      }
+    }
+    const handleSlideNav = (e: Event) => {
+      const customEvent = e as CustomEvent<{ index: number }>
+      if (customEvent.detail && typeof customEvent.detail.index === 'number') {
+        setCurrentSlideIndex(customEvent.detail.index)
+        if (customEvent.detail.index > 0) {
+          setHeroProgress(1)
+        }
+      }
+    }
+
+    window.addEventListener('app:hero-progress', handleHeroProgress)
+    window.addEventListener('app:go-slide', handleSlideNav)
+    return () => {
+      window.removeEventListener('app:hero-progress', handleHeroProgress)
+      window.removeEventListener('app:go-slide', handleSlideNav)
+    }
+  }, [])
 
   useEffect(() => {
     const unsubscribe = scrollY.on('change', (val) => {
@@ -63,8 +95,12 @@ export default function Navbar({ scrollY }: NavbarProps) {
   return (
     <>
       <nav
-        className="fixed top-0 left-0 right-0 z-[101] transition-colors duration-300 border-b border-blue-50 dark:border-neutral-800 py-3.5 bg-white dark:bg-black"
-        style={{ backgroundColor: theme === 'dark' ? '#000000' : '#ffffff' }}
+        className="fixed top-0 left-0 right-0 z-[101] transition-all duration-300 border-b border-blue-50 dark:border-neutral-800 py-3.5 bg-white dark:bg-black"
+        style={{
+          backgroundColor: theme === 'dark' ? '#000000' : '#ffffff',
+          transform: currentSlideIndex === 0 ? `translate3d(0, ${(1 - Math.min(1, heroProgress * 1.6)) * -28}px, 0)` : 'translate3d(0, 0, 0)',
+          opacity: currentSlideIndex === 0 ? 0.35 + Math.min(1, heroProgress * 1.6) * 0.65 : 1,
+        }}
       >
         <div className="w-full px-6 sm:px-10 lg:px-14">
           {/* True 3-Part Layout: Left links at left end, Brand centered, Right links at right end */}

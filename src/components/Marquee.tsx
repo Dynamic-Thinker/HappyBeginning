@@ -14,7 +14,7 @@ export default function Marquee() {
         className="flex whitespace-nowrap"
         animate={{ x: ['0%', '-50%'] }}
         transition={{
-          duration: 100,
+          duration: 50,
           ease: 'linear',
           repeat: Infinity,
         }}
