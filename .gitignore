@@ -1,0 +1,4 @@
+.live/
+.agent/
+.planning/
+node_modules/
