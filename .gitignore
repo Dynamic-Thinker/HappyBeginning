@@ -1,4 +1,5 @@
-.live/
 .agent/
 .planning/
 node_modules/
+graphify-out/
+.graphifyignore
