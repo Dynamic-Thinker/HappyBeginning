@@ -18,13 +18,13 @@ export default function FAQPage() {
     <div className="min-h-screen pb-16" style={{ backgroundColor: 'var(--color-bg)' }}>
       <PageHeader
         badge="Direct Answers"
-        title="Questions About Happy Beginning"
-        subtitle="Frequently asked questions about our bowl cakes, Choco Laban bowls, waffles, opening hours, takeaway, and ingredients."
+        title="Frequently Asked Questions"
+        subtitle="Answers about our bowl cakes, Choco Laban, waffles, opening hours, takeaway, allergens and party orders."
         breadcrumbs={[{ label: 'FAQs' }]}
       />
 
-      <div className="-mt-12">
-        <FAQSection />
+      <div>
+        <FAQSection hideHeader={true} />
       </div>
     </div>
   )

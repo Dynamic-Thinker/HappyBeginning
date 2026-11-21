@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight, Sparkles } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 
 interface BreadcrumbItem {
   label: string
@@ -15,23 +15,23 @@ interface PageHeaderProps {
 
 export default function PageHeader({ badge, title, subtitle, breadcrumbs }: PageHeaderProps) {
   return (
-    <div className="pt-28 pb-12 sm:pt-32 sm:pb-16 bg-gradient-to-b from-blue-50/80 via-blue-50/30 to-transparent dark:from-blue-950/40 dark:via-neutral-900/40 dark:to-transparent border-b border-blue-100/60 dark:border-neutral-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div className="pt-20 pb-3 sm:pt-24 sm:pb-4 border-b border-blue-100/60 dark:border-neutral-800 bg-[#FFFDF9]/90 dark:bg-neutral-950/90 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumbs */}
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <nav className="flex items-center justify-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-4">
-            <Link to="/" className="hover:text-[#015de4] transition-colors">
+          <nav className="flex items-center gap-1.5 text-[11px] text-[#604E4B] dark:text-slate-400 mb-1.5">
+            <Link to="/" className="hover:text-[#015de4] transition-colors font-medium">
               Home
             </Link>
             {breadcrumbs.map((bc, idx) => (
               <span key={idx} className="flex items-center gap-1.5">
-                <ChevronRight size={12} className="opacity-60" />
+                <ChevronRight size={11} className="opacity-50" />
                 {bc.href ? (
-                  <Link to={bc.href} className="hover:text-[#015de4] transition-colors">
+                  <Link to={bc.href} className="hover:text-[#015de4] transition-colors font-medium">
                     {bc.label}
                   </Link>
                 ) : (
-                  <span className="font-semibold text-slate-800 dark:text-slate-200">
+                  <span className="font-bold text-[#1E100D] dark:text-slate-200">
                     {bc.label}
                   </span>
                 )}
@@ -40,25 +40,25 @@ export default function PageHeader({ badge, title, subtitle, breadcrumbs }: Page
           </nav>
         )}
 
-        {/* Badge */}
-        {badge && (
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/80 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900/50 text-[#015de4] dark:text-[#3b82f6] text-xs font-bold uppercase tracking-widest mb-3">
-            <Sparkles size={14} />
-            <span>{badge}</span>
-          </div>
-        )}
+        {/* Compact Title Row with optional badge */}
+        <div className="flex flex-wrap items-baseline gap-2.5">
+          <h1
+            className="text-2xl sm:text-3xl font-black text-[#1E100D] dark:text-white tracking-tight"
+            style={{ fontFamily: 'Playfair Display, serif' }}
+          >
+            {title}
+          </h1>
 
-        {/* H1 Heading */}
-        <h1
-          className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight"
-          style={{ fontFamily: 'Playfair Display, serif' }}
-        >
-          {title}
-        </h1>
+          {badge && (
+            <span className="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/80 text-[#015de4] dark:text-[#3b82f6] text-[10px] font-bold uppercase tracking-wider border border-blue-200/60 dark:border-blue-900/50 shadow-xs">
+              {badge}
+            </span>
+          )}
+        </div>
 
-        {/* Subtitle */}
+        {/* Subtitle (Short, high contrast warm chocolate) */}
         {subtitle && (
-          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="mt-1 text-xs sm:text-sm text-[#4A3E3D] dark:text-slate-300 font-normal max-w-3xl line-clamp-1 sm:line-clamp-none">
             {subtitle}
           </p>
         )}

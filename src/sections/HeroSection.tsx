@@ -70,7 +70,7 @@ export default function HeroSection() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-900/50 text-xs font-semibold text-[#015de4] dark:text-[#3b82f6] shadow-xs"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Open 2:00 PM – 11:00 PM • Pari Salai, Mogappair East</span>
+              <span>Open 1:00 PM – 11:00 PM</span>
             </motion.div>
 
             {/* Main Heading H1 */}
@@ -98,47 +98,8 @@ export default function HeroSection() {
               transition={{ duration: 0.5, delay: 0.16, ease: [0.23, 1, 0.32, 1] }}
               className="text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 max-w-2xl font-light leading-relaxed mx-auto lg:mx-0"
             >
-              Layered bowl cakes, chocolate-loaded waffles and creamy laban bowls, made with care in Mogappair East, Chennai.
+              Layered bowl cakes, chocolate-loaded waffles and creamy laban bowls, made with love ❤️
             </motion.p>
-
-            {/* Primary Order Redirection CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.24, ease: [0.23, 1, 0.32, 1] }}
-              className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4"
-            >
-              {/* Order on Zomato */}
-              <a
-                href={SHOP_INFO.zomatoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#E23744] hover:bg-[#c92834] text-white text-base font-bold shadow-lg shadow-red-500/25 active:scale-98 transition-all duration-150"
-              >
-                <ShoppingBag size={18} />
-                <span>Order on Zomato</span>
-              </a>
-
-              {/* Order on District */}
-              <a
-                href={SHOP_INFO.districtUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#1C1C24] dark:bg-[#2A2B36] hover:bg-black text-white text-base font-bold shadow-lg shadow-black/20 active:scale-98 transition-all duration-150 border border-white/10"
-              >
-                <Sparkles size={18} className="text-amber-400" />
-                <span>Order on District</span>
-              </a>
-
-              {/* View Menu Button */}
-              <Link
-                to="/menu/"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-[#015de4] dark:text-[#3b82f6] text-base font-bold border border-blue-200 dark:border-blue-800/60 active:scale-98 transition-all duration-150"
-              >
-                <span>Explore Menu</span>
-                <ArrowRight size={16} />
-              </Link>
-            </motion.div>
 
             {/* Quick Micro Badges */}
             <motion.div
@@ -156,6 +117,23 @@ export default function HeroSection() {
               <span className="flex items-center gap-1.5">
                 <span className="text-[#015de4] dark:text-[#3b82f6]">✓</span> In-store Takeaway &amp; Online Delivery
               </span>
+            </motion.div>
+            
+            {/* Primary Order Redirection CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.24, ease: [0.23, 1, 0.32, 1] }}
+              className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4"
+            >
+              {/* View Menu Button */}
+              <Link
+                to="/menu/"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-[#015de4] dark:text-[#3b82f6] text-base font-bold border border-blue-200 dark:border-blue-800/60 active:scale-98 transition-all duration-150"
+              >
+                <span>Explore Menu</span>
+                <ArrowRight size={16} />
+              </Link>
             </motion.div>
           </div>
 

@@ -26,43 +26,7 @@ export default function MenuIndexPage() {
         breadcrumbs={[{ label: 'Menu' }]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-        {/* Intro Factual Box from PDF */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-blue-50/70 dark:bg-neutral-900 border border-blue-100 dark:border-neutral-800 mb-12 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <h3 className="font-bold text-xl text-slate-900 dark:text-white" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Handcrafted in Mogappair East, Chennai
-            </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-300 font-light leading-relaxed">
-              Prices shown are in-store prices in rupees; prices on Zomato and District may differ. Each item is prepared with fresh ingredients. Allergen note: our desserts may contain wheat, milk, soy and nuts such as pistachio and hazelnut, and some items may contain egg. Please ask before ordering if you have an allergy.
-            </p>
-            <div className="text-xs font-semibold text-[#015de4] dark:text-[#3b82f6] pt-1">
-              {SHOP_INFO.parcelSafeTip}
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <a
-              href={SHOP_INFO.zomatoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#E23744] text-white text-xs font-bold shadow-md active:scale-95 transition-all"
-            >
-              <ShoppingBag size={15} />
-              <span>Order on Zomato</span>
-            </a>
-            <a
-              href={SHOP_INFO.districtUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#1C1C24] dark:bg-neutral-800 text-white text-xs font-bold shadow-md border border-white/10 active:scale-95 transition-all"
-            >
-              <Sparkles size={15} className="text-amber-400" />
-              <span>Order on District</span>
-            </a>
-          </div>
-        </div>
-
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         {/* 5 Distinct Category Exploration Cards */}
         <div className="space-y-8 mb-16">
           {MENU_CATEGORIES.map((cat, idx) => (
@@ -110,6 +74,52 @@ export default function MenuIndexPage() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* In-Store Pricing & Allergen Note (Placed at End of Page) */}
+        <div className="mt-12 p-6 rounded-2xl bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 text-xs text-slate-600 dark:text-slate-400 leading-relaxed space-y-2">
+          <p>
+            <strong className="text-slate-900 dark:text-white">In-Store Pricing Note:</strong> Prices shown are in-store prices in rupees; prices on delivery platforms may differ. Each item is prepared fresh.
+          </p>
+          <p>
+            <strong className="text-slate-900 dark:text-white">Allergens:</strong> Our desserts may contain wheat, milk, soy, and nuts (pistachio, hazelnut), and some items may contain egg. Please ask our team if you have any allergies.
+          </p>
+          <p className="text-[#015de4] dark:text-[#3b82f6] font-semibold">
+            {SHOP_INFO.parcelSafeTip}
+          </p>
+        </div>
+
+        {/* End of Menu Online Order Section */}
+        <div className="mt-16 p-8 sm:p-12 rounded-3xl bg-blue-50/70 dark:bg-neutral-900 border border-blue-100 dark:border-neutral-800 text-center space-y-5">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#015de4] dark:text-[#3b82f6]">
+            Order Online Delivery
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white" style={{ fontFamily: 'Playfair Display, serif' }}>
+            Ready to Place Your Order?
+          </h3>
+          <p className="text-sm text-slate-600 dark:text-slate-300 max-w-lg mx-auto font-light">
+            Visit our counter in Mogappair East, or order through our online delivery partners on Zomato and District.
+          </p>
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href={SHOP_INFO.zomatoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-[#E23744] hover:bg-[#c92834] text-white text-xs font-bold shadow-md active:scale-95 transition-all"
+            >
+              <ShoppingBag size={16} />
+              <span>Order on Zomato</span>
+            </a>
+            <a
+              href={SHOP_INFO.districtUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-[#1C1C24] dark:bg-neutral-800 hover:bg-black text-white text-xs font-bold shadow-md border border-white/10 active:scale-95 transition-all"
+            >
+              <Sparkles size={16} className="text-amber-400" />
+              <span>Order on District</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

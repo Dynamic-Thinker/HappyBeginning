@@ -23,8 +23,8 @@ export default function FindUsPage() {
         breadcrumbs={[{ label: 'Find Us / Location' }]}
       />
 
-      <div className="-mt-12">
-        <FindUsSection />
+      <div>
+        <FindUsSection hideHeader={true} />
       </div>
     </div>
   )

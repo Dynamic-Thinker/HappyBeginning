@@ -19,22 +19,15 @@ export default function OrderOnlinePage() {
   return (
     <div className="min-h-screen pb-24" style={{ backgroundColor: 'var(--color-bg)' }}>
       <PageHeader
-        badge="Instant Delivery &amp; Takeaway"
+        badge="Instant Delivery & Takeaway"
         title="Order Online in Mogappair"
         subtitle="Order our layered bowl cakes, chocolate waffles, and viral Choco Laban bowls on Zomato or District, or message us on WhatsApp."
         breadcrumbs={[{ label: 'Order Online' }]}
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 space-y-12">
-        {/* Intro Guidance from PDF */}
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-light leading-relaxed">
-            Order our bowl cakes, waffles and laban bowls on Zomato or District, or message us on WhatsApp. To take away, visit our Mogappair East shop between 2 PM and 11 PM. Delivery areas depend on the app, so enter your address on Zomato or District to check.
-          </p>
-        </div>
-
-        {/* Dual Ordering Portals */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-8">
+        {/* Dual Ordering Portals (Immediate Initial View) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {/* Zomato Portal */}
           <div className="p-8 rounded-3xl bg-white dark:bg-neutral-900 border-2 border-red-100 dark:border-red-950/60 shadow-xl flex flex-col justify-between space-y-6">
             <div className="space-y-4">

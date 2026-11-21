@@ -19,27 +19,27 @@ export default function PartyOrdersPage() {
   return (
     <div className="min-h-screen pb-24" style={{ backgroundColor: 'var(--color-bg)' }}>
       <PageHeader
-        badge="Celebrations &amp; Bulk Orders"
+        badge="Celebrations & Bulk Orders"
         title="Party and Bulk Orders"
         subtitle="Make your birthdays, office events, and family celebrations memorable with customized boxes of bowl cakes and mini pancakes."
         breadcrumbs={[{ label: 'Party Orders' }]}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 space-y-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-8">
         {/* Intro Guidance from PDF */}
-        <div className="p-8 rounded-3xl bg-blue-50/70 dark:bg-neutral-900 border border-blue-100 dark:border-neutral-800 space-y-4 text-center">
-          <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 font-light leading-relaxed max-w-2xl mx-auto">
-            Message us on WhatsApp with your event date, number of guests, and favourite flavours. Our team will guide you on the best combination of dessert bowls, brownie cups, and mini pancakes, along with preparation notice.
+        <div className="p-6 rounded-2xl bg-blue-50/70 dark:bg-neutral-900 border border-blue-100 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-light leading-relaxed max-w-xl">
+            Message us on WhatsApp with your event date and number of guests. Our team will guide you on the best combination of dessert bowls, brownie cups, and mini pancakes.
           </p>
-          <div className="pt-2">
+          <div className="shrink-0">
             <a
               href="https://wa.me/919080488727?text=Hi%20Happy%20Beginning,%20I%20would%20like%20to%20inquire%20about%20a%20party%20or%20bulk%20dessert%20order!"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-[#25D366] hover:bg-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 active:scale-98 transition-all"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#25D366] hover:bg-emerald-600 text-white font-bold text-xs shadow-md active:scale-95 transition-all"
             >
-              <MessageCircle size={18} />
-              <span>Inquire on WhatsApp (+91 90804 88727)</span>
+              <MessageCircle size={16} />
+              <span>Inquire on WhatsApp</span>
             </a>
           </div>
         </div>

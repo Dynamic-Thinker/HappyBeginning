@@ -5,7 +5,6 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import StructuredData from './components/StructuredData'
 import ScrollToTop from './components/ScrollToTop'
-import StickyMobileOrderBar from './components/StickyMobileOrderBar'
 import MascotWidget from './components/Mascot'
 
 // Pages
@@ -75,9 +74,6 @@ export default function App() {
 
         {/* Footer with Site Map Links */}
         <Footer />
-
-        {/* Sticky Mobile Order Bar */}
-        <StickyMobileOrderBar />
 
         {/* Interactive Mascot */}
         <MascotWidget />

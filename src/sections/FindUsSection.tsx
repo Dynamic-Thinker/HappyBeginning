@@ -2,26 +2,28 @@ import { motion } from 'framer-motion'
 import { MapPin, Clock, Phone, Navigation, Sparkles, MessageCircle, CreditCard, ShieldCheck } from 'lucide-react'
 import { SHOP_INFO } from '../data/happyBeginningData'
 
-export default function FindUsSection() {
+export default function FindUsSection({ hideHeader = false }: { hideHeader?: boolean }) {
   return (
-    <section id="locations" className="py-24 relative scroll-mt-20" style={{ backgroundColor: 'var(--color-bg)' }}>
+    <section id="locations" className={`${hideHeader ? 'py-6 sm:py-8' : 'py-24'} relative scroll-mt-20`} style={{ backgroundColor: 'var(--color-bg)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 text-[#015de4] dark:text-[#3b82f6] text-xs font-bold tracking-widest uppercase mb-2">
-            <Sparkles size={14} />
-            <span>Visit Us in Chennai</span>
+        {/* Header (Hidden on dedicated Find Us page to prevent duplicate headings) */}
+        {!hideHeader && (
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-1.5 text-[#015de4] dark:text-[#3b82f6] text-xs font-bold tracking-widest uppercase mb-2">
+              <Sparkles size={14} />
+              <span>Visit Us in Chennai</span>
+            </div>
+            <h2
+              className="text-4xl sm:text-5xl font-black text-[#015de4] dark:text-[#3b82f6]"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+            >
+              Visit Happy Beginning in Mogappair East
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 font-light leading-relaxed">
+              Happy Beginning is at Block 10, Pari Salai, Mogappair East, Chennai 600037, near the 7H bus depot and opposite A2B. We serve dessert lovers across Mogappair, Nolambur, Padi, and Anna Nagar.
+            </p>
           </div>
-          <h2
-            className="text-4xl sm:text-5xl font-black text-[#015de4] dark:text-[#3b82f6]"
-            style={{ fontFamily: 'Playfair Display, serif' }}
-          >
-            Visit Happy Beginning in Mogappair East
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 font-light leading-relaxed">
-            Happy Beginning is at Block 10, Pari Salai, Mogappair East, Chennai 600037, near the 7H bus depot and opposite A2B. We serve dessert lovers across Mogappair, Nolambur, Padi, and Anna Nagar.
-          </p>
-        </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left Column: Store Details & Fast Actions (5 Cols) */}

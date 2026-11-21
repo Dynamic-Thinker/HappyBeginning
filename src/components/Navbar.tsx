@@ -43,17 +43,17 @@ export default function Navbar({ scrollY }: NavbarProps) {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'py-3 bg-white/95 dark:bg-black/95 backdrop-blur-md shadow-md border-b border-blue-100/60 dark:border-neutral-800'
-            : 'py-5 bg-white/85 dark:bg-black/85 backdrop-blur-sm'
+            ? 'py-2.5 bg-[#FFFDF9]/92 dark:bg-neutral-950/92 backdrop-blur-md shadow-md border-b border-blue-100/60 dark:border-neutral-800'
+            : 'py-4 bg-[#FFFDF9]/85 dark:bg-neutral-950/85 backdrop-blur-sm border-b border-blue-100/30'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             
-            {/* Logo */}
+            {/* Logo & Brand Name in Cobalt Blue */}
             <Link
               to="/"
-              className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#015de4] rounded-xl"
+              className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#015de4] rounded-xl"
             >
               <img
                 src="/assets/logo/logo.svg"
@@ -63,16 +63,12 @@ export default function Navbar({ scrollY }: NavbarProps) {
                   (e.target as HTMLImageElement).src = '/logo.svg'
                 }}
               />
-              <div className="flex flex-col">
-                <span
-                  className="font-black text-xl tracking-tight text-slate-900 dark:text-white leading-none group-hover:text-[#015de4] transition-colors"
-                  style={{ fontFamily: 'Playfair Display, serif' }}
-                >
-                  Happy Beginning
-                </span>
-                <span className="text-[10px] uppercase font-bold tracking-widest text-[#015de4] dark:text-[#3b82f6] mt-0.5">
-                  Mogappair East • Chennai
-                </span>
+              <div className="flex items-center">
+                <img
+                  src="/assets/logo/brand_name.svg"
+                  alt="Happy Beginning"
+                  className="h-7 sm:h-8.5 w-auto object-contain transition-transform group-hover:scale-102"
+                />
               </div>
             </Link>
 
@@ -83,7 +79,7 @@ export default function Navbar({ scrollY }: NavbarProps) {
                 className={`text-sm font-semibold transition-colors ${
                   location.pathname === '/'
                     ? 'text-[#015de4] dark:text-[#3b82f6] font-bold'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-[#015de4]'
+                    : 'text-[#241411] dark:text-slate-100 hover:text-[#015de4]'
                 }`}
               >
                 Home
@@ -100,7 +96,7 @@ export default function Navbar({ scrollY }: NavbarProps) {
                   className={`inline-flex items-center gap-1 text-sm font-semibold transition-colors ${
                     location.pathname.startsWith('/menu')
                       ? 'text-[#015de4] dark:text-[#3b82f6] font-bold'
-                      : 'text-slate-700 dark:text-slate-300 hover:text-[#015de4]'
+                      : 'text-[#241411] dark:text-slate-100 hover:text-[#015de4]'
                   }`}
                 >
                   <span>Menu</span>
@@ -163,7 +159,7 @@ export default function Navbar({ scrollY }: NavbarProps) {
                 className={`text-sm font-semibold transition-colors ${
                   location.pathname === '/about/'
                     ? 'text-[#015de4] dark:text-[#3b82f6] font-bold'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-[#015de4]'
+                    : 'text-[#241411] dark:text-slate-100 hover:text-[#015de4]'
                 }`}
               >
                 Our Story
@@ -174,7 +170,7 @@ export default function Navbar({ scrollY }: NavbarProps) {
                 className={`text-sm font-semibold transition-colors ${
                   location.pathname.startsWith('/locations')
                     ? 'text-[#015de4] dark:text-[#3b82f6] font-bold'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-[#015de4]'
+                    : 'text-[#241411] dark:text-slate-100 hover:text-[#015de4]'
                 }`}
               >
                 Find Us
@@ -185,7 +181,7 @@ export default function Navbar({ scrollY }: NavbarProps) {
                 className={`text-sm font-semibold transition-colors ${
                   location.pathname === '/faq/'
                     ? 'text-[#015de4] dark:text-[#3b82f6] font-bold'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-[#015de4]'
+                    : 'text-[#241411] dark:text-slate-100 hover:text-[#015de4]'
                 }`}
               >
                 FAQs
@@ -196,7 +192,7 @@ export default function Navbar({ scrollY }: NavbarProps) {
                 className={`text-sm font-semibold transition-colors ${
                   location.pathname === '/party-orders/'
                     ? 'text-[#015de4] dark:text-[#3b82f6] font-bold'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-[#015de4]'
+                    : 'text-[#241411] dark:text-slate-100 hover:text-[#015de4]'
                 }`}
               >
                 Party Orders
@@ -266,7 +262,7 @@ export default function Navbar({ scrollY }: NavbarProps) {
                 className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-[#015de4] text-white font-bold text-xs shadow-md active:scale-95 transition-all"
               >
                 <ShoppingBag size={15} />
-                <span>Order Online (Zomato / District)</span>
+                <span>Order Online</span>
               </Link>
             </div>
           </motion.div>

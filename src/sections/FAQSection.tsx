@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { HelpCircle, ChevronDown, Sparkles } from 'lucide-react'
 import { FAQ_LIST, SHOP_INFO } from '../data/happyBeginningData'
 
-export default function FAQSection() {
+export default function FAQSection({ hideHeader = false }: { hideHeader?: boolean }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   const toggleItem = (idx: number) => {
@@ -11,24 +11,26 @@ export default function FAQSection() {
   }
 
   return (
-    <section id="faq" className="py-24 relative scroll-mt-20" style={{ backgroundColor: 'var(--color-surface)' }}>
+    <section id="faq" className={`${hideHeader ? 'py-6 sm:py-8' : 'py-24'} relative scroll-mt-20`} style={{ backgroundColor: 'var(--color-surface)' }}>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-1.5 text-[#015de4] dark:text-[#3b82f6] text-xs font-bold tracking-widest uppercase mb-2">
-            <Sparkles size={14} />
-            <span>Got Questions?</span>
+        {/* Section Heading (Hidden on dedicated FAQ page) */}
+        {!hideHeader && (
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-1.5 text-[#015de4] dark:text-[#3b82f6] text-xs font-bold tracking-widest uppercase mb-2">
+              <Sparkles size={14} />
+              <span>Got Questions?</span>
+            </div>
+            <h2
+              className="text-4xl sm:text-5xl font-black text-[#015de4] dark:text-[#3b82f6]"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+            >
+              Frequently Asked Questions
+            </h2>
+            <p className="mt-3 text-base text-slate-600 dark:text-slate-300 font-light max-w-xl mx-auto">
+              Everything you need to know about our bowl cakes, waffles, Choco Laban, and takeaway orders.
+            </p>
           </div>
-          <h2
-            className="text-4xl sm:text-5xl font-black text-[#015de4] dark:text-[#3b82f6]"
-            style={{ fontFamily: 'Playfair Display, serif' }}
-          >
-            Frequently Asked Questions
-          </h2>
-          <p className="mt-3 text-base text-slate-600 dark:text-slate-300 font-light max-w-xl mx-auto">
-            Everything you need to know about our bowl cakes, waffles, Choco Laban, and takeaway orders.
-          </p>
-        </div>
+        )}
 
         {/* FAQ Accordion List */}
         <div className="space-y-4">

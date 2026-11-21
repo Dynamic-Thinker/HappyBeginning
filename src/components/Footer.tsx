@@ -26,10 +26,12 @@ export default function Footer() {
                 }}
               />
               <div>
-                <span className="font-black text-2xl tracking-tight block" style={{ fontFamily: 'Playfair Display, serif' }}>
-                  Happy Beginning
-                </span>
-                <span className="text-xs uppercase tracking-widest text-blue-200">
+                <img
+                  src="/assets/logo/brand_name.svg"
+                  alt="Happy Beginning"
+                  className="h-8 w-auto object-contain brightness-0 invert"
+                />
+                <span className="text-xs uppercase tracking-widest text-blue-100 font-semibold block mt-0.5">
                   {SHOP_INFO.tagline}
                 </span>
               </div>

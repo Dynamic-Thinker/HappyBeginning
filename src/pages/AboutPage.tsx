@@ -18,13 +18,13 @@ export default function AboutPage() {
     <div className="min-h-screen pb-16" style={{ backgroundColor: 'var(--color-bg)' }}>
       <PageHeader
         badge="Chennai Dessert Brand"
-        title="Our Story &amp; Founders"
+        title="Our Story & Founders"
         subtitle="Meet Ambika and Hari Haran, the founders behind Happy Beginning in Mogappair East, Chennai."
         breadcrumbs={[{ label: 'About Our Brand' }]}
       />
 
-      <div className="-mt-12">
-        <AboutSection />
+      <div>
+        <AboutSection hideHeader={true} />
       </div>
     </div>
   )

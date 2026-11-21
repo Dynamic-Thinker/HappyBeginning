@@ -45,27 +45,29 @@ function AnimatedCounter({ target, suffix = '', duration = 1800 }: { target: num
   )
 }
 
-export default function AboutSection() {
+export default function AboutSection({ hideHeader = false }: { hideHeader?: boolean }) {
   return (
-    <section id="about" className="py-24 relative scroll-mt-16" style={{ backgroundColor: 'var(--color-bg)' }}>
+    <section id="about" className={`${hideHeader ? 'py-6 sm:py-8' : 'py-24'} relative scroll-mt-16`} style={{ backgroundColor: 'var(--color-bg)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 text-[#015de4] dark:text-[#3b82f6] text-xs font-bold tracking-widest uppercase mb-2">
-            <Sparkles size={14} />
-            <span>Our Heritage</span>
+        {/* Header (Hidden on dedicated About page to avoid double headings) */}
+        {!hideHeader && (
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-1.5 text-[#015de4] dark:text-[#3b82f6] text-xs font-bold tracking-widest uppercase mb-2">
+              <Sparkles size={14} />
+              <span>Our Heritage</span>
+            </div>
+            <h2
+              className="text-4xl sm:text-5xl font-black text-[#015de4] dark:text-[#3b82f6]"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+            >
+              The Story Behind Happy Beginning
+            </h2>
+            <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300 font-light">
+              Founded by Ambika and Hari Haran with a heartfelt mission for Chennai dessert lovers.
+            </p>
           </div>
-          <h2
-            className="text-4xl sm:text-5xl font-black text-[#015de4] dark:text-[#3b82f6]"
-            style={{ fontFamily: 'Playfair Display, serif' }}
-          >
-            The Story Behind Happy Beginning
-          </h2>
-          <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300 font-light">
-            Founded by Ambika and Hari Haran with a heartfelt mission for Chennai dessert lovers.
-          </p>
-        </div>
+        )}
 
         {/* Story Card Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">

@@ -6,6 +6,7 @@ export interface MenuItem {
   priceDisplay: string
   description: string
   image: string
+  transparent?: string
   badge?: 'Bestseller' | 'Must Try' | 'House Signature' | 'Classic' | 'Popular'
   pieces?: string
 }
@@ -83,6 +84,7 @@ export const BOWL_CAKE_ITEMS: MenuItem[] = [
     priceDisplay: '₹220',
     description: 'Our house signature layered cake bowl — the ultimate blend of sponge, rich creams, premium chocolate ganache and secret crunch.',
     image: '/assets/menu/bowl-cakes/signature_bowl_cake.png',
+    transparent: '/assets/best_seller/signature_bowl_cake-transparent.png',
     badge: 'House Signature',
   },
   {
@@ -93,6 +95,7 @@ export const BOWL_CAKE_ITEMS: MenuItem[] = [
     priceDisplay: '₹160',
     description: 'Brings white, milk and dark chocolate together over soft cake layers for a balanced, harmonious chocolate high.',
     image: '/assets/menu/bowl-cakes/trippy_triple_chocolate.png',
+    transparent: '/assets/best_seller/trippy_triple_chocolate-transparent-bg.png',
     badge: 'Bestseller',
   },
   {
@@ -168,6 +171,8 @@ export const BOWL_CAKE_ITEMS: MenuItem[] = [
     priceDisplay: '₹190',
     description: 'Silky smooth hazelnut-infused milk cream and white chocolate blend inspired by Kinder.',
     image: '/assets/menu/bowl-cakes/kinder_surprise.png',
+    transparent: '/assets/best_seller/kinder_surprise-transparent-bg.png',
+    badge: 'Bestseller'
   },
   {
     id: 'bc-nutella',
@@ -190,6 +195,7 @@ export const CHOCO_LABAN_ITEMS: MenuItem[] = [
     priceDisplay: '₹299',
     description: 'Our top signature laban bowl: pure pistachio cream, velvety Nutella, soft cake, and crispy buttered kunafa.',
     image: '/assets/menu/choco-laban/pista_nutella_dream.png',
+    transparent: '/assets/best_seller/pista_nutella_dream-transparent.png',
     badge: 'Must Try',
   },
   {
@@ -200,6 +206,7 @@ export const CHOCO_LABAN_ITEMS: MenuItem[] = [
     priceDisplay: '₹269',
     description: 'Triple chocolate layers (dark, milk, white) flowing over creamy laban, cake, and roasted golden kunafa.',
     image: '/assets/menu/choco-laban/triple_addiction.png',
+    transparent: '/assets/best_seller/triple_addiction-transparent.png',
     badge: 'Bestseller',
   },
   {
@@ -250,6 +257,7 @@ export const TRUFFLE_DELIGHT_ITEMS: MenuItem[] = [
     priceDisplay: '₹209',
     description: 'Layered triple-chocolate brownie cup with dark, milk, and white ganache. The customer favourite.',
     image: '/assets/menu/truffle-delight/triple_choco_delight.png',
+    transparent: '/assets/best_seller/triple_choco_delight-transparent.png',
     badge: 'Bestseller',
   },
   {
@@ -317,7 +325,8 @@ export const WAFFLE_ITEMS: MenuItem[] = [
     price: 89,
     priceDisplay: '₹89',
     description: 'Freshly pressed golden Belgian waffle smothered in molten Belgian milk chocolate.',
-    image: '/assets/menu/pastry/belgium_waffle.png',
+    image: '/assets/menu/waffles/Chocolate_drizzle_on_waffle_63cd2831.jpg',
+    transparent: '/assets/best_seller/Chocolate_drizzle_on_waffle_63cd2831-transparent.png',
     badge: 'Bestseller',
   },
   {
@@ -327,7 +336,7 @@ export const WAFFLE_ITEMS: MenuItem[] = [
     price: 159,
     priceDisplay: '₹159',
     description: 'Warm crisp waffle coated in caramelised Lotus speculoos spread and crunchy biscuit crumbles.',
-    image: '/assets/menu/pastry/biscoff_waffle.png',
+    image: '/assets/menu/waffles/Biscoff_waffle_on_white_surface_3899d47c.jpg',
     badge: 'Must Try',
   },
   {
@@ -337,7 +346,7 @@ export const WAFFLE_ITEMS: MenuItem[] = [
     price: 129,
     priceDisplay: '₹129',
     description: 'Generously coated with warm, pure Nutella hazelnut spread across every deep waffle pocket.',
-    image: '/assets/menu/pastry/nutella_waffle.png',
+    image: '/assets/menu/waffles/Nutella_drizzled_over_golden_waffle_88665e99.jpg',
   },
   {
     id: 'wf-rich-pistachio',
@@ -346,7 +355,7 @@ export const WAFFLE_ITEMS: MenuItem[] = [
     price: 169,
     priceDisplay: '₹169',
     description: 'Creamy artisanal pistachio spread with roasted pistachio slivers on a hot waffle.',
-    image: '/assets/menu/pastry/pistachio_waffle.png',
+    image: '/assets/menu/waffles/Pistachio_waffle_on_white_surface_fb7ea8e8.jpg',
   },
   {
     id: 'wf-kinder-surprise',
@@ -355,7 +364,7 @@ export const WAFFLE_ITEMS: MenuItem[] = [
     price: 169,
     priceDisplay: '₹169',
     description: 'Silky hazelnut milk cream and white chocolate drizzle topped with Kinder pieces.',
-    image: '/assets/menu/pastry/waffles_menu.jpeg',
+    image: '/assets/menu/waffles/Kinder_chocolate_waffle_on_surface_3ea43470.jpg',
   },
   {
     id: 'wf-dark-choco',
@@ -364,7 +373,7 @@ export const WAFFLE_ITEMS: MenuItem[] = [
     price: 89,
     priceDisplay: '₹89',
     description: 'For pure cocoa lovers: robust bittersweet dark chocolate sauce on a crisp waffle.',
-    image: '/assets/menu/pastry/waffles_menu.jpeg',
+    image: '/assets/menu/waffles/Dark_chocolate_waffle_with_drizzle_1ed8f6fe.jpg',
   },
   {
     id: 'wf-white-choco',
@@ -373,7 +382,7 @@ export const WAFFLE_ITEMS: MenuItem[] = [
     price: 89,
     priceDisplay: '₹89',
     description: 'Sweet and creamy melted white chocolate dripping into hot golden waffle pockets.',
-    image: '/assets/menu/pastry/waffles_menu.jpeg',
+    image: '/assets/menu/waffles/White_chocolate_waffle_drizzled_81ca5ffc.jpg',
   },
   {
     id: 'wf-strawberry',
@@ -382,7 +391,7 @@ export const WAFFLE_ITEMS: MenuItem[] = [
     price: 89,
     priceDisplay: '₹89',
     description: 'Sweet strawberry compote and fruit drizzle with creamy white chocolate accents.',
-    image: '/assets/menu/pastry/waffles_menu.jpeg',
+    image: '/assets/menu/waffles/Strawberry_waffle_on_white_surface_f23ee91b.jpg',
   },
   {
     id: 'wf-blueberry',
@@ -391,7 +400,7 @@ export const WAFFLE_ITEMS: MenuItem[] = [
     price: 109,
     priceDisplay: '₹109',
     description: 'Lush tart-sweet blueberry fruit reduction with silky white chocolate topping.',
-    image: '/assets/menu/pastry/waffles_menu.jpeg',
+    image: '/assets/menu/waffles/Blueberry_waffle_with_drizzle_054e9b81.jpg',
   },
   {
     id: 'wf-trippy-triple',
@@ -400,7 +409,7 @@ export const WAFFLE_ITEMS: MenuItem[] = [
     price: 119,
     priceDisplay: '₹119',
     description: 'Dressed with three distinct chocolates: dark, milk, and white chocolate swirls.',
-    image: '/assets/menu/pastry/waffles_menu.jpeg',
+    image: '/assets/menu/waffles/Chocolate_waffle_on_white_surface_985a8ca4.jpg',
   },
   {
     id: 'wf-double-choco',
@@ -409,7 +418,7 @@ export const WAFFLE_ITEMS: MenuItem[] = [
     price: 119,
     priceDisplay: '₹119',
     description: 'A classic union of Belgian dark and creamy milk chocolate.',
-    image: '/assets/menu/pastry/waffles_menu.jpeg',
+    image: '/assets/menu/waffles/Chocolate_waffle_on_white_surface_0fde9875.jpg',
   },
   {
     id: 'wf-oreo-thunder',
@@ -418,7 +427,7 @@ export const WAFFLE_ITEMS: MenuItem[] = [
     price: 139,
     priceDisplay: '₹139',
     description: 'Crushed Oreo cookie crumble, sweet cream, and chocolate fudge.',
-    image: '/assets/menu/pastry/waffles_menu.jpeg',
+    image: '/assets/menu/waffles/Oreo_waffle_with_creamy_drizzle_27318601.jpg',
   },
   {
     id: 'wf-kitkat-heaven',
@@ -427,7 +436,7 @@ export const WAFFLE_ITEMS: MenuItem[] = [
     price: 139,
     priceDisplay: '₹139',
     description: 'Crispy KitKat wafer pieces and milk chocolate sauce over golden waffle.',
-    image: '/assets/menu/pastry/waffles_menu.jpeg',
+    image: '/assets/menu/waffles/Kitkat_waffle_on_white_surface_4c7a36dc.jpg',
   },
   {
     id: 'wf-rainbow-punch',
@@ -436,7 +445,7 @@ export const WAFFLE_ITEMS: MenuItem[] = [
     price: 149,
     priceDisplay: '₹149',
     description: 'Vibrant colourful rainbow sprinkles over sweet white chocolate and strawberry drizzle.',
-    image: '/assets/menu/pastry/waffles_menu.jpeg',
+    image: '/assets/menu/waffles/Rainbow_Punch_waffle_on_surface_cfc565fa.jpg',
   },
 ]
 
@@ -517,8 +526,9 @@ export const ALL_MENU_ITEMS: MenuItem[] = [
 ]
 
 export const BESTSELLER_ITEMS: MenuItem[] = [
-  BOWL_CAKE_ITEMS.find((i) => i.id === 'bc-signature')!,
   BOWL_CAKE_ITEMS.find((i) => i.id === 'bc-trippy-triple')!,
+  BOWL_CAKE_ITEMS.find((i) => i.id === 'bc-kinder-surprise')!,
+  BOWL_CAKE_ITEMS.find((i) => i.id === 'bc-signature')!,
   CHOCO_LABAN_ITEMS.find((i) => i.id === 'cl-pista-nutella')!,
   TRUFFLE_DELIGHT_ITEMS.find((i) => i.id === 'td-triple-choco')!,
   CHOCO_LABAN_ITEMS.find((i) => i.id === 'cl-triple-addiction')!,

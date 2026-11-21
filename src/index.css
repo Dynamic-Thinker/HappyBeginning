@@ -3,24 +3,49 @@
 @variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  --color-bg:           #faf9f6;
-  --color-surface:      #ffffff;
-  --color-primary:      #015de4;
-  --color-primary-dark: #013ec4;
-  --color-card-bg:      #c3d7f5;
-  --color-text:         #1e293b;
+  --color-bg:           #FFFDF9; /* Warm vanilla cream */
+  --color-cream:        #FFF8EE; /* Rich warm cream */
+  --color-cream-soft:   #FEF6EB;
+  --color-surface:      #FFFFFF;
+  --color-primary:      #015de4; /* Electric Cobalt Blue */
+  --color-primary-dark: #0047ba;
+  --color-primary-light:#EBF3FF; /* Powder Blue */
+  --color-powder-blue:  #DCEBFF;
+  --color-card-bg:      #FFFFFF;
+  --color-text:         #241411; /* Deep chocolate text */
+  --color-text-title:   #1E100D; /* Rich dark chocolate */
+  --color-text-body:    #3E2F2C; /* Warm readable chocolate-slate (high contrast, NO light grey) */
+  --color-text-muted:   #604E4B; /* Legible muted chocolate-slate */
+  --color-pink-accent:  #FF4D6D; /* Strawberry pink */
+  --color-pink-soft:    #FFE5EC;
+  --color-yellow-accent:#F59E0B; /* Butter yellow */
+  --color-yellow-soft:  #FEF3C7;
   --color-footer:       #015de4;
+  --font-corporate:     'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-heading:       'Playfair Display', Georgia, serif;
+  --font-calligraphy:   'Caveat', 'Dancing Script', cursive;
   --ease-out:           cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out:       cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-in-out:        cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 [data-theme="dark"] {
   --color-bg:           #070d1e;
+  --color-cream:        #0d1733;
+  --color-cream-soft:   #091126;
   --color-surface:      #0c1630;
   --color-primary:      #3b82f6;
   --color-primary-dark: #2563eb;
+  --color-primary-light:#15264f;
+  --color-powder-blue:  #1b326b;
   --color-card-bg:      #132247;
-  --color-text:         #f1f5f9;
+  --color-text:         #f8fafc;
+  --color-text-title:   #ffffff;
+  --color-text-body:    #e2e8f0;
+  --color-text-muted:   #94a3b8;
+  --color-pink-accent:  #fb7185;
+  --color-pink-soft:    #4c0519;
+  --color-yellow-accent:#fbbf24;
+  --color-yellow-soft:  #451a03;
   --color-footer:       #050b18;
 }
 
@@ -34,8 +59,8 @@ html, body {
   padding: 0;
   overflow-x: hidden;
   background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  color: var(--color-text-body);
+  font-family: var(--font-corporate);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -48,7 +73,56 @@ button, a {
 }
 
 h1, h2, h3, h4, h5 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-heading);
+  color: var(--color-text-title);
+}
+
+.font-calligraphy {
+  font-family: var(--font-calligraphy);
+}
+
+.font-corporate {
+  font-family: var(--font-corporate);
+}
+
+/* Frosted Glass & Glassmorphism Utilities */
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 10px 30px -10px rgba(1, 93, 228, 0.08);
+}
+
+.glassmorphism-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 32px -8px rgba(36, 20, 17, 0.06), 0 4px 12px -2px rgba(1, 93, 228, 0.05);
+}
+
+.glassmorphism-pill {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="dark"] .glassmorphism,
+[data-theme="dark"] .glassmorphism-card {
+  background: rgba(12, 22, 48, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .glassmorphism-pill {
+  background: rgba(15, 27, 58, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 /* Custom Scrollbar Utility */
