@@ -1,116 +1,87 @@
-import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { useTheme } from './hooks/useTheme'
-import { useLenis, getLenis } from './hooks/useLenis'
+import { useLenis } from './hooks/useLenis'
 import Navbar from './components/Navbar'
-import Marquee from './components/Marquee'
-import MenuStackSection from './sections/MenuStackSection'
-import FeaturedItems from './sections/FeaturedItems'
-import AboutSection from './sections/AboutSection'
-import GallerySection from './sections/GallerySection'
-import ContactSection from './sections/ContactSection'
 import Footer from './components/Footer'
+import StructuredData from './components/StructuredData'
+import ScrollToTop from './components/ScrollToTop'
+import StickyMobileOrderBar from './components/StickyMobileOrderBar'
 import MascotWidget from './components/Mascot'
+
+// Pages
+import HomePage from './pages/HomePage'
+import MenuIndexPage from './pages/MenuIndexPage'
+import BowlCakesPage from './pages/BowlCakesPage'
+import TruffleDelightPage from './pages/TruffleDelightPage'
+import WafflesPage from './pages/WafflesPage'
+import ChocoLabanPage from './pages/ChocoLabanPage'
+import StickWafflesPancakesPage from './pages/StickWafflesPancakesPage'
+import AboutPage from './pages/AboutPage'
+import FindUsPage from './pages/FindUsPage'
+import OrderOnlinePage from './pages/OrderOnlinePage'
+import FAQPage from './pages/FAQPage'
+import PartyOrdersPage from './pages/PartyOrdersPage'
 
 export default function App() {
   const { theme } = useTheme()
   const scrollY = useLenis()
 
-  // Transition from Highlights (#featured) up to Menu Stack (Slide 3: Specials)
-  useEffect(() => {
-    let isTransitioning = false
-    let touchStartY = 0
-
-    const handleWheel = (e: WheelEvent) => {
-      if (isTransitioning) return
-      const featuredEl = document.querySelector('#featured') as HTMLElement | null
-      if (!featuredEl) return
-
-      // If user is at or above the top of #featured and scrolls UP:
-      if (e.deltaY < 0 && window.scrollY <= featuredEl.offsetTop + 40 && window.scrollY > 0) {
-        isTransitioning = true
-        // Set Slide 3 (Specials) active in the menu stack
-        window.dispatchEvent(new CustomEvent('app:go-slide', { detail: { index: 3 } }))
-        const lenis = getLenis()
-        if (lenis) {
-          lenis.scrollTo(0, { duration: 0.8 })
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' })
-        }
-        setTimeout(() => {
-          isTransitioning = false
-        }, 1000)
-      }
-    }
-
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].clientY
-    }
-
-    const handleTouchMove = (e: TouchEvent) => {
-      if (isTransitioning) return
-      const featuredEl = document.querySelector('#featured') as HTMLElement | null
-      if (!featuredEl) return
-
-      const deltaY = touchStartY - e.touches[0].clientY
-      // If user swipes down (scrolling up) while at the top of #featured:
-      if (deltaY < -25 && window.scrollY <= featuredEl.offsetTop + 40 && window.scrollY > 0) {
-        isTransitioning = true
-        window.dispatchEvent(new CustomEvent('app:go-slide', { detail: { index: 3 } }))
-        const lenis = getLenis()
-        if (lenis) {
-          lenis.scrollTo(0, { duration: 0.8 })
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' })
-        }
-        setTimeout(() => {
-          isTransitioning = false
-        }, 1000)
-      }
-    }
-
-    window.addEventListener('wheel', handleWheel, { passive: true })
-    window.addEventListener('touchstart', handleTouchStart, { passive: true })
-    window.addEventListener('touchmove', handleTouchMove, { passive: true })
-
-    return () => {
-      window.removeEventListener('wheel', handleWheel)
-      window.removeEventListener('touchstart', handleTouchStart)
-      window.removeEventListener('touchmove', handleTouchMove)
-    }
-  }, [])
-
   return (
-    <div
-      data-theme={theme}
-      className="min-h-screen relative selection:bg-[#015de4] selection:text-white"
-      style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}
-    >
-      <Navbar scrollY={scrollY} />
+    <BrowserRouter>
+      <div
+        data-theme={theme}
+        className="min-h-screen relative selection:bg-[#015de4] selection:text-white"
+        style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}
+      >
+        {/* Scroll To Top on route transition */}
+        <ScrollToTop />
 
-      <main className="relative">
-        {/* Unified 4-Slide Stack: Home (118-Frame Canvas) -> Desserts -> Milkshakes -> Specials */}
-        <MenuStackSection />
+        {/* Schema.org Structured Data */}
+        <StructuredData />
 
-        {/* Highlights Section: Normal Document-Flow Section with Feel Laban Cobalt Gradients */}
-        <FeaturedItems />
+        {/* Navbar Header with Multi-Page Navigation */}
+        <Navbar scrollY={scrollY} />
 
-        {/* Marquee Separator Ribbon */}
-        <div id="marquee-after-menu">
-          <Marquee />
-        </div>
+        {/* Page Content Routes matching 2. Site Map */}
+        <main className="relative">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/menu" element={<MenuIndexPage />} />
+            <Route path="/menu/" element={<MenuIndexPage />} />
+            <Route path="/menu/bowl-cakes" element={<BowlCakesPage />} />
+            <Route path="/menu/bowl-cakes/" element={<BowlCakesPage />} />
+            <Route path="/menu/truffle-delight-brownie-cups" element={<TruffleDelightPage />} />
+            <Route path="/menu/truffle-delight-brownie-cups/" element={<TruffleDelightPage />} />
+            <Route path="/menu/waffles" element={<WafflesPage />} />
+            <Route path="/menu/waffles/" element={<WafflesPage />} />
+            <Route path="/menu/choco-laban" element={<ChocoLabanPage />} />
+            <Route path="/menu/choco-laban/" element={<ChocoLabanPage />} />
+            <Route path="/menu/stick-waffles-mini-pancakes" element={<StickWafflesPancakesPage />} />
+            <Route path="/menu/stick-waffles-mini-pancakes/" element={<StickWafflesPancakesPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/about/" element={<AboutPage />} />
+            <Route path="/locations/mogappair-east" element={<FindUsPage />} />
+            <Route path="/locations/mogappair-east/" element={<FindUsPage />} />
+            <Route path="/order-online" element={<OrderOnlinePage />} />
+            <Route path="/order-online/" element={<OrderOnlinePage />} />
+            <Route path="/faq" element={<FAQPage />} />
+            <Route path="/faq/" element={<FAQPage />} />
+            <Route path="/party-orders" element={<PartyOrdersPage />} />
+            <Route path="/party-orders/" element={<PartyOrdersPage />} />
+            {/* Fallback to Home */}
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </main>
 
-        {/* Brand Heritage & Animated Counter */}
-        <AboutSection />
+        {/* Footer with Site Map Links */}
+        <Footer />
 
-        {/* Visual Feast Gallery */}
-        <GallerySection />
+        {/* Sticky Mobile Order Bar */}
+        <StickyMobileOrderBar />
 
-        {/* Boutique Location & Contact */}
-        <ContactSection />
-      </main>
-
-      <Footer />
-      <MascotWidget />
-    </div>
+        {/* Interactive Mascot */}
+        <MascotWidget />
+      </div>
+    </BrowserRouter>
   )
 }

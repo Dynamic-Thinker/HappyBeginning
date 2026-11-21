@@ -10,55 +10,80 @@
   --color-card-bg:      #c3d7f5;
   --color-text:         #1e293b;
   --color-footer:       #015de4;
+  --ease-out:           cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:       cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 [data-theme="dark"] {
-  --color-bg:           #0a0f1e;
-  --color-surface:      #111827;
+  --color-bg:           #070d1e;
+  --color-surface:      #0c1630;
   --color-primary:      #3b82f6;
   --color-primary-dark: #2563eb;
-  --color-card-bg:      #1e2d4a;
+  --color-card-bg:      #132247;
   --color-text:         #f1f5f9;
-  --color-footer:       #0d1b3e;
+  --color-footer:       #050b18;
 }
 
 * {
   box-sizing: border-box;
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-}
-
-*::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, a {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Custom Scrollbar Utility */
+.scrollbar-none {
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
 }
-
-html::-webkit-scrollbar, body::-webkit-scrollbar {
+.scrollbar-none::-webkit-scrollbar {
   display: none !important;
   width: 0 !important;
   height: 0 !important;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Continuous Brand Ribbon Animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
 }
 
-body {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: 'Inter', sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
+.animate-marquee {
+  display: flex;
+  will-change: transform;
+  animation: marquee 28s linear infinite;
 }
 
-h1, h2, h3, h4, h5 {
-  font-family: 'Playfair Display', serif;
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Accessibility: Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,54 +1,47 @@
-import { Heart, Instagram, Facebook, Phone, ArrowUp } from 'lucide-react'
-import { getLenis } from '../hooks/useLenis'
+import { Link } from 'react-router-dom'
+import { Heart, Instagram, Phone, MapPin, Clock, ArrowUp, ShoppingBag, Sparkles } from 'lucide-react'
+import { SHOP_INFO, MENU_CATEGORIES } from '../data/happyBeginningData'
 
 export default function Footer() {
   const scrollToTop = () => {
-    window.dispatchEvent(new CustomEvent('app:go-slide', { detail: { index: 0 } }))
-    const lenis = getLenis()
-    if (lenis) {
-      lenis.scrollTo(0, { duration: 1.0 })
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
-  }
-
-  const handleNav = (id: string) => {
-    const el = document.querySelector(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
     <footer id="site-footer" className="relative text-white overflow-hidden" style={{ backgroundColor: '#015de4' }}>
-      {/* Wave decorative top line */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-white/20" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-16 border-b border-white/15">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/15">
+          
           {/* Col 1 & 2: Brand */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
               <img
-                src="/logo.svg"
+                src="/assets/logo/logo.svg"
                 alt="Happy Beginning Logo"
-                className="w-12 h-12 object-contain drop-shadow-md rounded-full bg-white p-0.5"
+                className="w-12 h-12 object-contain rounded-full bg-white p-0.5 shadow-md"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = '/logo.svg'
+                }}
               />
               <div>
-                <span className="font-extrabold text-2xl tracking-tight block" style={{ fontFamily: 'Playfair Display, serif' }}>
+                <span className="font-black text-2xl tracking-tight block" style={{ fontFamily: 'Playfair Display, serif' }}>
                   Happy Beginning
                 </span>
                 <span className="text-xs uppercase tracking-widest text-blue-200">
-                  Artisan Desserts &amp; Shakes
+                  {SHOP_INFO.tagline}
                 </span>
               </div>
             </div>
 
-            <p className="text-white/80 text-sm leading-relaxed max-w-sm">
-              Crafted in the spirit of pure indulgence. Every scoop, swirl, and bite is prepared with unmatched passion, honoring traditional sweetness with contemporary flair.
+            <p className="text-white/80 text-sm leading-relaxed max-w-sm font-light">
+              Chennai’s destination for layered bowl cakes, viral Choco Laban, decadent brownie cups, and chocolate-loaded waffles. Crafted with love and dedication in Mogappair East.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="https://instagram.com"
+                href={SHOP_INFO.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="w-10 h-10 rounded-full bg-white/10 hover:bg-white hover:text-[#015de4] flex items-center justify-center transition-all duration-200"
@@ -56,118 +49,153 @@ export default function Footer() {
               >
                 <Instagram size={18} />
               </a>
+
               <a
-                href="https://facebook.com"
+                href={SHOP_INFO.zomatoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white hover:text-[#015de4] flex items-center justify-center transition-all duration-200"
-                aria-label="Facebook"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#E23744] hover:text-white flex items-center justify-center transition-all duration-200 font-bold text-xs"
+                aria-label="Zomato"
               >
-                <Facebook size={18} />
+                Z
               </a>
+
               <a
-                href="https://wa.me"
+                href={SHOP_INFO.districtUrl}
                 target="_blank"
                 rel="noreferrer"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#1C1C24] hover:text-white flex items-center justify-center transition-all duration-200"
+                aria-label="District"
+              >
+                <Sparkles size={16} className="text-amber-300" />
+              </a>
+
+              <a
+                href={`tel:${SHOP_INFO.phoneCall}`}
                 className="w-10 h-10 rounded-full bg-white/10 hover:bg-white hover:text-[#015de4] flex items-center justify-center transition-all duration-200"
-                aria-label="WhatsApp"
+                aria-label="Phone"
               >
                 <Phone size={18} />
               </a>
             </div>
           </div>
 
-          {/* Col 3: Navigation */}
+          {/* Col 3: Menu Pages */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-blue-200 mb-6">
-              Navigation
+            <h4 className="text-sm font-bold uppercase tracking-wider text-blue-200 mb-4">
+              Menu Pages
             </h4>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-2.5 text-sm text-white/85">
               <li>
-                <button onClick={() => handleNav('#menu')} className="hover:text-blue-200 transition-colors">
-                  Full Menu
-                </button>
+                <Link to="/menu/" className="hover:text-white hover:underline transition-colors">
+                  All Menu Index
+                </Link>
               </li>
               <li>
-                <button onClick={() => handleNav('#about')} className="hover:text-blue-200 transition-colors">
-                  Our Story
-                </button>
+                <Link to="/menu/bowl-cakes/" className="hover:text-white hover:underline transition-colors">
+                  Bowl Cakes (11 flavours)
+                </Link>
               </li>
               <li>
-                <button onClick={() => handleNav('#gallery')} className="hover:text-blue-200 transition-colors">
-                  Dessert Gallery
-                </button>
+                <Link to="/menu/choco-laban/" className="hover:text-white hover:underline transition-colors">
+                  Choco Laban Bowls
+                </Link>
               </li>
               <li>
-                <button onClick={() => handleNav('#contact')} className="hover:text-blue-200 transition-colors">
-                  Locations &amp; Contact
-                </button>
+                <Link to="/menu/truffle-delight-brownie-cups/" className="hover:text-white hover:underline transition-colors">
+                  Truffle Brownie Cups
+                </Link>
               </li>
               <li>
-                <button onClick={scrollToTop} className="hover:text-blue-200 transition-colors">
-                  Back to Top
-                </button>
+                <Link to="/menu/waffles/" className="hover:text-white hover:underline transition-colors">
+                  14 Waffle Flavours
+                </Link>
+              </li>
+              <li>
+                <Link to="/menu/stick-waffles-mini-pancakes/" className="hover:text-white hover:underline transition-colors">
+                  Stick Waffles &amp; Pancakes
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 4: Delights */}
+          {/* Col 4: Quick Links */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-blue-200 mb-6">
-              Signatures
+            <h4 className="text-sm font-bold uppercase tracking-wider text-blue-200 mb-4">
+              Quick Links
             </h4>
-            <ul className="space-y-3 text-sm text-white/85">
-              <li>Belgian Waffle Stacks</li>
-              <li>Lotus Biscoff Shakes</li>
-              <li>Alphonso Sticky Rice</li>
-              <li>Warm Molten Lava Ganache</li>
-              <li>Baked Kunafa Delights</li>
+            <ul className="space-y-2.5 text-sm text-white/85">
+              <li>
+                <Link to="/about/" className="hover:text-white hover:underline transition-colors">
+                  About Our Founders
+                </Link>
+              </li>
+              <li>
+                <Link to="/locations/mogappair-east/" className="hover:text-white hover:underline transition-colors">
+                  Find Us (Map &amp; Hours)
+                </Link>
+              </li>
+              <li>
+                <Link to="/order-online/" className="hover:text-white hover:underline transition-colors">
+                  Order Online Delivery
+                </Link>
+              </li>
+              <li>
+                <Link to="/faq/" className="hover:text-white hover:underline transition-colors">
+                  FAQs &amp; Takeaway Info
+                </Link>
+              </li>
+              <li>
+                <Link to="/party-orders/" className="hover:text-white hover:underline transition-colors">
+                  Party &amp; Bulk Orders
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Col 5: Newsletter */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-blue-200 mb-6">
-              Sweet Club
+          {/* Col 5: Location & Timings */}
+          <div className="space-y-3">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-blue-200 mb-4">
+              Store Hours
             </h4>
-            <p className="text-xs text-white/80 leading-relaxed mb-4">
-              Get secret chef specials, new shake launches, and celebration surprises delivered to your inbox.
+            <p className="text-sm text-white/90 font-medium">
+              Daily: <span className="font-bold text-white">2:00 PM – 11:00 PM</span>
             </p>
-            <form onSubmit={(e) => { e.preventDefault(); alert('Subscribed to Happy Beginning Sweet Club!'); }} className="space-y-2">
-              <input
-                type="email"
-                required
-                placeholder="your.email@example.com"
-                className="w-full px-4 py-2.5 rounded-full bg-white/10 placeholder-white/50 text-white text-xs border border-white/20 focus:outline-none focus:bg-white/20 transition-all"
-              />
-              <button
-                type="submit"
-                className="w-full py-2.5 rounded-full bg-white text-[#015de4] text-xs font-bold hover:bg-blue-50 transition-all shadow-md"
+            <p className="text-xs text-white/75 leading-relaxed pt-1">
+              Block 10, Pari Salai, Mogappair East, Chennai 600037
+            </p>
+            <p className="text-xs text-blue-200 font-medium">
+              Near 7H depot, opposite A2B
+            </p>
+            <div className="pt-2">
+              <Link
+                to="/order-online/"
+                className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-white text-[#015de4] text-xs font-bold shadow-sm hover:bg-blue-50 active:scale-98 transition-all"
               >
-                Join Now
-              </button>
-            </form>
+                <ShoppingBag size={14} />
+                <span>Order on Zomato / District</span>
+              </Link>
+            </div>
           </div>
+
         </div>
 
-        {/* Bottom bar */}
+        {/* Bottom Credits & Back to Top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
-          <p>© {new Date().getFullYear()} Happy Beginning. All rights reserved.</p>
-
-          <div className="flex items-center gap-1 text-white/80">
-            <span>Crafted with</span>
-            <Heart size={14} className="text-rose-300 fill-rose-300" />
-            <span>for dessert connoisseurs everywhere</span>
-          </div>
-
+          <p className="flex items-center gap-1">
+            © {new Date().getFullYear()} Happy Beginning. Handcrafted with{' '}
+            <Heart size={12} className="text-red-300 fill-red-300 inline" /> in Mogappair East, Chennai.
+          </p>
           <button
+            type="button"
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 transition-all text-white"
+            className="flex items-center gap-1.5 text-white/90 hover:text-white transition-colors"
           >
-            <span>Top</span>
+            <span>Back to top</span>
             <ArrowUp size={14} />
           </button>
         </div>
+
       </div>
     </footer>
   )
