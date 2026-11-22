@@ -107,7 +107,7 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
     <section
       id="categories-stand"
       onWheel={handleWheel}
-      className="relative min-h-[92vh] py-16 sm:py-24 w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#0c1630] dark:to-[#070d1e] select-none hb-decor-stage"
+      className="relative min-h-[92vh] pt-6 sm:pt-8 pb-12 sm:pb-16 w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#0c1630] dark:to-[#070d1e] select-none hb-decor-stage"
     >
       
       {/* Background Soft Gradients */}
@@ -117,8 +117,8 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
         <div className="absolute bottom-16 left-1/2 -translate-x-1/2 w-48 h-80 rounded-full bg-blue-400/8 dark:bg-blue-600/8 blur-2xl" />
       </div>
 
-      {/* Top Section Header (Moved cleanly to top of spinner) */}
-      <div className="relative z-20 pt-4 sm:pt-6 pb-2 px-4 text-center shrink-0">
+      {/* Top Section Header (Moved cleanly to top with comfortable clearance) */}
+      <div className="relative z-20 pt-2 pb-2 px-4 text-center shrink-0">
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border border-blue-200/60 dark:border-blue-900/40 text-[11px] font-bold uppercase tracking-wider text-[#015de4] dark:text-[#3b82f6] shadow-xs mb-1.5">
           <Eye size={13} className="text-[#015de4]" />
           <span>3D Rotating Category Stand</span>
@@ -131,9 +131,9 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
         </h2>
       </div>
 
-      {/* 3D Rotating Eyewear Stand Division - Pushed down to guarantee clear separation from title */}
+      {/* 3D Rotating Eyewear Stand Division - Shifted down to provide generous whitespace separation from title */}
       <div
-        className="relative z-10 flex-1 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y mt-6 sm:mt-10 mb-2"
+        className="relative z-10 flex-1 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y mt-8 sm:mt-14 mb-2"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
@@ -162,8 +162,8 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
 
             // 3D positioning
             const x = Math.sin(cardAngle) * radiusX
-            // Raised camera perspective by ~25-30 degrees
-            const y = -Math.cos(cardAngle) * radiusY
+            // Raised camera perspective by ~25-30 degrees, centered on base plate
+            const y = -Math.cos(cardAngle) * radiusY + (isMobile ? 8 : 18)
 
             const depth = Math.cos(cardAngle) // 1 in front, -1 in back
             const normalizedDepth = (depth + 1) / 2 // 0 to 1
