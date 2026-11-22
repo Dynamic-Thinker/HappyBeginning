@@ -26,6 +26,37 @@ export default function PartyOrdersPage() {
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-8">
+        {/* Coming Soon / In Progress Alert Banner */}
+        <div className="p-6 rounded-3xl bg-amber-50/90 dark:bg-amber-950/40 border-2 border-amber-200 dark:border-amber-900/60 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-900/60 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0 font-black text-xl">
+              ⏳
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full bg-amber-200/90 dark:bg-amber-900 text-amber-900 dark:text-amber-200 text-[10px] font-black uppercase tracking-wider">
+                  In Progress • Coming Soon
+                </span>
+              </div>
+              <h3 className="text-base font-bold text-[#1E100D] dark:text-white mt-1">
+                Curated Party Packages Are Coming Soon
+              </h3>
+              <p className="text-xs text-[#4A3E3D] dark:text-slate-300 font-light mt-0.5 leading-relaxed">
+                We are finalizing our customized celebration boxes for birthdays, office gatherings, and festivals. In the meantime, custom bulk inquiries are happily taken directly via WhatsApp!
+              </p>
+            </div>
+          </div>
+          <a
+            href={SHOP_INFO.whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#25D366] hover:bg-emerald-600 text-white font-bold text-xs shadow-md active:scale-95 transition-all"
+          >
+            <MessageCircle size={16} />
+            <span>Inquire on WhatsApp</span>
+          </a>
+        </div>
+
         {/* Intro Guidance from PDF */}
         <div className="p-6 rounded-2xl bg-blue-50/70 dark:bg-neutral-900 border border-blue-100 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-light leading-relaxed max-w-xl">

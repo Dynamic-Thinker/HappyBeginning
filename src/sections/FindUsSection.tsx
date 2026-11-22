@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { MapPin, Clock, Phone, Navigation, Sparkles, MessageCircle, CreditCard, ShieldCheck } from 'lucide-react'
+import { MapPin, Clock, Phone, Navigation, Sparkles, MessageCircle, CreditCard, ShieldCheck, Wifi, Car } from 'lucide-react'
 import { SHOP_INFO } from '../data/happyBeginningData'
 
 export default function FindUsSection({ hideHeader = false }: { hideHeader?: boolean }) {
@@ -85,15 +85,24 @@ export default function FindUsSection({ hideHeader = false }: { hideHeader?: boo
               </div>
 
               {/* Amenities */}
-              <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-neutral-900/60 border border-blue-100 dark:border-neutral-800 flex flex-wrap gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                <span className="flex items-center gap-1 bg-white dark:bg-neutral-800 px-3 py-1.5 rounded-full shadow-xs">
-                  <ShieldCheck size={14} className="text-blue-600" /> Hygiene Certified
+              <div className="p-4 rounded-2xl bg-blue-50/70 dark:bg-neutral-900/70 border border-blue-100 dark:border-neutral-800 flex flex-wrap gap-2 text-xs font-semibold text-[#1E100D] dark:text-slate-200">
+                <span className="flex items-center gap-1.5 bg-white dark:bg-neutral-800 px-3 py-1.5 rounded-full shadow-xs border border-blue-100/60 dark:border-neutral-700">
+                  <Car size={14} className="text-[#015de4] dark:text-[#3b82f6]" /> Parking Spaces
                 </span>
-                <span className="flex items-center gap-1 bg-white dark:bg-neutral-800 px-3 py-1.5 rounded-full shadow-xs">
-                  <CreditCard size={14} className="text-blue-600" /> UPI & Cards Accepted
+                <span className="flex items-center gap-1.5 bg-white dark:bg-neutral-800 px-3 py-1.5 rounded-full shadow-xs border border-blue-100/60 dark:border-neutral-700">
+                  <Wifi size={14} className="text-[#015de4] dark:text-[#3b82f6]" /> Free Wi-Fi
                 </span>
-                <span className="flex items-center gap-1 bg-white dark:bg-neutral-800 px-3 py-1.5 rounded-full shadow-xs">
-                  🥡 Takeaway Packaging
+                <span className="flex items-center gap-1.5 bg-white dark:bg-neutral-800 px-3 py-1.5 rounded-full shadow-xs border border-blue-100/60 dark:border-neutral-700">
+                  <ShieldCheck size={14} className="text-emerald-600" /> Hygiene Certified
+                </span>
+                <span className="flex items-center gap-1.5 bg-white dark:bg-neutral-800 px-3 py-1.5 rounded-full shadow-xs border border-blue-100/60 dark:border-neutral-700">
+                  <CreditCard size={14} className="text-[#015de4] dark:text-[#3b82f6]" /> UPI &amp; Cards
+                </span>
+                <span className="flex items-center gap-1.5 bg-white dark:bg-neutral-800 px-3 py-1.5 rounded-full shadow-xs border border-blue-100/60 dark:border-neutral-700">
+                  🥡 Parcel-Safe Takeaway
+                </span>
+                <span className="flex items-center gap-1.5 bg-white dark:bg-neutral-800 px-3 py-1.5 rounded-full shadow-xs border border-blue-100/60 dark:border-neutral-700">
+                  🌱 Egg &amp; Eggless Options
                 </span>
               </div>
             </div>

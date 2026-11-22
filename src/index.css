@@ -161,3 +161,39 @@ h1, h2, h3, h4, h5 {
     scroll-behavior: auto !important;
   }
 }
+
+/* Happy Beginning Decorative System (AGENT-INSTRUCTIONS.md) */
+.hb-decor-stage { position: relative; isolation: isolate; overflow: clip; }
+.hb-decor { position: absolute; z-index: 0; pointer-events: none; user-select: none; }
+.hb-decor img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hb-content { position: relative; z-index: 1; }
+
+.hb-hero-blob { width: clamp(180px, 25vw, 390px); opacity: .95; }
+.hb-hero-sprinkles { width: 76px; top: 12%; left: 49%; transform: rotate(-8deg); }
+.hb-hero-heart { width: 46px; top: 17%; right: 5%; transform: rotate(9deg); }
+.hb-hero-chocolate { width: 54px; opacity: .96; }
+
+.hb-doodle-small { width: 34px; }
+.hb-doodle-medium { width: 58px; }
+.hb-product-float { width: 38px; animation: hb-float 4.8s ease-in-out infinite; }
+.hb-product-float:nth-child(2n) { animation-delay: -1.7s; }
+
+.hb-chocolate-drip { position: absolute; inset: 0 0 auto; width: 100%; height: auto; pointer-events: none; }
+.hb-wave-divider { display: block; width: 100%; height: clamp(55px, 10vw, 130px); object-fit: fill; }
+
+@keyframes hb-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(3deg); }
+}
+@keyframes hb-drift {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  50% { transform: translateX(7px) rotate(3deg); }
+}
+.hb-drift { animation: hb-drift 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-product-float, .hb-drift { animation: none !important; }
+}
+@media (max-width: 700px) {
+  .hb-hide-mobile { display: none !important; }
+}

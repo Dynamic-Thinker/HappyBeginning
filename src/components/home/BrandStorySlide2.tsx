@@ -1,15 +1,19 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Heart, Sparkles, ArrowRight, MapPin, Award, CheckCircle2 } from 'lucide-react'
+import { StoryDecorations } from '../DecorativeElements'
 
 interface BrandStorySlide2Props {
-  isActive: boolean
+  isActive?: boolean
   contentRef?: React.Ref<HTMLDivElement>
 }
 
-export default function BrandStorySlide2({ isActive, contentRef }: BrandStorySlide2Props) {
+export default function BrandStorySlide2({ isActive = true, contentRef }: BrandStorySlide2Props) {
   return (
-    <div className="relative h-full w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#EBF3FF] via-[#E2EDFF] to-[#FFFDF9] dark:from-[#091126] dark:via-[#0c1630] dark:to-[#070d1e]">
+    <section id="story" className="relative py-20 sm:py-28 w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#EBF3FF] via-[#E2EDFF] to-[#FFFDF9] dark:from-[#091126] dark:via-[#0c1630] dark:to-[#070d1e] hb-decor-stage">
+      
+      {/* Decorative Assets from AGENT-INSTRUCTIONS.md */}
+      <StoryDecorations />
       
       {/* Playful Pink & Butter Yellow Accent Decorations (from color_guide.txt) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -138,6 +142,6 @@ export default function BrandStorySlide2({ isActive, contentRef }: BrandStorySli
         <span className="block text-[11px] text-[#015de4] dark:text-[#3b82f6] font-bold mt-0.5">↓</span>
       </div>
 
-    </div>
+    </section>
   )
 }

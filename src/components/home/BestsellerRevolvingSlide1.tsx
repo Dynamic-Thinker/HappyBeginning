@@ -2,9 +2,10 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Sparkles, X, ShoppingBag, ArrowRight, Info, Heart } from 'lucide-react'
 import { BESTSELLER_ITEMS, MenuItem } from '../../data/happyBeginningData'
+import { BestSellersDecorations } from '../DecorativeElements'
 
 interface BestsellerRevolvingSlide1Props {
-  isActive: boolean
+  isActive?: boolean
 }
 
 // Generate static stars for the milkyway galaxy backdrop
@@ -17,7 +18,7 @@ const GALAXY_STARS = Array.from({ length: 42 }, (_, i) => ({
   duration: 2 + (i % 4),
 }))
 
-export default function BestsellerRevolvingSlide1({ isActive }: BestsellerRevolvingSlide1Props) {
+export default function BestsellerRevolvingSlide1({ isActive = true }: BestsellerRevolvingSlide1Props) {
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null)
   const [rotation, setRotation] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
@@ -108,8 +109,11 @@ export default function BestsellerRevolvingSlide1({ isActive }: BestsellerRevolv
   const numItems = BESTSELLER_ITEMS.length
 
   return (
-    <div className="relative h-full w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] select-none">
+    <section id="bestsellers" className="relative min-h-[92vh] py-16 sm:py-24 w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] select-none hb-decor-stage">
       
+      {/* Decorative Assets from AGENT-INSTRUCTIONS.md */}
+      <BestSellersDecorations />
+
       {/* Milky Way Galaxy Atmosphere & Sparkles */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Soft Cosmic Aurora Blurs */}
@@ -339,6 +343,6 @@ export default function BestsellerRevolvingSlide1({ isActive }: BestsellerRevolv
         )}
       </AnimatePresence>
 
-    </div>
+    </section>
   )
 }

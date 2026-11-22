@@ -58,7 +58,7 @@ export default function Navbar({ scrollY }: NavbarProps) {
               <img
                 src="/assets/logo/logo.svg"
                 alt="Happy Beginning Logo"
-                className="w-10 h-10 object-contain drop-shadow-sm rounded-full bg-white p-0.5 border border-blue-100 group-hover:scale-105 transition-transform"
+                className="w-10 h-10 object-contain drop-shadow-sm group-hover:scale-105 transition-transform"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/logo.svg'
                 }}

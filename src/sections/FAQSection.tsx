@@ -37,12 +37,8 @@ export default function FAQSection({ hideHeader = false }: { hideHeader?: boolea
           {FAQ_LIST.map((faq, index) => {
             const isOpen = openIndex === index
             return (
-              <motion.div
+              <div
                 key={index}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.3) }}
                 className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                   isOpen
                     ? 'border-[#015de4] shadow-md bg-white dark:bg-neutral-900'
@@ -87,7 +83,7 @@ export default function FAQSection({ hideHeader = false }: { hideHeader?: boolea
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
+              </div>
             )
           })}
         </div>

@@ -5,10 +5,10 @@ import { Sparkles, ArrowRight, Eye, ChevronRight, ChevronLeft } from 'lucide-rea
 import { MENU_CATEGORIES } from '../../data/happyBeginningData'
 
 interface RotatingStandSlide3Props {
-  isActive: boolean
+  isActive?: boolean
 }
 
-export default function RotatingStandSlide3({ isActive }: RotatingStandSlide3Props) {
+export default function RotatingStandSlide3({ isActive = true }: RotatingStandSlide3Props) {
   const [rotation, setRotation] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
   
@@ -98,9 +98,10 @@ export default function RotatingStandSlide3({ isActive }: RotatingStandSlide3Pro
   const numCategories = MENU_CATEGORIES.length
 
   return (
-    <div
+    <section
+      id="categories-stand"
       onWheel={handleWheel}
-      className="relative h-full w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#0c1630] dark:to-[#070d1e] select-none"
+      className="relative min-h-[92vh] py-16 sm:py-24 w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#0c1630] dark:to-[#070d1e] select-none hb-decor-stage"
     >
       
       {/* Background Soft Gradients */}
@@ -258,6 +259,6 @@ export default function RotatingStandSlide3({ isActive }: RotatingStandSlide3Pro
         </p>
       </div>
 
-    </div>
+    </section>
   )
 }

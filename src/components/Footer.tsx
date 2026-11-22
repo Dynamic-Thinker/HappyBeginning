@@ -20,7 +20,7 @@ export default function Footer() {
               <img
                 src="/assets/logo/logo.svg"
                 alt="Happy Beginning Logo"
-                className="w-12 h-12 object-contain rounded-full bg-white p-0.5 shadow-md"
+                className="w-12 h-12 object-contain drop-shadow-md"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/logo.svg'
                 }}

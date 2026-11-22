@@ -629,4 +629,16 @@ export const FAQ_LIST: FAQItem[] = [
     question: 'Which Happy Beginning desserts are best for takeaway?',
     answer: 'All our bowl cakes, Truffle Delight cups, and Choco Laban bowls come securely packaged in sturdy sealed containers ideal for travel. For waffles and pancakes, ask for our Parcel-Safe Chocolate option for the best taste on the go.',
   },
+  {
+    question: 'Is parking available at Happy Beginning Mogappair East?',
+    answer: 'Yes! Convenient and hassle-free parking spaces for both two-wheelers and cars are readily available directly in front of and alongside our shop on Pari Salai, Mogappair East.',
+  },
+  {
+    question: 'Is free Wi-Fi available at the dessert shop?',
+    answer: 'Yes! We provide complimentary high-speed customer Wi-Fi so you can relax, stream, work, or share your delicious dessert moments while your orders are handcrafted fresh.',
+  },
+  {
+    question: 'Does Happy Beginning have eggless and egg-based dessert options?',
+    answer: 'Yes, we cater to all preferences! We offer a wide variety of 100% vegetarian / eggless bowl cakes, waffles, and brownie cups, prepared with strict ingredient separation. We also serve select traditional egg-based cake recipes. Every menu item clearly indicates its preparation, and our staff is always happy to guide you.',
+  },
 ]

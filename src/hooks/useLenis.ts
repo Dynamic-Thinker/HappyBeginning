@@ -16,11 +16,10 @@ export function useLenis() {
     // Check if the primary input is touch
     const isTouchOnly = window.matchMedia('(pointer: coarse) and (hover: none)').matches
 
-    // On touch-only mobile devices, keep native momentum scrolling pristine
     const lenis = new Lenis({
-      duration: 0.9,
+      duration: 1.2,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: !isTouchOnly,
+      smoothWheel: true,
       syncTouch: false,
     })
 
