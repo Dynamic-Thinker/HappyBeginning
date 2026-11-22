@@ -118,7 +118,7 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
       </div>
 
       {/* Top Section Header (Moved cleanly to top of spinner) */}
-      <div className="relative z-20 pt-6 sm:pt-10 pb-2 px-4 text-center shrink-0">
+      <div className="relative z-20 pt-4 sm:pt-6 pb-2 px-4 text-center shrink-0">
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border border-blue-200/60 dark:border-blue-900/40 text-[11px] font-bold uppercase tracking-wider text-[#015de4] dark:text-[#3b82f6] shadow-xs mb-1.5">
           <Eye size={13} className="text-[#015de4]" />
           <span>3D Rotating Category Stand</span>
@@ -131,16 +131,23 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
         </h2>
       </div>
 
-      {/* 3D Rotating Eyewear Stand Division */}
+      {/* 3D Rotating Eyewear Stand Division - Pushed down to guarantee clear separation from title */}
       <div
-        className="relative z-10 flex-1 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y"
+        className="relative z-10 flex-1 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y mt-6 sm:mt-10 mb-2"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
         {/* Center Stand Pillar & Circular Base Pedestal - Concentric and centered in middle of both X and Y axes */}
-        <div className="absolute w-[300px] sm:w-[440px] lg:w-[580px] h-[160px] sm:h-[220px] lg:h-[260px] rounded-[100%] border-4 border-white/80 dark:border-white/10 bg-white/40 dark:bg-neutral-800/40 backdrop-blur-md shadow-[0_24px_50px_rgba(1,93,228,0.1)] pointer-events-none transform -rotate-x-15">
+        <div
+          className="absolute w-[300px] sm:w-[440px] lg:w-[580px] h-[160px] sm:h-[220px] lg:h-[260px] rounded-[100%] border-4 border-white/80 dark:border-white/10 bg-white/40 dark:bg-neutral-800/40 backdrop-blur-md shadow-[0_24px_50px_rgba(1,93,228,0.1)] pointer-events-none"
+          style={{
+            left: '50%',
+            top: '50%',
+            transform: 'translate(-50%, -50%) rotateX(-15deg)',
+          }}
+        >
           <div className="absolute inset-4 rounded-[100%] border border-blue-200/50 dark:border-blue-900/40" />
         </div>
 
@@ -258,10 +265,6 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
             <ChevronRight size={16} />
           </button>
         </div>
-
-        <p className="text-[11px] text-[#604E4B] dark:text-slate-400 font-medium">
-          Scroll down to see our Store, Hours &amp; FAQs ↓
-        </p>
       </div>
 
     </section>

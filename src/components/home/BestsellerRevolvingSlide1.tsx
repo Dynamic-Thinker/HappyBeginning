@@ -152,7 +152,7 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
       </div>
 
       {/* Top Section Header (Moved to top of spinner) */}
-      <div className="relative z-20 pt-6 sm:pt-10 pb-2 px-4 text-center shrink-0">
+      <div className="relative z-20 pt-4 sm:pt-6 pb-2 px-4 text-center shrink-0">
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md border border-blue-200/60 dark:border-blue-900/40 text-[11px] font-bold uppercase tracking-wider text-[#015de4] dark:text-[#3b82f6] shadow-xs mb-2">
           <Sparkles size={13} className="text-[#F59E0B]" />
           <span>Signature Masterpieces</span>
@@ -167,14 +167,21 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
 
       {/* Middle Interactive Revolving Galaxy Carousel */}
       <div
-        className="relative z-10 flex-1 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y"
+        className="relative z-10 flex-1 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y mt-4 sm:mt-8 mb-2"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
         {/* 3D Platform Pedestal Ring - Centered in middle of both X and Y axes */}
-        <div className="absolute w-[320px] sm:w-[480px] lg:w-[620px] h-[180px] sm:h-[240px] lg:h-[300px] rounded-[100%] border-4 border-white/70 dark:border-white/10 bg-white/35 dark:bg-white/5 backdrop-blur-md shadow-[0_24px_50px_rgba(1,93,228,0.12)] pointer-events-none transform -rotate-x-12">
+        <div
+          className="absolute w-[320px] sm:w-[480px] lg:w-[620px] h-[180px] sm:h-[240px] lg:h-[300px] rounded-[100%] border-4 border-white/70 dark:border-white/10 bg-white/35 dark:bg-white/5 backdrop-blur-md shadow-[0_24px_50px_rgba(1,93,228,0.12)] pointer-events-none"
+          style={{
+            left: '50%',
+            top: '50%',
+            transform: 'translate(-50%, -50%) rotateX(-12deg)',
+          }}
+        >
           {/* Inner Groove Ring */}
           <div className="absolute inset-4 rounded-[100%] border border-blue-200/40 dark:border-blue-900/40" />
         </div>
@@ -263,12 +270,6 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
             )
           })}
         </div>
-      </div>
-
-      {/* Bottom Hint Indicator */}
-      <div className="relative z-20 pb-6 text-center text-xs text-[#604E4B] dark:text-slate-400 font-medium">
-        <span>Scroll down to explore our Story &amp; Founders</span>
-        <span className="block text-[11px] text-[#015de4] dark:text-[#3b82f6] font-bold mt-0.5">↓</span>
       </div>
 
       {/* Click-to-Enlarge Modal Sheet with Paused Spin */}
