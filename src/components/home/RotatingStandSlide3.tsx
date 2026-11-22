@@ -10,6 +10,13 @@ interface RotatingStandSlide3Props {
 export default function RotatingStandSlide3({ isActive = true }: RotatingStandSlide3Props) {
   const [rotation, setRotation] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
+  const [isMobile, setIsMobile] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 640 : false))
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 640)
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
   
   const angleRef = useRef(0)
   const velocityRef = useRef(0.0028) // Slow cruising speed
@@ -110,8 +117,8 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
         <div className="absolute bottom-16 left-1/2 -translate-x-1/2 w-48 h-80 rounded-full bg-blue-400/8 dark:bg-blue-600/8 blur-2xl" />
       </div>
 
-      {/* Top Section Header */}
-      <div className="relative z-20 pt-20 sm:pt-24 px-4 text-center">
+      {/* Top Section Header (Moved cleanly to top of spinner) */}
+      <div className="relative z-20 pt-6 sm:pt-10 pb-2 px-4 text-center shrink-0">
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border border-blue-200/60 dark:border-blue-900/40 text-[11px] font-bold uppercase tracking-wider text-[#015de4] dark:text-[#3b82f6] shadow-xs mb-1.5">
           <Eye size={13} className="text-[#015de4]" />
           <span>3D Rotating Category Stand</span>
@@ -122,9 +129,6 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
         >
           Explore by Category
         </h2>
-        <p className="text-xs sm:text-sm text-[#604E4B] dark:text-slate-300 font-light mt-0.5">
-          Swipe horizontally to spin the 3D stand • Tap any card to open dedicated flavours
-        </p>
       </div>
 
       {/* 3D Rotating Eyewear Stand Division */}
@@ -135,19 +139,19 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
-        {/* Center Stand Pillar & Circular Base Pedestal (Eyewear stand aesthetic) */}
-        <div className="absolute w-[280px] sm:w-[420px] h-[160px] sm:h-[220px] rounded-[100%] border-4 border-white/80 dark:border-white/10 bg-white/40 dark:bg-neutral-800/40 backdrop-blur-md shadow-[0_24px_50px_rgba(1,93,228,0.1)] pointer-events-none transform -rotate-x-15 translate-y-24">
+        {/* Center Stand Pillar & Circular Base Pedestal - Concentric and centered in middle of both X and Y axes */}
+        <div className="absolute w-[300px] sm:w-[440px] lg:w-[580px] h-[160px] sm:h-[220px] lg:h-[260px] rounded-[100%] border-4 border-white/80 dark:border-white/10 bg-white/40 dark:bg-neutral-800/40 backdrop-blur-md shadow-[0_24px_50px_rgba(1,93,228,0.1)] pointer-events-none transform -rotate-x-15">
           <div className="absolute inset-4 rounded-[100%] border border-blue-200/50 dark:border-blue-900/40" />
         </div>
 
-        {/* 5 Rotating Category Cards */}
-        <div className="relative w-full h-full max-w-4xl max-h-[580px] flex items-center justify-center">
+        {/* 5 Rotating Category Cards - Perfectly concentric with the base plate */}
+        <div className="relative w-full h-full max-w-4xl flex items-center justify-center pointer-events-none">
           {MENU_CATEGORIES.map((cat, index) => {
             const cardAngle = rotation + (index * 2 * Math.PI) / numCategories
 
-            const isMobile = typeof window !== 'undefined' ? window.innerWidth < 640 : true
-            const radiusX = isMobile ? 125 : 240
-            const radiusY = isMobile ? 40 : 60
+            // Radii: aligned both vertically and horizontally to center of base plate; on mobile circumference reduced
+            const radiusX = isMobile ? 105 : 220
+            const radiusY = isMobile ? 32 : 65
 
             // 3D positioning
             const x = Math.sin(cardAngle) * radiusX
@@ -167,9 +171,11 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
             return (
               <div
                 key={cat.id}
-                className="absolute transform -translate-x-1/2 -translate-y-1/2 will-change-transform transition-transform duration-75"
+                className="absolute will-change-transform transition-transform duration-75 pointer-events-auto"
                 style={{
-                  transform: `translate(${x}px, ${y}px) scale(${scale}) rotateY(${rotateY}deg)`,
+                  left: '50%',
+                  top: '50%',
+                  transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${scale}) rotateY(${rotateY}deg)`,
                   zIndex,
                   opacity,
                 }}

@@ -84,9 +84,9 @@ export default function Footer() {
 
           {/* Col 3: Menu Pages */}
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-blue-200 mb-4">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-blue-200 mb-4">
               Menu Pages
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-sm text-white/85">
               <li>
                 <Link to="/menu/" className="hover:text-white hover:underline transition-colors">
@@ -185,8 +185,8 @@ export default function Footer() {
         {/* Bottom Credits & Back to Top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
           <p className="flex items-center gap-1">
-            © {new Date().getFullYear()} Happy Beginning. Handcrafted with{' '}
-            <Heart size={12} className="text-red-300 fill-red-300 inline" /> in Mogappair East, Chennai.
+            © {new Date().getFullYear()} Happy Beginning.<br/>
+            Handcrafted with ❤️ in Mogappair East, Chennai.
           </p>
           <button
             type="button"

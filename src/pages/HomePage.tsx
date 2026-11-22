@@ -131,9 +131,6 @@ export default function HomePage() {
                 <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-neutral-800 border border-blue-100 dark:border-neutral-700">
                   <Wifi size={13} className="text-[#015de4] dark:text-[#3b82f6]" /> Free Wi-Fi
                 </span>
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-neutral-800 border border-blue-100 dark:border-neutral-700">
-                  🌱 Egg &amp; Eggless Options
-                </span>
               </div>
             </div>
 
@@ -164,14 +161,14 @@ export default function HomePage() {
             Got Questions About Our Desserts?
           </h2>
           <p className="text-xs sm:text-sm text-[#604E4B] dark:text-slate-300 font-light max-w-lg mx-auto">
-            Read our direct answers on parking, free Wi-Fi, eggless options, bowl cake sizing, Choco Laban ingredients, and takeaway packaging.
+            Read our direct answers on parking, eggless options, bowl cake sizing, Choco Laban ingredients, and takeaway packaging.
           </p>
           <div className="pt-2">
             <Link
               to="/faq/"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-blue-50 dark:bg-blue-950 text-[#015de4] dark:text-[#3b82f6] hover:bg-[#015de4] hover:text-white dark:hover:bg-[#015de4] text-xs font-bold transition-all shadow-sm"
             >
-              <span>View All 16 Frequently Asked Questions</span>
+              <span>View Frequently Asked Questions</span>
               <ArrowRight size={14} />
             </Link>
           </div>

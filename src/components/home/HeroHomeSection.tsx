@@ -141,8 +141,6 @@ export default function HeroHomeSection() {
               <span className={storeStatus.isOpen ? 'text-[#015de4] dark:text-[#3b82f6] font-bold' : 'text-rose-600 dark:text-rose-400 font-bold'}>
                 {storeStatus.text}
               </span>
-              <span className="text-amber-500">•</span>
-              <span className="text-xs text-[#604E4B] dark:text-slate-300 font-medium">Mogappair East</span>
             </motion.div>
 
             {/* Main H1 Headline with Calligraphy Flourish */}
@@ -167,7 +165,7 @@ export default function HeroHomeSection() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-sm sm:text-base lg:text-lg text-[#2E201D] dark:text-slate-100 font-medium leading-relaxed max-w-xl mx-auto lg:mx-0 drop-shadow-xs"
+              className="text-sm sm:text-base lg:text-lg text-[#2E201D] dark:text-slate-100 font-bold leading-relaxed max-w-xl mx-auto lg:mx-0 drop-shadow-xs"
             >
               Layered 500 ml bowl cakes, crisp chocolate-loaded Belgian waffles and viral Choco Laban bowls, handcrafted with love in Mogappair East.
             </motion.p>

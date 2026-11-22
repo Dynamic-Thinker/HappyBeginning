@@ -22,6 +22,13 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null)
   const [rotation, setRotation] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
+  const [isMobile, setIsMobile] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 640 : false))
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 640)
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   const angleRef = useRef(0)
   const velocityRef = useRef(0.0035) // Slow cruising speed
@@ -144,8 +151,8 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
         </div>
       </div>
 
-      {/* Top Section Header */}
-      <div className="relative z-20 pt-20 sm:pt-24 px-4 text-center">
+      {/* Top Section Header (Moved to top of spinner) */}
+      <div className="relative z-20 pt-6 sm:pt-10 pb-2 px-4 text-center shrink-0">
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md border border-blue-200/60 dark:border-blue-900/40 text-[11px] font-bold uppercase tracking-wider text-[#015de4] dark:text-[#3b82f6] shadow-xs mb-2">
           <Sparkles size={13} className="text-[#F59E0B]" />
           <span>Signature Masterpieces</span>
@@ -156,9 +163,6 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
         >
           Our Best Sellers
         </h2>
-        <p className="text-xs sm:text-sm text-[#604E4B] dark:text-slate-300 font-light mt-1">
-          Spin the wheel • Tap any dessert to inspect ingredients &amp; price
-        </p>
       </div>
 
       {/* Middle Interactive Revolving Galaxy Carousel */}
@@ -169,22 +173,21 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
-        {/* 3D Platform Pedestal Ring (Matching animation.mp4 glass track) */}
-        <div className="absolute w-[320px] sm:w-[480px] lg:w-[620px] h-[190px] sm:h-[260px] lg:h-[320px] rounded-[100%] border-4 border-white/70 dark:border-white/10 bg-white/35 dark:bg-white/5 backdrop-blur-md shadow-[0_24px_50px_rgba(1,93,228,0.12)] pointer-events-none transform -rotate-x-12">
+        {/* 3D Platform Pedestal Ring - Centered in middle of both X and Y axes */}
+        <div className="absolute w-[320px] sm:w-[480px] lg:w-[620px] h-[180px] sm:h-[240px] lg:h-[300px] rounded-[100%] border-4 border-white/70 dark:border-white/10 bg-white/35 dark:bg-white/5 backdrop-blur-md shadow-[0_24px_50px_rgba(1,93,228,0.12)] pointer-events-none transform -rotate-x-12">
           {/* Inner Groove Ring */}
           <div className="absolute inset-4 rounded-[100%] border border-blue-200/40 dark:border-blue-900/40" />
         </div>
 
-        {/* 7 Orbiting Dessert Items */}
-        <div className="relative w-full h-full max-w-4xl max-h-[580px] flex items-center justify-center">
+        {/* 7 Orbiting Dessert Items - Centered exactly on the base plate */}
+        <div className="relative w-full h-full max-w-4xl flex items-center justify-center pointer-events-none">
           {BESTSELLER_ITEMS.map((item, index) => {
             // Angle around the orbit
             const itemAngle = rotation + (index * 2 * Math.PI) / numItems
             
-            // Mobile vs desktop radii: in mobile it expands top to bottom to fill the screen
-            const isMobile = typeof window !== 'undefined' ? window.innerWidth < 640 : true
-            const radiusX = isMobile ? 130 : 250
-            const radiusY = isMobile ? 180 : 125
+            // Radii: in desktop centered exactly on x and y axes; in mobile circumference reduced, centered vertically while preserving horizontal alignment
+            const radiusX = isMobile ? 125 : 230
+            const radiusY = isMobile ? 65 : 95
 
             // Position on tilted elliptical orbit
             const x = Math.cos(itemAngle) * radiusX
@@ -210,9 +213,11 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
                     setSelectedItem(item)
                   }
                 }}
-                className="absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform duration-75 active:scale-95 will-change-transform"
+                className="absolute cursor-pointer transition-transform duration-75 active:scale-95 will-change-transform pointer-events-auto"
                 style={{
-                  transform: `translate(${x}px, ${y}px) scale(${scale})`,
+                  left: '50%',
+                  top: '50%',
+                  transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${scale})`,
                   zIndex,
                   opacity,
                 }}
