@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { ShoppingBag, Sparkles, MessageCircle, Navigation, Clock, ShieldCheck, ArrowRight } from 'lucide-react'
+import { ShoppingBag, Sparkles, MessageCircle, ArrowRight } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import { SHOP_INFO } from '../data/happyBeginningData'
 

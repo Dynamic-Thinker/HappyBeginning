@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Sparkles, X, ShoppingBag, ArrowRight, Info, Heart } from 'lucide-react'
+import { Sparkles, X, ArrowRight } from 'lucide-react'
 import { BESTSELLER_ITEMS, MenuItem } from '../../data/happyBeginningData'
 import { BestSellersDecorations } from '../DecorativeElements'
 

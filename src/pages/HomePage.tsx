@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Sparkles, ArrowRight, ShoppingBag, MapPin, Clock, MessageCircle, ShieldCheck, Heart, ExternalLink, HelpCircle, Car, Wifi } from 'lucide-react'
+import { Sparkles, ArrowRight, ShoppingBag, MapPin, HelpCircle, Car, Wifi } from 'lucide-react'
 import HeroHomeSection from '../components/home/HeroHomeSection'
 import BestsellerRevolvingSlide1 from '../components/home/BestsellerRevolvingSlide1'
 import BrandStorySlide2 from '../components/home/BrandStorySlide2'

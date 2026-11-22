@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { Sparkles, ArrowRight, Eye, ChevronRight, ChevronLeft } from 'lucide-react'
+import { ArrowRight, Eye, ChevronRight, ChevronLeft } from 'lucide-react'
 import { MENU_CATEGORIES } from '../../data/happyBeginningData'
 
 interface RotatingStandSlide3Props {

@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { Sparkles, MessageCircle, Calendar, Users, Cake, Phone, CheckCircle2 } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import { SHOP_INFO } from '../data/happyBeginningData'
 

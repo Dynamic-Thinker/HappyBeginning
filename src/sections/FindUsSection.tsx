@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { MapPin, Clock, Phone, Navigation, Sparkles, MessageCircle, CreditCard, ShieldCheck, Wifi, Car } from 'lucide-react'
 import { SHOP_INFO } from '../data/happyBeginningData'
 

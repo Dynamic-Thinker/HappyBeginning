@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { Sparkles, Heart, Award, ShieldCheck, Smile } from 'lucide-react'
+import { useInView } from 'framer-motion'
+import { Sparkles, Heart, ShieldCheck, Smile } from 'lucide-react'
 import { SHOP_INFO } from '../data/happyBeginningData'
 
 function AnimatedCounter({ target, suffix = '', duration = 1800 }: { target: number; suffix?: string; duration?: number }) {

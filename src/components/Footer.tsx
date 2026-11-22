@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Heart, Instagram, Phone, MapPin, Clock, ArrowUp, ShoppingBag, Sparkles } from 'lucide-react'
-import { SHOP_INFO, MENU_CATEGORIES } from '../data/happyBeginningData'
+import { Heart, Instagram, Phone, ArrowUp, ShoppingBag, Sparkles } from 'lucide-react'
+import { SHOP_INFO } from '../data/happyBeginningData'
 
 export default function Footer() {
   const scrollToTop = () => {

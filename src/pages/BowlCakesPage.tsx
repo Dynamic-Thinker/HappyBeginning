@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { ShoppingBag, Sparkles, ExternalLink, Info, Check } from 'lucide-react'
+import { ShoppingBag, Sparkles, Info } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import { BOWL_CAKE_ITEMS, SHOP_INFO } from '../data/happyBeginningData'
 

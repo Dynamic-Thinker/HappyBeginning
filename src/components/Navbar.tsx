@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, ShoppingBag, Sparkles, Phone, ChevronDown } from 'lucide-react'
+import { Menu, X, ShoppingBag, ChevronDown } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
-import { SHOP_INFO } from '../data/happyBeginningData'
 
 interface NavbarProps {
   scrollY?: any

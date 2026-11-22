@@ -1,9 +1,8 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { Sparkles, ArrowRight, ShoppingBag, Info } from 'lucide-react'
+import { Sparkles, ArrowRight, ShoppingBag } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
-import { MENU_CATEGORIES, ALL_MENU_ITEMS, SHOP_INFO } from '../data/happyBeginningData'
+import { MENU_CATEGORIES, SHOP_INFO } from '../data/happyBeginningData'
 
 export default function MenuIndexPage() {
   useEffect(() => {

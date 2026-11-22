@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Heart, Sparkles, ArrowRight, MapPin, Award, CheckCircle2 } from 'lucide-react'
+import { Heart, ArrowRight, MapPin, Award } from 'lucide-react'
 import { StoryDecorations } from '../DecorativeElements'
 
 interface BrandStorySlide2Props {

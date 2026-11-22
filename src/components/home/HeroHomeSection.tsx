@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, Sparkles, Heart } from 'lucide-react'
+import { ArrowRight, Heart } from 'lucide-react'
 import { HeroDecorations } from '../DecorativeElements'
 
 function useStoreStatus() {
