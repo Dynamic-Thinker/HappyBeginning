@@ -1,11 +1,22 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Eye, ChevronRight, ChevronLeft } from 'lucide-react'
+import { ArrowRight, Eye, ChevronRight, ChevronLeft, Sparkles } from 'lucide-react'
 import { MENU_CATEGORIES } from '../../data/happyBeginningData'
+import { Decoration } from '../DecorativeElements'
 
 interface RotatingStandSlide3Props {
   isActive?: boolean
 }
+
+// Generate static stars for the milkyway galaxy backdrop
+const GALAXY_STARS = Array.from({ length: 36 }, (_, i) => ({
+  id: i,
+  x: (i * 41) % 100,
+  y: (i * 27) % 100,
+  size: (i % 3) + 1.5,
+  opacity: 0.3 + ((i % 5) * 0.14),
+  duration: 2 + (i % 4),
+}))
 
 export default function RotatingStandSlide3({ isActive = true }: RotatingStandSlide3Props) {
   const [rotation, setRotation] = useState(0)
@@ -66,13 +77,13 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
     const deltaX = e.clientX - lastXRef.current
     const dt = Math.max(now - lastTimeRef.current, 1)
 
-    // Sensitivity
-    const angleDelta = deltaX * 0.005
-    angleRef.current -= angleDelta
+    // Sensitivity (angle increases on drag right so front cards move right with user swipe)
+    const angleDelta = deltaX * 0.0055
+    angleRef.current += angleDelta
     setRotation(angleRef.current)
 
-    // Instantaneous velocity
-    const instantV = -angleDelta / (dt / 16.67)
+    // Instantaneous velocity matching drag direction
+    const instantV = angleDelta / (dt / 16.67)
     velocityRef.current = instantV * 0.7
 
     lastXRef.current = e.clientX
@@ -110,11 +121,39 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
       className="relative min-h-[92vh] pt-6 sm:pt-8 pb-12 sm:pb-16 w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#0c1630] dark:to-[#070d1e] select-none hb-decor-stage"
     >
       
-      {/* Background Soft Gradients */}
+      {/* Milky Way Galaxy Atmosphere & Sparkles (Same as Bestsellers Section) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] rounded-full bg-gradient-to-tr from-blue-300/12 via-amber-200/10 to-pink-300/12 dark:from-blue-600/15 dark:via-neutral-800/20 dark:to-pink-600/10 blur-3xl" />
-        {/* Subtle geometric display pillar glow */}
-        <div className="absolute bottom-16 left-1/2 -translate-x-1/2 w-48 h-80 rounded-full bg-blue-400/8 dark:bg-blue-600/8 blur-2xl" />
+        {/* Soft Cosmic Aurora Blurs */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-gradient-to-tr from-blue-400/12 via-pink-400/10 to-amber-300/12 dark:from-blue-600/15 dark:via-purple-600/10 dark:to-pink-600/12 blur-3xl" />
+        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 w-64 h-80 rounded-full bg-blue-400/8 dark:bg-blue-600/8 blur-2xl" />
+
+        {/* Twinkling Galaxy Stars */}
+        {GALAXY_STARS.map((star) => (
+          <div
+            key={star.id}
+            className="absolute rounded-full bg-white dark:bg-amber-100 shadow-[0_0_8px_rgba(255,255,255,0.85)] animate-pulse"
+            style={{
+              left: `${star.x}%`,
+              top: `${star.y}%`,
+              width: `${star.size}px`,
+              height: `${star.size}px`,
+              opacity: star.opacity,
+              animationDuration: `${star.duration}s`,
+            }}
+          />
+        ))}
+
+        {/* Floating Sparkle Icons */}
+        <div className="absolute top-16 right-10 text-amber-400/60 animate-bounce" style={{ animationDuration: '3.6s' }}>
+          <Sparkles size={20} />
+        </div>
+        <div className="absolute bottom-24 left-8 text-pink-400/60 animate-bounce" style={{ animationDuration: '4.2s' }}>
+          <Sparkles size={18} />
+        </div>
+
+        {/* SVG Doodle Accents from AGENT-INSTRUCTIONS.md */}
+        <Decoration name="doodle-sparkle" className="hb-doodle-medium hb-hide-mobile pointer-events-none" style={{ left: '6%', top: '16%' }} />
+        <Decoration name="doodle-heart-blue" className="hb-doodle-small hb-hide-mobile pointer-events-none" style={{ right: '8%', bottom: '20%' }} />
       </div>
 
       {/* Top Section Header (Moved cleanly to top with comfortable clearance) */}
@@ -187,32 +226,45 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
                   opacity,
                 }}
               >
-                {/* Redesigned Frosted Glass Card with Warm Contrasting Palette */}
-                <div className="w-[215px] sm:w-[250px] rounded-3xl p-3.5 bg-white/92 dark:bg-neutral-900/90 backdrop-blur-xl border-2 border-white dark:border-neutral-700/80 shadow-[0_16px_36px_-8px_rgba(36,20,17,0.12),0_4px_16px_rgba(1,93,228,0.08)] flex flex-col justify-between space-y-2.5">
+                {/* Redesigned Luxury Frosted Glass Card with Specular Rim & Galaxy Depth */}
+                <div className="relative group/card w-[220px] sm:w-[256px] rounded-3xl p-3.5 sm:p-4 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-2xl border-2 border-white/85 dark:border-white/15 shadow-[0_20px_45px_-8px_rgba(1,93,228,0.2),0_4px_16px_rgba(0,0,0,0.06),inset_0_1px_2px_rgba(255,255,255,0.9)] flex flex-col justify-between space-y-3 transition-all duration-300 hover:shadow-[0_28px_60px_-10px_rgba(1,93,228,0.32),0_12px_24px_rgba(0,0,0,0.12)]">
                   
+                  {/* Specular Rim Light Top Highlight */}
+                  <div className="absolute inset-x-4 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none opacity-80" />
+
                   {/* Category Image Cover */}
-                  <div className="relative h-28 sm:h-32 w-full rounded-2xl overflow-hidden bg-slate-100 dark:bg-neutral-800 shadow-inner">
+                  <div className="relative h-32 sm:h-36 w-full rounded-2xl overflow-hidden bg-gradient-to-br from-blue-50/50 to-amber-50/50 dark:from-neutral-800 dark:to-neutral-900 shadow-inner">
                     <img
                       src={cat.coverImage}
                       alt={cat.title}
                       draggable={false}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-108"
                       onError={(e) => {
                         (e.target as HTMLImageElement).src = '/assets/menu/bowl-cakes/signature_bowl_cake.png'
                       }}
                     />
-                    <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#015de4] text-white text-[9px] font-bold uppercase tracking-wider shadow-sm">
+                    
+                    {/* Dark gradient vignette at bottom so price tag pops */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15 pointer-events-none" />
+
+                    {/* Category Badge */}
+                    <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#015de4] to-[#2563eb] text-white text-[9px] font-black uppercase tracking-wider shadow-md shadow-blue-900/30">
                       {cat.badge}
                     </div>
-                    <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-white/90 dark:bg-black/85 backdrop-blur-md text-[10px] font-extrabold text-[#1E100D] dark:text-white shadow-xs">
+
+                    {/* Price Tag with Frosted Glass */}
+                    <div className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/95 dark:bg-neutral-950/90 backdrop-blur-md text-[10px] font-black text-[#1E100D] dark:text-white shadow-md border border-white/70 dark:border-neutral-700">
                       {cat.startingPrice}
                     </div>
                   </div>
 
                   {/* Title & Tagline */}
                   <div className="space-y-1 text-left px-1">
+                    <div className="flex items-center justify-between text-[10px] font-bold text-[#015de4] dark:text-[#3b82f6] uppercase tracking-widest">
+                      <span>0{index + 1} • Happy Beginning</span>
+                    </div>
                     <h3
-                      className="font-bold text-sm sm:text-base text-[#1E100D] dark:text-white truncate"
+                      className="font-black text-base sm:text-lg text-[#1E100D] dark:text-white truncate"
                       style={{ fontFamily: 'Playfair Display, serif' }}
                     >
                       {cat.title}
@@ -225,10 +277,10 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
                   {/* Explore Action Button */}
                   <Link
                     to={`/menu/${cat.slug}/`}
-                    className="w-full py-2 rounded-xl bg-[#015de4] hover:bg-blue-700 text-white text-[11px] font-bold shadow-md shadow-blue-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5"
+                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#015de4] via-[#1264e8] to-[#015de4] hover:brightness-110 text-white text-xs font-black shadow-md shadow-blue-500/25 active:scale-[0.97] transition-all flex items-center justify-center gap-2 group/btn"
                   >
                     <span>View Flavours</span>
-                    <ArrowRight size={12} />
+                    <ArrowRight size={13} className="transition-transform duration-200 group-hover/btn:translate-x-1" />
                   </Link>
 
                 </div>
