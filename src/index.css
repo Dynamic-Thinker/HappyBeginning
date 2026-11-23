@@ -205,3 +205,35 @@ h1, h2, h3, h4, h5 {
 @media (max-width: 700px) {
   .hb-hide-mobile { display: none !important; }
 }
+
+/* Blendy Flavour Showcase Transition Animations */
+@keyframes blendyIn {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes blendyOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+.animate-blendy-in {
+  animation: blendyIn 0.85s cubic-bezier(0.22, 0.8, 0.3, 1) forwards;
+}
+
+.animate-blendy-out {
+  animation: blendyOut 0.85s cubic-bezier(0.22, 0.8, 0.3, 1) forwards;
+}
+
