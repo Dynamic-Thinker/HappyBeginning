@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import PageHeader from '../components/PageHeader'
+import PageAtmosphere from '../components/PageAtmosphere'
 import AboutSection from '../sections/AboutSection'
 
 export default function AboutPage() {
@@ -15,16 +16,20 @@ export default function AboutPage() {
   }, [])
 
   return (
-    <div className="min-h-screen pb-16" style={{ backgroundColor: 'var(--color-bg)' }}>
-      <PageHeader
-        badge="Chennai Dessert Brand"
-        title="Our Story & Founders"
-        subtitle="Meet Ambika and Hari Haran, the founders behind Happy Beginning in Mogappair East, Chennai."
-        breadcrumbs={[{ label: 'About Our Brand' }]}
-      />
+    <div className="relative min-h-screen pb-20 overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] hb-decor-stage">
+      <PageAtmosphere variant="about" />
 
-      <div>
-        <AboutSection hideHeader={true} />
+      <div className="relative z-10">
+        <PageHeader
+          badge="Chennai Dessert Brand"
+          title="Our Story & Founders"
+          subtitle="Meet Ambika and Hari Haran, the founders behind Happy Beginning in Mogappair East, Chennai."
+          breadcrumbs={[{ label: 'About Our Brand' }]}
+        />
+
+        <div>
+          <AboutSection hideHeader={true} />
+        </div>
       </div>
     </div>
   )

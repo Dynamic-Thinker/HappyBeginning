@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import PageHeader from '../components/PageHeader'
+import PageAtmosphere from '../components/PageAtmosphere'
 import FindUsSection from '../sections/FindUsSection'
 
 export default function FindUsPage() {
@@ -15,16 +16,20 @@ export default function FindUsPage() {
   }, [])
 
   return (
-    <div className="min-h-screen pb-16" style={{ backgroundColor: 'var(--color-bg)' }}>
-      <PageHeader
-        badge="Dessert Shop in Mogappair East"
-        title="Find Us in Mogappair East"
-        subtitle="Visit Happy Beginning at Block 10, Pari Salai, Mogappair East, Chennai 600037, near 7H bus depot, opposite A2B."
-        breadcrumbs={[{ label: 'Find Us / Location' }]}
-      />
+    <div className="relative min-h-screen pb-20 overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] hb-decor-stage">
+      <PageAtmosphere variant="location" />
 
-      <div>
-        <FindUsSection hideHeader={true} />
+      <div className="relative z-10">
+        <PageHeader
+          badge="Dessert Shop in Mogappair East"
+          title="Find Us in Mogappair East"
+          subtitle="Visit Happy Beginning at Block 10, Pari Salai, Mogappair East, Chennai 600037, near 7H bus depot, opposite A2B."
+          breadcrumbs={[{ label: 'Find Us / Location' }]}
+        />
+
+        <div>
+          <FindUsSection hideHeader={true} />
+        </div>
       </div>
     </div>
   )

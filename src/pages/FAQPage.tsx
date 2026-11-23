@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import PageHeader from '../components/PageHeader'
+import PageAtmosphere from '../components/PageAtmosphere'
 import FAQSection from '../sections/FAQSection'
 
 export default function FAQPage() {
@@ -15,16 +16,20 @@ export default function FAQPage() {
   }, [])
 
   return (
-    <div className="min-h-screen pb-16" style={{ backgroundColor: 'var(--color-bg)' }}>
-      <PageHeader
-        badge="Direct Answers"
-        title="Frequently Asked Questions"
-        subtitle="Answers about our bowl cakes, Choco Laban, waffles, opening hours, takeaway, allergens and party orders."
-        breadcrumbs={[{ label: 'FAQs' }]}
-      />
+    <div className="relative min-h-screen pb-20 overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] hb-decor-stage">
+      <PageAtmosphere variant="faq" />
 
-      <div>
-        <FAQSection hideHeader={true} />
+      <div className="relative z-10">
+        <PageHeader
+          badge="Direct Answers"
+          title="Frequently Asked Questions"
+          subtitle="Answers about our bowl cakes, Choco Laban, waffles, opening hours, takeaway, allergens and party orders."
+          breadcrumbs={[{ label: 'FAQs' }]}
+        />
+
+        <div>
+          <FAQSection hideHeader={true} />
+        </div>
       </div>
     </div>
   )
