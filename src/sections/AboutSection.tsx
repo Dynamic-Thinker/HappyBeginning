@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+﻿import { useEffect, useState, useRef } from 'react'
 import { useInView, motion } from 'framer-motion'
 import { Sparkles, Heart, ShieldCheck, Smile, Award } from 'lucide-react'
 import { SHOP_INFO } from '../data/happyBeginningData'
@@ -37,7 +37,7 @@ function AnimatedCounter({ target, suffix = '', duration = 1800 }: { target: num
     <div
       ref={ref}
       className="text-3xl sm:text-4xl font-extrabold text-[#015de4] dark:text-[#3b82f6] tabular-nums inline-block leading-none"
-      style={{ fontFamily: 'Playfair Display, serif', fontVariantNumeric: 'tabular-nums' }}
+      style={{ fontFamily: 'var(--font-heading)', fontVariantNumeric: 'tabular-nums' }}
     >
       {count.toLocaleString()}
       {suffix}
@@ -70,7 +70,7 @@ export default function AboutSection({ hideHeader = false }: { hideHeader?: bool
             </div>
             <h2
               className="text-3xl sm:text-5xl font-black text-[#1E100D] dark:text-white tracking-tight"
-              style={{ fontFamily: 'Playfair Display, serif' }}
+              style={{ fontFamily: 'var(--font-heading)' }}
             >
               The Story Behind Happy Beginning
             </h2>
@@ -125,7 +125,7 @@ export default function AboutSection({ hideHeader = false }: { hideHeader?: bool
 
               <h3
                 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#1E100D] dark:text-white leading-tight"
-                style={{ fontFamily: 'Playfair Display, serif' }}
+                style={{ fontFamily: 'var(--font-heading)' }}
               >
                 A Chennai Dessert Brand Born in{' '}
                 <span className="text-[#015de4] dark:text-[#3b82f6]">Mogappair East</span>

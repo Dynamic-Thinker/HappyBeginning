@@ -1,10 +1,10 @@
-import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+﻿import { useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Sparkles, ArrowRight, ShoppingBag } from 'lucide-react'
+import { Sparkles, ShoppingBag } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import PageAtmosphere from '../components/PageAtmosphere'
-import { MENU_CATEGORIES, SHOP_INFO } from '../data/happyBeginningData'
+import MenuZoomStack from '../components/menu/MenuZoomStack'
+import { SHOP_INFO } from '../data/happyBeginningData'
 
 export default function MenuIndexPage() {
   useEffect(() => {
@@ -30,72 +30,17 @@ export default function MenuIndexPage() {
           breadcrumbs={[{ label: 'Menu' }]}
         />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
-          {/* 5 Distinct Category Exploration Cards */}
-          <div className="space-y-8 mb-16">
-            {MENU_CATEGORIES.map((cat, idx) => (
-              <motion.div
-                key={cat.id}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="group rounded-3xl overflow-hidden bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border border-white/80 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(1,93,228,0.12)] hover:-translate-y-1 transition-all duration-300 p-6 sm:p-8 flex flex-col md:flex-row items-center gap-8"
-              >
-                <div className="w-full md:w-72 h-48 sm:h-56 rounded-2xl overflow-hidden bg-slate-50 dark:bg-neutral-800 shrink-0 shadow-inner">
-                  <img
-                    src={cat.coverImage}
-                    alt={cat.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-106 transition-transform duration-500 ease-out"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/assets/menu/bowl-cakes/signature_bowl_cake.png'
-                    }}
-                  />
-                </div>
+        {/* Cinematic Zoom-Stack Slides for Each Category (Full-Screen, Centered Image, Transparent Background) */}
+        <MenuZoomStack />
 
-                <div className="flex-1 space-y-3">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#015de4] dark:text-[#3b82f6] bg-blue-50 dark:bg-blue-950/80 border border-blue-200/60 dark:border-blue-900/40 px-3 py-1 rounded-full shadow-2xs">
-                      {cat.badge}
-                    </span>
-                    <span className="text-xs font-semibold text-[#604E4B] dark:text-slate-400">
-                      Starting from {cat.startingPrice}
-                    </span>
-                  </div>
-
-                  <h2
-                    className="text-2xl sm:text-3xl font-bold text-[#1E100D] dark:text-white"
-                    style={{ fontFamily: 'Playfair Display, serif' }}
-                  >
-                    {cat.title}
-                  </h2>
-
-                  <p className="text-sm text-[#3E2F2C] dark:text-slate-300 font-light leading-relaxed">
-                    {cat.description}
-                  </p>
-
-                  <div className="pt-2">
-                    <Link
-                      to={`/menu/${cat.slug}/`}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#015de4] hover:bg-blue-700 active:scale-95 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition-all"
-                    >
-                      <span>View All {cat.title}</span>
-                      <ArrowRight size={15} />
-                    </Link>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
           {/* In-Store Pricing & Allergen Note (Placed at End of Page) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.35 }}
-            className="mt-12 p-6 rounded-2xl bg-white/70 dark:bg-neutral-900/70 backdrop-blur-md border border-blue-100/60 dark:border-neutral-800 text-xs text-[#3E2F2C] dark:text-slate-300 leading-relaxed space-y-2 shadow-2xs"
+            className="p-6 rounded-2xl bg-white/70 dark:bg-neutral-900/70 backdrop-blur-md border border-blue-100/60 dark:border-neutral-800 text-xs text-[#3E2F2C] dark:text-slate-300 leading-relaxed space-y-2 shadow-2xs"
           >
             <p>
               <strong className="text-[#1E100D] dark:text-white">In-Store Pricing Note:</strong> Prices shown are in-store prices in rupees; prices on delivery platforms may differ. Each item is prepared fresh.
@@ -114,14 +59,14 @@ export default function MenuIndexPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
-            className="mt-16 p-8 sm:p-12 rounded-3xl bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl border border-white/80 dark:border-white/10 text-center space-y-5 shadow-lg"
+            className="mt-12 p-8 sm:p-12 rounded-3xl bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl border border-white/80 dark:border-white/10 text-center space-y-5 shadow-lg"
           >
             <span className="text-xs font-bold uppercase tracking-widest text-[#015de4] dark:text-[#3b82f6]">
               Order Online Delivery
             </span>
             <h3
               className="text-2xl sm:text-3xl font-black text-[#1E100D] dark:text-white"
-              style={{ fontFamily: 'Playfair Display, serif' }}
+              style={{ fontFamily: 'var(--font-heading)' }}
             >
               Ready to Place Your Order?
             </h3>

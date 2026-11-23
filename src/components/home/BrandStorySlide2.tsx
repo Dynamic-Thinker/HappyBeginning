@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Heart, ArrowRight, MapPin, Award } from 'lucide-react'
 import { StoryDecorations } from '../DecorativeElements'
@@ -73,7 +73,7 @@ export default function BrandStorySlide2({ isActive = true, contentRef }: BrandS
           >
             <h2
               className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1E100D] dark:text-white leading-tight tracking-tight"
-              style={{ fontFamily: 'Playfair Display, serif' }}
+              style={{ fontFamily: 'var(--font-heading)' }}
             >
               A Chennai Dessert Brand Born in{' '}
               <span className="text-[#015de4] dark:text-[#3b82f6] italic relative inline-block">

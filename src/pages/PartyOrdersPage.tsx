@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+﻿import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { MessageCircle, Gift, Sparkles, Clock } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
@@ -49,7 +49,7 @@ export default function PartyOrdersPage() {
                 </div>
                 <h3
                   className="text-lg font-bold text-[#1E100D] dark:text-white mt-1.5"
-                  style={{ fontFamily: 'Playfair Display, serif' }}
+                  style={{ fontFamily: 'var(--font-heading)' }}
                 >
                   Curated Party Packages Are Coming Soon
                 </h3>
@@ -112,7 +112,7 @@ export default function PartyOrdersPage() {
               </div>
               <h3
                 className="font-bold text-lg text-[#1E100D] dark:text-white"
-                style={{ fontFamily: 'Playfair Display, serif' }}
+                style={{ fontFamily: 'var(--font-heading)' }}
               >
                 Choose Your Format
               </h3>
@@ -133,7 +133,7 @@ export default function PartyOrdersPage() {
               </div>
               <h3
                 className="font-bold text-lg text-[#1E100D] dark:text-white"
-                style={{ fontFamily: 'Playfair Display, serif' }}
+                style={{ fontFamily: 'var(--font-heading)' }}
               >
                 Select Flavours
               </h3>
@@ -154,7 +154,7 @@ export default function PartyOrdersPage() {
               </div>
               <h3
                 className="font-bold text-lg text-[#1E100D] dark:text-white"
-                style={{ fontFamily: 'Playfair Display, serif' }}
+                style={{ fontFamily: 'var(--font-heading)' }}
               >
                 Pickup or Delivery
               </h3>

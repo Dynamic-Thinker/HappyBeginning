@@ -21,9 +21,11 @@
   --color-yellow-accent:#F59E0B; /* Butter yellow */
   --color-yellow-soft:  #FEF3C7;
   --color-footer:       #015de4;
-  --font-corporate:     'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-heading:       'Playfair Display', Georgia, serif;
-  --font-calligraphy:   'Caveat', 'Dancing Script', cursive;
+  --font-heading:       "Fraunces", Georgia, serif;
+  --font-script:        "Pacifico", cursive;
+  --font-body:          "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-corporate:     var(--font-body);
+  --font-calligraphy:   var(--font-script);
   --ease-out:           cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out:        cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -60,7 +62,7 @@ html, body {
   overflow-x: hidden;
   background-color: var(--color-bg);
   color: var(--color-text-body);
-  font-family: var(--font-corporate);
+  font-family: var(--font-body);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -77,12 +79,18 @@ h1, h2, h3, h4, h5 {
   color: var(--color-text-title);
 }
 
+.font-script,
 .font-calligraphy {
-  font-family: var(--font-calligraphy);
+  font-family: var(--font-script);
 }
 
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body,
 .font-corporate {
-  font-family: var(--font-corporate);
+  font-family: var(--font-body);
 }
 
 /* Frosted Glass & Glassmorphism Utilities */

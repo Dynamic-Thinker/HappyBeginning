@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, Heart } from 'lucide-react'
@@ -151,7 +151,7 @@ export default function HeroHomeSection() {
             >
               <h1
                 className="text-4xl sm:text-6xl lg:text-6xl font-black text-[#1E100D] dark:text-white leading-[1.08] tracking-tight drop-shadow-xs"
-                style={{ fontFamily: 'Playfair Display, Georgia, serif' }}
+                style={{ fontFamily: 'var(--font-heading)' }}
               >
                 A Sweet Start to{' '}
                 <span className="font-calligraphy block sm:inline-block text-[#015de4] dark:text-[#3b82f6] text-5xl sm:text-6xl lg:text-7xl font-bold not-italic hover:scale-105 transition-transform origin-left drop-shadow-xs">

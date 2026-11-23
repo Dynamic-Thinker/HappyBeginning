@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 
 interface BreadcrumbItem {
@@ -15,7 +15,7 @@ interface PageHeaderProps {
 
 export default function PageHeader({ badge, title, subtitle, breadcrumbs }: PageHeaderProps) {
   return (
-    <div className="pt-20 pb-3 sm:pt-24 sm:pb-4 border-b border-blue-100/60 dark:border-neutral-800 bg-[#FFFDF9]/90 dark:bg-neutral-950/90 backdrop-blur-md">
+    <div className="pt-20 pb-2 sm:pt-24 sm:pb-3 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumbs */}
         {breadcrumbs && breadcrumbs.length > 0 && (
@@ -44,7 +44,7 @@ export default function PageHeader({ badge, title, subtitle, breadcrumbs }: Page
         <div className="flex flex-wrap items-baseline gap-2.5">
           <h1
             className="text-2xl sm:text-3xl font-black text-[#1E100D] dark:text-white tracking-tight"
-            style={{ fontFamily: 'Playfair Display, serif' }}
+            style={{ fontFamily: 'var(--font-heading)' }}
           >
             {title}
           </h1>

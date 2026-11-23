@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+﻿import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Sparkles, ArrowRight, ShoppingBag, MapPin, HelpCircle, Car, Wifi } from 'lucide-react'
 import HeroHomeSection from '../components/home/HeroHomeSection'
@@ -54,7 +54,7 @@ export default function HomePage() {
             </span>
             <h2
               className="text-3xl sm:text-4xl font-black text-[#1E100D] dark:text-white"
-              style={{ fontFamily: 'Playfair Display, serif' }}
+              style={{ fontFamily: 'var(--font-heading)' }}
             >
               Why People Choose Us
             </h2>
@@ -116,7 +116,7 @@ export default function HomePage() {
               <span className="text-xs font-bold uppercase tracking-widest text-[#015de4] dark:text-[#3b82f6]">
                 Visit Us in Person
               </span>
-              <h2 className="text-3xl font-black text-[#1E100D] dark:text-white" style={{ fontFamily: 'Playfair Display, serif' }}>
+              <h2 className="text-3xl font-black text-[#1E100D] dark:text-white" style={{ fontFamily: 'var(--font-heading)' }}>
                 Block 10, Pari Salai, Mogappair East
               </h2>
               <p className="text-sm text-[#4A3E3D] dark:text-slate-300 font-light max-w-xl">
@@ -157,7 +157,7 @@ export default function HomePage() {
       <section className="py-16 relative border-t border-slate-200/60 dark:border-neutral-800 bg-[#FFFDF9] dark:bg-[#070d1e]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <HelpCircle className="w-10 h-10 mx-auto text-[#015de4]" />
-          <h2 className="text-3xl font-black text-[#1E100D] dark:text-white" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h2 className="text-3xl font-black text-[#1E100D] dark:text-white" style={{ fontFamily: 'var(--font-heading)' }}>
             Got Questions About Our Desserts?
           </h2>
           <p className="text-xs sm:text-sm text-[#604E4B] dark:text-slate-300 font-light max-w-lg mx-auto">
@@ -185,7 +185,7 @@ export default function HomePage() {
 
           <h2
             className="text-3xl sm:text-4xl font-black text-[#1E100D] dark:text-white leading-tight"
-            style={{ fontFamily: 'Playfair Display, serif' }}
+            style={{ fontFamily: 'var(--font-heading)' }}
           >
             Ready to Order Happy Beginning?
           </h2>

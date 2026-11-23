@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react'
+﻿import { useState, useRef, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Eye, ChevronRight, ChevronLeft, Sparkles } from 'lucide-react'
 import { MENU_CATEGORIES } from '../../data/happyBeginningData'
@@ -164,7 +164,7 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
         </div>
         <h2
           className="text-2xl sm:text-4xl font-black text-[#1E100D] dark:text-white tracking-tight"
-          style={{ fontFamily: 'Playfair Display, serif' }}
+          style={{ fontFamily: 'var(--font-heading)' }}
         >
           Explore by Category
         </h2>
@@ -258,18 +258,18 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
                     </div>
                   </div>
 
-                  {/* Title & Tagline */}
-                  <div className="space-y-1 text-left px-1">
+                  {/* Title & Tagline with Dedicated Frosted Glass Blur Background */}
+                  <div className="space-y-1 text-left p-2.5 sm:p-3 rounded-2xl bg-white/95 dark:bg-neutral-900/95 backdrop-blur-xl border border-white/90 dark:border-white/15 shadow-sm">
                     <div className="flex items-center justify-between text-[10px] font-bold text-[#015de4] dark:text-[#3b82f6] uppercase tracking-widest">
                       <span>0{index + 1} • Happy Beginning</span>
                     </div>
                     <h3
                       className="font-black text-base sm:text-lg text-[#1E100D] dark:text-white truncate"
-                      style={{ fontFamily: 'Playfair Display, serif' }}
+                      style={{ fontFamily: 'var(--font-heading)' }}
                     >
                       {cat.title}
                     </h3>
-                    <p className="text-[11px] text-[#4A3E3D] dark:text-slate-300 line-clamp-2 leading-relaxed font-light">
+                    <p className="text-[11px] text-[#3E2F2C] dark:text-slate-200 line-clamp-2 leading-relaxed font-normal">
                       {cat.tagline}
                     </p>
                   </div>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { HelpCircle, ChevronDown, Sparkles, MessageCircle } from 'lucide-react'
 import { FAQ_LIST, SHOP_INFO } from '../data/happyBeginningData'
@@ -23,7 +23,7 @@ export default function FAQSection({ hideHeader = false }: { hideHeader?: boolea
             </div>
             <h2
               className="text-3xl sm:text-5xl font-black text-[#1E100D] dark:text-white tracking-tight"
-              style={{ fontFamily: 'Playfair Display, serif' }}
+              style={{ fontFamily: 'var(--font-heading)' }}
             >
               Frequently Asked Questions
             </h2>
@@ -105,7 +105,7 @@ export default function FAQSection({ hideHeader = false }: { hideHeader?: boolea
           </div>
           <h4
             className="text-xl font-bold text-[#1E100D] dark:text-white"
-            style={{ fontFamily: 'Playfair Display, serif' }}
+            style={{ fontFamily: 'var(--font-heading)' }}
           >
             Have another question or planning a celebration?
           </h4>

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { MapPin, Clock, Phone, Navigation, Sparkles, MessageCircle, CreditCard, ShieldCheck, Wifi, Car, ExternalLink } from 'lucide-react'
 import { SHOP_INFO } from '../data/happyBeginningData'
 
@@ -16,7 +16,7 @@ export default function FindUsSection({ hideHeader = false }: { hideHeader?: boo
             </div>
             <h2
               className="text-3xl sm:text-5xl font-black text-[#1E100D] dark:text-white tracking-tight"
-              style={{ fontFamily: 'Playfair Display, serif' }}
+              style={{ fontFamily: 'var(--font-heading)' }}
             >
               Visit Happy Beginning in Mogappair East
             </h2>

@@ -1,8 +1,9 @@
-import { useEffect } from 'react'
+﻿import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { ShoppingBag, Sparkles, Info } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import PageAtmosphere from '../components/PageAtmosphere'
+import ProductGridWithMobileModal from '../components/menu/ProductGridWithMobileModal'
 import { CHOCO_LABAN_ITEMS, SHOP_INFO } from '../data/happyBeginningData'
 
 export default function ChocoLabanPage() {
@@ -46,62 +47,13 @@ export default function ChocoLabanPage() {
             </div>
           </div>
 
-          {/* 5 Choco Laban Bowls Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {CHOCO_LABAN_ITEMS.map((item, index) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-30px' }}
-                transition={{ duration: 0.35, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
-                className="group rounded-3xl overflow-hidden bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border border-white/80 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(1,93,228,0.12)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
-              >
-                {/* Product Photo */}
-                <div className="relative h-64 overflow-hidden bg-slate-50 dark:bg-neutral-800">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-106 transition-transform duration-500 ease-out"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/assets/menu/bowl-cakes/signature_bowl_cake.png'
-                    }}
-                  />
-
-                  {item.badge && (
-                    <div className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-[#015de4] text-white shadow-md">
-                      {item.badge}
-                    </div>
-                  )}
-
-                  <div className="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-xl bg-slate-900/90 dark:bg-black/90 backdrop-blur-md text-white font-black text-sm shadow-md">
-                    {item.priceDisplay}
-                  </div>
-                </div>
-
-                {/* Item Info */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3
-                      className="text-xl font-bold text-[#1E100D] dark:text-white mb-2 leading-tight"
-                      style={{ fontFamily: 'Playfair Display, serif' }}
-                    >
-                      {item.name}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#3E2F2C] dark:text-slate-300 leading-relaxed font-light mb-4">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-slate-100/80 dark:border-neutral-800 flex items-center justify-between text-xs text-[#604E4B] dark:text-slate-400 font-medium">
-                    <span>Kunafa &amp; Cream Laban</span>
-                    <span className="text-[#015de4] dark:text-[#3b82f6] font-semibold">In-Store &amp; Takeaway</span>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          {/* 5 Choco Laban Bowls Grid with Mobile Compact Cards + Click-to-Expand Modal */}
+          <ProductGridWithMobileModal
+            items={CHOCO_LABAN_ITEMS}
+            portionLabel="Kunafa & Cream Laban"
+            badgeLabel="In-Store & Takeaway"
+            fallbackImage="/assets/menu/bowl-cakes/signature_bowl_cake.png"
+          />
 
           {/* End of Menu Online Order Section */}
           <motion.div
@@ -116,7 +68,7 @@ export default function ChocoLabanPage() {
             </span>
             <h3
               className="text-2xl sm:text-3xl font-black text-[#1E100D] dark:text-white"
-              style={{ fontFamily: 'Playfair Display, serif' }}
+              style={{ fontFamily: 'var(--font-heading)' }}
             >
               Craving Our Viral Choco Laban?
             </h3>

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+﻿import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { ShoppingBag, Sparkles, MessageCircle, ArrowRight } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
@@ -45,7 +45,7 @@ export default function OrderOnlinePage() {
                 </div>
                 <h2
                   className="text-2xl font-black text-[#1E100D] dark:text-white"
-                  style={{ fontFamily: 'Playfair Display, serif' }}
+                  style={{ fontFamily: 'var(--font-heading)' }}
                 >
                   Order on Zomato
                 </h2>
@@ -84,7 +84,7 @@ export default function OrderOnlinePage() {
                 </div>
                 <h2
                   className="text-2xl font-black text-[#1E100D] dark:text-white"
-                  style={{ fontFamily: 'Playfair Display, serif' }}
+                  style={{ fontFamily: 'var(--font-heading)' }}
                 >
                   Order on District
                 </h2>
@@ -122,7 +122,7 @@ export default function OrderOnlinePage() {
             <div className="space-y-2">
               <h3
                 className="font-bold text-lg text-[#1E100D] dark:text-white flex items-center gap-2"
-                style={{ fontFamily: 'Playfair Display, serif' }}
+                style={{ fontFamily: 'var(--font-heading)' }}
               >
                 <MessageCircle className="text-[#25D366]" size={20} />
                 <span>Prefer WhatsApp Takeaway Pre-order?</span>

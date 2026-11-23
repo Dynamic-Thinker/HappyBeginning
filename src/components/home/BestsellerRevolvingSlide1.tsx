@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react'
+﻿import { useState, useRef, useEffect, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Sparkles, X, ArrowRight } from 'lucide-react'
@@ -172,7 +172,7 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
         </div>
         <h2
           className="text-2xl sm:text-4xl font-black text-[#1E100D] dark:text-white tracking-tight"
-          style={{ fontFamily: 'Playfair Display, serif' }}
+          style={{ fontFamily: 'var(--font-heading)' }}
         >
           Our Best Sellers
         </h2>
@@ -218,7 +218,9 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
             const normalizedDepth = (depth + 1) / 2 // 0 to 1
 
             // Scale & visual depth: Front items are large and crisp; back items are smaller and partially obscured
-            const scale = 0.68 + normalizedDepth * 0.46 // 0.68 to 1.14
+            const baseScale = 0.68 + normalizedDepth * 0.46 // 0.68 to 1.14
+            const isWaffle = item.id.includes('wf') || item.name.toLowerCase().includes('waffle')
+            const scale = isWaffle ? baseScale * 0.75 : baseScale // Reduced waffle size to 0.75x of other items
             const opacity = 0.65 + normalizedDepth * 0.35 // 0.65 to 1.0
             const zIndex = Math.round(normalizedDepth * 100) + 10
 
@@ -333,7 +335,7 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
                 <div className="space-y-2">
                   <h3
                     className="text-2xl font-black text-[#1E100D] dark:text-white"
-                    style={{ fontFamily: 'Playfair Display, serif' }}
+                    style={{ fontFamily: 'var(--font-heading)' }}
                   >
                     {selectedItem.name}
                   </h3>
