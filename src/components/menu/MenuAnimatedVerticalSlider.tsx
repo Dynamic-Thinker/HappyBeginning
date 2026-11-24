@@ -183,14 +183,20 @@ export default function MenuAnimatedVerticalSlider() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [direction, setDirection] = useState<1 | -1>(1)
   
-  // Navigation & Gesture State Machine
+  // Navigation & Transition State Machine
   const isTransitioningRef = useRef(false)
-  const gestureActiveRef = useRef(false)
-  const gestureTimeoutRef = useRef<number | null>(null)
   const activeIndexRef = useRef(0)
   const transitionTimerRef = useRef<number | null>(null)
 
-  // Mobile Touch Tracking
+  // Desktop Wheel & Trackpad Controller Refs
+  const wheelAccumulatorRef = useRef(0)
+  const lastWheelTimeRef = useRef(0)
+  const lastDeltaYRef = useRef(0)
+  const isWheelLockedRef = useRef(false)
+  const wheelLockTimerRef = useRef<number | null>(null)
+  const isCoastingRef = useRef(false)
+
+  // Mobile Touch Tracking (Preserved completely)
   const touchStartY = useRef(0)
   const touchStartX = useRef(0)
   const touchStartTime = useRef(0)
@@ -204,32 +210,50 @@ export default function MenuAnimatedVerticalSlider() {
     activeIndexRef.current = activeIndex
   }, [activeIndex])
 
-  const scrollToSection = useCallback((targetIndex: number, forcedDir?: 1 | -1) => {
-    if (targetIndex < 0 || targetIndex >= MENU_SLIDES.length) return
-    const targetEl = document.getElementById(`menu-slide-${MENU_SLIDES[targetIndex].slug}`)
-    if (!targetEl) return
-
-    isTransitioningRef.current = true
-    const dir = forcedDir !== undefined ? forcedDir : (targetIndex > activeIndexRef.current ? 1 : -1)
-    setDirection(dir)
-    setActiveIndex(targetIndex)
-
-    const targetTop = targetEl.getBoundingClientRect().top + window.scrollY
-    window.scrollTo({
-      top: targetTop,
-      behavior: 'smooth',
-    })
-
-    // Reset any pending transition fallback timer
-    if (transitionTimerRef.current !== null) {
-      window.clearTimeout(transitionTimerRef.current)
+  const lockWheel = useCallback((durationMs = 520) => {
+    isWheelLockedRef.current = true
+    isCoastingRef.current = true
+    wheelAccumulatorRef.current = 0
+    if (wheelLockTimerRef.current !== null) {
+      window.clearTimeout(wheelLockTimerRef.current)
     }
-
-    // Unlock transition after smooth animation settles (750ms)
-    transitionTimerRef.current = window.setTimeout(() => {
-      isTransitioningRef.current = false
-    }, 750)
+    wheelLockTimerRef.current = window.setTimeout(() => {
+      isWheelLockedRef.current = false
+      wheelAccumulatorRef.current = 0
+    }, durationMs)
   }, [])
+
+  const scrollToSection = useCallback(
+    (targetIndex: number, forcedDir?: 1 | -1) => {
+      if (targetIndex < 0 || targetIndex >= MENU_SLIDES.length) return
+      const targetEl = document.getElementById(`menu-slide-${MENU_SLIDES[targetIndex].slug}`)
+      if (!targetEl) return
+
+      isTransitioningRef.current = true
+      lockWheel(520)
+
+      const dir = forcedDir !== undefined ? forcedDir : (targetIndex > activeIndexRef.current ? 1 : -1)
+      setDirection(dir)
+      setActiveIndex(targetIndex)
+
+      const targetTop = targetEl.getBoundingClientRect().top + window.scrollY
+      window.scrollTo({
+        top: targetTop,
+        behavior: 'smooth',
+      })
+
+      // Reset any pending transition fallback timer
+      if (transitionTimerRef.current !== null) {
+        window.clearTimeout(transitionTimerRef.current)
+      }
+
+      // Unlock transition after smooth animation settles (520ms)
+      transitionTimerRef.current = window.setTimeout(() => {
+        isTransitioningRef.current = false
+      }, 520)
+    },
+    [lockWheel]
+  )
 
   // Observe active section when scrolling naturally (e.g. scrollbar dragging)
   useEffect(() => {
@@ -261,7 +285,7 @@ export default function MenuAnimatedVerticalSlider() {
     return () => observer.disconnect()
   }, [])
 
-  // Strict One-Gesture-One-Slide Wheel Navigation Controller
+  // Desktop Wheel & Trackpad Navigation Controller
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
       const sliderEl = document.getElementById('menu-slider-sections')
@@ -272,75 +296,108 @@ export default function MenuAnimatedVerticalSlider() {
       const sliderHeight = sliderEl.offsetHeight
       const sliderBottom = sliderTop + sliderHeight
 
-      // Check if user is scrolling up near the boundary between #menu-bottom-content and the slider
+      // Normalize delta across pixel, line, and page modes
       let normalizedDelta = e.deltaY
       if (e.deltaMode === 1) normalizedDelta *= 40
       else if (e.deltaMode === 2) normalizedDelta *= 800
 
-      if (normalizedDelta < 0 && scrollY >= sliderBottom - 100 && scrollY <= sliderBottom + 40) {
+      // Case 1: Scrolling UP near the boundary between #menu-bottom-content and the slider
+      if (normalizedDelta < 0 && scrollY >= sliderBottom - 100 && scrollY <= sliderBottom + 50) {
         e.preventDefault()
-        gestureActiveRef.current = true
         scrollToSection(MENU_SLIDES.length - 1, -1)
         return
       }
 
-      // If outside slider sections, allow natural webpage scrolling
+      // Case 2: Outside the slider sections completely
       if (scrollY < sliderTop - 25 || scrollY > sliderBottom - 80) {
         return
       }
 
-      // Reset the gesture decay timer on every incoming wheel event
-      if (gestureTimeoutRef.current !== null) {
-        window.clearTimeout(gestureTimeoutRef.current)
-      }
-      gestureTimeoutRef.current = window.setTimeout(() => {
-        // 140ms of wheel inactivity signals that the physical gesture (including momentum/inertia) has ended
-        gestureActiveRef.current = false
-      }, 140)
+      const now = performance.now()
+      const elapsed = now - lastWheelTimeRef.current
+      lastWheelTimeRef.current = now
+      const currentAbsDelta = Math.abs(normalizedDelta)
+      const prevAbsDelta = lastDeltaYRef.current
+      lastDeltaYRef.current = currentAbsDelta
 
-      // If a transition is currently animating, absorb all wheel events completely
-      if (isTransitioningRef.current) {
-        e.preventDefault()
-        return
+      // If there has been a pause (> 75ms) or scroll direction reversed, reset coasting and accumulator
+      if (
+        elapsed > 75 ||
+        (Math.sign(normalizedDelta) !== Math.sign(wheelAccumulatorRef.current) && wheelAccumulatorRef.current !== 0)
+      ) {
+        isCoastingRef.current = false
+        wheelAccumulatorRef.current = 0
       }
 
-      // If the current gesture has already triggered a slide change, absorb the remaining momentum tail
-      if (gestureActiveRef.current) {
+      // Case 3: While transition lock is active (520ms cooldown)
+      if (isWheelLockedRef.current || isTransitioningRef.current) {
         // Exception: on last slide, allow normal scrolling down into #menu-bottom-content
         if (activeIndexRef.current === MENU_SLIDES.length - 1 && normalizedDelta > 0) {
           return
         }
         e.preventDefault()
+        wheelAccumulatorRef.current = 0
         return
       }
 
-      // Intentional threshold: even a slight intentional scroll (8px) triggers
-      if (Math.abs(normalizedDelta) < 8) {
-        return
-      }
-
-      if (normalizedDelta > 0) {
-        // Scrolling DOWN
-        if (activeIndexRef.current < MENU_SLIDES.length - 1) {
-          e.preventDefault()
-          gestureActiveRef.current = true
-          scrollToSection(activeIndexRef.current + 1, 1)
+      // Case 4: Decaying momentum tail from a previous gesture
+      if (isCoastingRef.current) {
+        // If the user delivers a distinct new acceleration impulse, break out of coasting
+        if (currentAbsDelta > prevAbsDelta + 2.5 && currentAbsDelta >= 6) {
+          isCoastingRef.current = false
+          wheelAccumulatorRef.current = 0
         } else {
-          // On slide 4: allow natural page scrolling into #menu-bottom-content
-          gestureActiveRef.current = true
+          // Otherwise absorb decaying momentum tail
+          if (activeIndexRef.current === MENU_SLIDES.length - 1 && normalizedDelta > 0) {
+            return
+          }
+          e.preventDefault()
+          return
         }
-      } else {
-        // Scrolling UP
-        if (activeIndexRef.current > 0) {
-          e.preventDefault()
-          gestureActiveRef.current = true
-          scrollToSection(activeIndexRef.current - 1, -1)
+      }
+
+      // Case 5: Boundary checks on first and last slides
+      // On Slide 0 scrolling UP
+      if (activeIndexRef.current === 0 && normalizedDelta < 0) {
+        if (scrollY <= 5) {
+          // At top of page: allow natural upward scroll / bounce
+          return
         } else {
-          // On slide 0: allow natural scroll up to top of page/preceding content
-          if (scrollY > 5) {
-            e.preventDefault()
-            gestureActiveRef.current = true
-            scrollToSection(0, -1)
+          // Slightly scrolled down into Slide 0: smoothly align to top
+          e.preventDefault()
+          scrollToSection(0, -1)
+          return
+        }
+      }
+
+      // On Slide 4 (last slide) scrolling DOWN
+      if (activeIndexRef.current === MENU_SLIDES.length - 1 && normalizedDelta > 0) {
+        // Allow natural smooth page scroll into #menu-bottom-content
+        return
+      }
+
+      // Case 6: Intentional Delta Accumulation
+      e.preventDefault()
+      wheelAccumulatorRef.current += normalizedDelta
+
+      // Threshold: 16px accumulated
+      // - Mouse wheel: 1 notch (~100px) triggers immediately
+      // - Fast trackpad swipe: reaches 16px in 1-2 frames (<30ms)
+      // - Slow trackpad swipe: smoothly accumulates 3px + 4px + 5px + 4px = 16px and triggers
+      // - Micro-jitter: decays before reaching 16px because elapsed > 75ms resets accumulator
+      const THRESHOLD = 16
+
+      if (Math.abs(wheelAccumulatorRef.current) >= THRESHOLD) {
+        const isDown = wheelAccumulatorRef.current > 0
+        wheelAccumulatorRef.current = 0
+
+        if (isDown) {
+          if (activeIndexRef.current < MENU_SLIDES.length - 1) {
+            scrollToSection(activeIndexRef.current + 1, 1)
+          }
+        } else {
+          if (activeIndexRef.current > 0) {
+            scrollToSection(activeIndexRef.current - 1, -1)
           }
         }
       }
@@ -349,7 +406,7 @@ export default function MenuAnimatedVerticalSlider() {
     window.addEventListener('wheel', handleWheel, { passive: false })
     return () => {
       window.removeEventListener('wheel', handleWheel)
-      if (gestureTimeoutRef.current !== null) window.clearTimeout(gestureTimeoutRef.current)
+      if (wheelLockTimerRef.current !== null) window.clearTimeout(wheelLockTimerRef.current)
       if (transitionTimerRef.current !== null) window.clearTimeout(transitionTimerRef.current)
     }
   }, [scrollToSection])
