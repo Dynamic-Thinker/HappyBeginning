@@ -2,7 +2,7 @@
 import { motion } from 'framer-motion'
 import { Sparkles, ShoppingBag } from 'lucide-react'
 import PageAtmosphere from '../components/PageAtmosphere'
-import MenuBlendySlider from '../components/menu/MenuBlendySlider'
+import MenuVerticalSlider from '../components/menu/MenuVerticalSlider'
 import { SHOP_INFO } from '../data/happyBeginningData'
 
 export default function MenuIndexPage() {
@@ -18,14 +18,15 @@ export default function MenuIndexPage() {
   }, [])
 
   return (
-    <div className="relative min-h-screen pb-24 overflow-hidden bg-[#120B08] text-white">
+    <div className="relative min-h-screen pb-24 overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] hb-decor-stage">
+      {/* Website default background decorative atmosphere (stars, sparkles, floating doodles) */}
       <PageAtmosphere variant="menu-index" />
 
-      {/* Main Flavour Showcase Hero - Full Viewport Blendy Horizontal Slider */}
-      <MenuBlendySlider />
+      {/* Main Flavour Showcase - Full-Screen Vertical Scroll Slide Transitions */}
+      <MenuVerticalSlider />
 
-      {/* Bottom Information, Allergens & Online Ordering (Placed cleanly after the hero slider) */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 sm:mt-20">
+      {/* Bottom Information, Allergens & Online Ordering (Seamlessly reached upon scrolling past the last slide) */}
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16">
         
         {/* In-Store Pricing & Allergen Note */}
         <motion.div
@@ -33,15 +34,15 @@ export default function MenuIndexPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35 }}
-          className="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-xs text-white/80 leading-relaxed space-y-2 shadow-sm"
+          className="p-6 rounded-2xl bg-white/75 dark:bg-neutral-900/75 backdrop-blur-md border border-blue-100/60 dark:border-neutral-800 text-xs text-[#3E2F2C] dark:text-slate-300 leading-relaxed space-y-2 shadow-xs"
         >
           <p>
-            <strong className="text-white">In-Store Pricing Note:</strong> Prices shown are in-store prices in rupees; prices on delivery platforms may differ. Each item is prepared fresh to order.
+            <strong className="text-[#1E100D] dark:text-white">In-Store Pricing Note:</strong> Prices shown are in-store prices in rupees; prices on delivery platforms may differ. Each item is prepared fresh to order.
           </p>
           <p>
-            <strong className="text-white">Allergens:</strong> Our desserts may contain wheat, milk, soy, and nuts (pistachio, hazelnut), and some items may contain egg. Please ask our counter team before ordering if you have any allergies.
+            <strong className="text-[#1E100D] dark:text-white">Allergens:</strong> Our desserts may contain wheat, milk, soy, and nuts (pistachio, hazelnut), and some items may contain egg. Please ask our counter team before ordering if you have any allergies.
           </p>
-          <p className="text-blue-400 font-semibold">
+          <p className="text-[#015de4] dark:text-[#3b82f6] font-semibold">
             {SHOP_INFO.parcelSafeTip}
           </p>
         </motion.div>
@@ -52,18 +53,18 @@ export default function MenuIndexPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          className="mt-10 p-8 sm:p-12 rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 text-center space-y-5 shadow-2xl"
+          className="mt-10 p-8 sm:p-12 rounded-3xl bg-white/85 dark:bg-neutral-900/85 backdrop-blur-xl border border-white/80 dark:border-white/10 text-center space-y-5 shadow-lg"
         >
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-400">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#015de4] dark:text-[#3b82f6]">
             Order Online Delivery
           </span>
           <h3
-            className="text-2xl sm:text-3xl font-black text-white"
+            className="text-2xl sm:text-3xl font-black text-[#1E100D] dark:text-white"
             style={{ fontFamily: 'var(--font-heading)' }}
           >
             Ready to Place Your Order?
           </h3>
-          <p className="text-sm text-white/80 max-w-lg mx-auto font-light">
+          <p className="text-sm text-[#3E2F2C] dark:text-slate-300 max-w-lg mx-auto font-light">
             Visit our counter in Mogappair East, or order through our online delivery partners on Zomato and District.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -80,7 +81,7 @@ export default function MenuIndexPage() {
               href={SHOP_INFO.districtUrl}
               target="_blank"
               rel="noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-[#1C1C24] hover:bg-black text-white text-xs font-bold shadow-md border border-white/10 active:scale-95 transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-[#1C1C24] dark:bg-neutral-800 hover:bg-black text-white text-xs font-bold shadow-md border border-white/10 active:scale-95 transition-all"
             >
               <Sparkles size={16} className="text-amber-400" />
               <span>Order on District</span>
