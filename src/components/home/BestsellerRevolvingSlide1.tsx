@@ -38,6 +38,18 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
   const lastTimeRef = useRef(0)
   const requestRef = useRef<number | null>(null)
   const isPausedRef = useRef(false)
+  const sectionRef = useRef<HTMLElement>(null)
+  const isInViewRef = useRef(true)
+
+  useEffect(() => {
+    const node = sectionRef.current
+    if (!node) return
+    const observer = new IntersectionObserver(([entry]) => {
+      isInViewRef.current = entry.isIntersecting
+    }, { threshold: 0.05 })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
 
   // Pause when modal is open or slide is not active
   useEffect(() => {
@@ -46,7 +58,7 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
 
   // Continuous physics animation loop (Apple-style inertia + slow cruising rotation)
   const animate = useCallback(() => {
-    if (!isPausedRef.current && !isDraggingRef.current) {
+    if (isInViewRef.current && !isPausedRef.current && !isDraggingRef.current) {
       angleRef.current += velocityRef.current
 
       // Natural gradual deceleration back to cruising speed (human spinning wheel)
@@ -129,7 +141,7 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
   })
 
   return (
-    <section id="bestsellers" className="relative min-h-[92vh] py-16 sm:py-24 w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] select-none hb-decor-stage">
+    <section ref={sectionRef} id="bestsellers" className="relative min-h-[92vh] py-16 sm:py-24 w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] select-none hb-decor-stage">
       
       {/* Decorative Assets from AGENT-INSTRUCTIONS.md */}
       <BestSellersDecorations />

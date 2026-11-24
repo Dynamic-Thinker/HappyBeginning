@@ -1,83 +1,77 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { useTheme } from './hooks/useTheme'
-import { useLenis } from './hooks/useLenis'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import StructuredData from './components/StructuredData'
 import ScrollToTop from './components/ScrollToTop'
 import MascotWidget from './components/Mascot'
+import PageLoader from './components/PageLoader'
+import ErrorBoundary from './components/ErrorBoundary'
 
-// Pages
-import HomePage from './pages/HomePage'
-import MenuIndexPage from './pages/MenuIndexPage'
-import BowlCakesPage from './pages/BowlCakesPage'
-import TruffleDelightPage from './pages/TruffleDelightPage'
-import WafflesPage from './pages/WafflesPage'
-import ChocoLabanPage from './pages/ChocoLabanPage'
-import StickWafflesPancakesPage from './pages/StickWafflesPancakesPage'
-import AboutPage from './pages/AboutPage'
-import FindUsPage from './pages/FindUsPage'
-import OrderOnlinePage from './pages/OrderOnlinePage'
-import FAQPage from './pages/FAQPage'
-import PartyOrdersPage from './pages/PartyOrdersPage'
+// Route-level code-splitting
+const HomePage = lazy(() => import('./pages/HomePage'))
+const MenuIndexPage = lazy(() => import('./pages/MenuIndexPage'))
+const BowlCakesPage = lazy(() => import('./pages/BowlCakesPage'))
+const TruffleDelightPage = lazy(() => import('./pages/TruffleDelightPage'))
+const WafflesPage = lazy(() => import('./pages/WafflesPage'))
+const ChocoLabanPage = lazy(() => import('./pages/ChocoLabanPage'))
+const StickWafflesPancakesPage = lazy(() => import('./pages/StickWafflesPancakesPage'))
+const AboutPage = lazy(() => import('./pages/AboutPage'))
+const FindUsPage = lazy(() => import('./pages/FindUsPage'))
+const OrderOnlinePage = lazy(() => import('./pages/OrderOnlinePage'))
+const FAQPage = lazy(() => import('./pages/FAQPage'))
+const PartyOrdersPage = lazy(() => import('./pages/PartyOrdersPage'))
 
 export default function App() {
   const { theme } = useTheme()
-  const scrollY = useLenis()
 
   return (
     <BrowserRouter>
-      <div
-        data-theme={theme}
-        className="min-h-screen relative selection:bg-[#015de4] selection:text-white"
-        style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}
-      >
-        {/* Scroll To Top on route transition */}
-        <ScrollToTop />
+      <ErrorBoundary>
+        <div
+          data-theme={theme}
+          className="min-h-screen relative selection:bg-[#015de4] selection:text-white"
+          style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}
+        >
+          {/* Scroll To Top on route transition */}
+          <ScrollToTop />
 
-        {/* Schema.org Structured Data */}
-        <StructuredData />
+          {/* Schema.org Structured Data */}
+          <StructuredData />
 
-        {/* Navbar Header with Multi-Page Navigation */}
-        <Navbar scrollY={scrollY} />
+          {/* Navbar Header with Multi-Page Navigation */}
+          <Navbar />
 
-        {/* Page Content Routes matching 2. Site Map */}
-        <main className="relative">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/menu" element={<MenuIndexPage />} />
-            <Route path="/menu/" element={<MenuIndexPage />} />
-            <Route path="/menu/bowl-cakes" element={<BowlCakesPage />} />
-            <Route path="/menu/bowl-cakes/" element={<BowlCakesPage />} />
-            <Route path="/menu/truffle-delight-brownie-cups" element={<TruffleDelightPage />} />
-            <Route path="/menu/truffle-delight-brownie-cups/" element={<TruffleDelightPage />} />
-            <Route path="/menu/waffles" element={<WafflesPage />} />
-            <Route path="/menu/waffles/" element={<WafflesPage />} />
-            <Route path="/menu/choco-laban" element={<ChocoLabanPage />} />
-            <Route path="/menu/choco-laban/" element={<ChocoLabanPage />} />
-            <Route path="/menu/stick-waffles-mini-pancakes" element={<StickWafflesPancakesPage />} />
-            <Route path="/menu/stick-waffles-mini-pancakes/" element={<StickWafflesPancakesPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/about/" element={<AboutPage />} />
-            <Route path="/locations/mogappair-east" element={<FindUsPage />} />
-            <Route path="/locations/mogappair-east/" element={<FindUsPage />} />
-            <Route path="/order-online" element={<OrderOnlinePage />} />
-            <Route path="/order-online/" element={<OrderOnlinePage />} />
-            <Route path="/faq" element={<FAQPage />} />
-            <Route path="/faq/" element={<FAQPage />} />
-            <Route path="/party-orders" element={<PartyOrdersPage />} />
-            <Route path="/party-orders/" element={<PartyOrdersPage />} />
-            {/* Fallback to Home */}
-            <Route path="*" element={<HomePage />} />
-          </Routes>
-        </main>
+          {/* Page Content Routes */}
+          <main className="relative">
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/menu" element={<MenuIndexPage />} />
+                <Route path="/menu/bowl-cakes" element={<BowlCakesPage />} />
+                <Route path="/menu/truffle-delight-brownie-cups" element={<TruffleDelightPage />} />
+                <Route path="/menu/waffles" element={<WafflesPage />} />
+                <Route path="/menu/choco-laban" element={<ChocoLabanPage />} />
+                <Route path="/menu/stick-waffles-mini-pancakes" element={<StickWafflesPancakesPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/locations/mogappair-east" element={<FindUsPage />} />
+                <Route path="/order-online" element={<OrderOnlinePage />} />
+                <Route path="/faq" element={<FAQPage />} />
+                <Route path="/party-orders" element={<PartyOrdersPage />} />
+                {/* Fallback to Home */}
+                <Route path="*" element={<HomePage />} />
+              </Routes>
+            </Suspense>
+          </main>
 
-        {/* Footer with Site Map Links */}
-        <Footer />
+          {/* Footer with Site Map Links */}
+          <Footer />
 
-        {/* Interactive Mascot */}
-        <MascotWidget />
-      </div>
+          {/* Interactive Mascot */}
+          <MascotWidget />
+        </div>
+      </ErrorBoundary>
     </BrowserRouter>
   )
 }

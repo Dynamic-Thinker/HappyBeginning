@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #015de4;
+  --color-primary-dark: #0047ba;
+  --color-primary-light: #EBF3FF;
+  --color-powder-blue: #DCEBFF;
+  --color-cream: #FFF8EE;
+  --color-cream-soft: #FEF6EB;
+  --color-card-bg: #FFFFFF;
+  --color-title: #1E100D;
+  --color-body: #3E2F2C;
+  --color-muted: #604E4B;
+  --color-pink-accent: #FF4D6D;
+  --color-yellow-accent: #F59E0B;
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-script: "Pacifico", cursive;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
 @variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
@@ -98,143 +116,148 @@ h1, h2, h3, h4, h5 {
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 10px 30px -10px rgba(1, 93, 228, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.85);
 }
 
-.glassmorphism-card {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 12px 32px -8px rgba(36, 20, 17, 0.06), 0 4px 12px -2px rgba(1, 93, 228, 0.05);
-}
-
-.glassmorphism-pill {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-}
-
-[data-theme="dark"] .glassmorphism,
-[data-theme="dark"] .glassmorphism-card {
+[data-theme="dark"] .glassmorphism {
   background: rgba(12, 22, 48, 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.4);
 }
 
-[data-theme="dark"] .glassmorphism-pill {
-  background: rgba(15, 27, 58, 0.85);
+.glassmorphism-card {
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(36, 20, 17, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
 }
 
-/* Custom Scrollbar Utility */
-.scrollbar-none {
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-}
-.scrollbar-none::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
+[data-theme="dark"] .glassmorphism-card {
+  background: rgba(19, 34, 71, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
-/* Continuous Brand Ribbon Animation */
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+/* Brand Button Styles */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 9999px;
+  transition: all 0.25s var(--ease-out);
+  box-shadow: 0 4px 14px rgba(1, 93, 228, 0.35);
 }
 
-.animate-marquee {
-  display: flex;
-  will-change: transform;
-  animation: marquee 28s linear infinite;
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(1, 93, 228, 0.45);
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+.btn-primary:active {
+  transform: translateY(0);
 }
 
-/* Accessibility: Prefers Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+/* Decorative stage wrapper */
+.hb-decor-stage {
+  position: relative;
+  overflow: hidden;
 }
 
-/* Happy Beginning Decorative System (AGENT-INSTRUCTIONS.md) */
-.hb-decor-stage { position: relative; isolation: isolate; overflow: clip; }
-.hb-decor { position: absolute; z-index: 0; pointer-events: none; user-select: none; }
-.hb-decor img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.hb-content { position: relative; z-index: 1; }
+.hb-decor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
 
-.hb-hero-blob { width: clamp(180px, 25vw, 390px); opacity: .95; }
-.hb-hero-sprinkles { width: 76px; top: 12%; left: 49%; transform: rotate(-8deg); }
-.hb-hero-heart { width: 46px; top: 17%; right: 5%; transform: rotate(9deg); }
-.hb-hero-chocolate { width: 54px; opacity: .96; }
+.hb-doodle-medium {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  width: clamp(28px, 4vw, 56px);
+  height: clamp(28px, 4vw, 56px);
+}
 
-.hb-doodle-small { width: 34px; }
-.hb-doodle-medium { width: 58px; }
-.hb-product-float { width: 38px; animation: hb-float 4.8s ease-in-out infinite; }
-.hb-product-float:nth-child(2n) { animation-delay: -1.7s; }
+.hb-doodle-small {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  width: clamp(16px, 2.5vw, 32px);
+  height: clamp(16px, 2.5vw, 32px);
+}
 
-.hb-chocolate-drip { position: absolute; inset: 0 0 auto; width: 100%; height: auto; pointer-events: none; }
-.hb-wave-divider { display: block; width: 100%; height: clamp(55px, 10vw, 130px); object-fit: fill; }
+.hb-hero-blob {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  width: clamp(260px, 35vw, 440px);
+  max-width: 100%;
+  opacity: 0.55;
+}
+
+.hb-hero-sprinkles {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  width: clamp(28px, 3.5vw, 44px);
+  height: clamp(28px, 3.5vw, 44px);
+  left: 10%;
+  top: 14%;
+}
+
+.hb-hero-heart {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  width: clamp(26px, 3vw, 38px);
+  height: clamp(26px, 3vw, 38px);
+  right: 12%;
+  top: 15%;
+}
+
+.hb-hero-chocolate {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  width: clamp(30px, 3.5vw, 44px);
+  height: clamp(30px, 3.5vw, 44px);
+}
+
+.hb-product-float {
+  animation: hb-float 6s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes hb-pulse-subtle {
+  0%, 100% { opacity: 0.95; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(0.98); }
+}
 
 @keyframes hb-float {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
   50% { transform: translate3d(0, -10px, 0) rotate(3deg); }
 }
+
 @keyframes hb-drift {
   0%, 100% { transform: translateX(0) rotate(0); }
   50% { transform: translateX(7px) rotate(3deg); }
 }
+
+.hb-float { animation: hb-float 5s ease-in-out infinite; }
 .hb-drift { animation: hb-drift 7s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hb-product-float, .hb-drift { animation: none !important; }
+  .hb-float, .hb-drift, .animate-micro-sway, .animate-micro-pulse, .animate-micro-spin {
+    animation: none !important;
+  }
 }
+
 @media (max-width: 700px) {
   .hb-hide-mobile { display: none !important; }
-}
-
-/* Blendy Flavour Showcase Transition Animations */
-@keyframes blendyIn {
-  0% {
-    opacity: 0.2;
-    transform: scale(0.96);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes blendyOut {
-  0% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.04);
-  }
-}
-
-.animate-blendy-in {
-  animation: blendyIn 0.85s cubic-bezier(0.22, 0.8, 0.3, 1) forwards;
-}
-
-.animate-blendy-out {
-  animation: blendyOut 0.85s cubic-bezier(0.22, 0.8, 0.3, 1) forwards;
 }
 
 /* Decorative Micro-Animations for Floating Food Elements */
@@ -264,5 +287,3 @@ h1, h2, h3, h4, h5 {
 .animate-micro-spin {
   animation: hb-micro-spin 28s linear infinite;
 }
-
-

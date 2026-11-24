@@ -35,10 +35,22 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
   const lastXRef = useRef(0)
   const lastTimeRef = useRef(0)
   const requestRef = useRef<number | null>(null)
+  const sectionRef = useRef<HTMLElement>(null)
+  const isInViewRef = useRef(true)
+
+  useEffect(() => {
+    const node = sectionRef.current
+    if (!node) return
+    const observer = new IntersectionObserver(([entry]) => {
+      isInViewRef.current = entry.isIntersecting
+    }, { threshold: 0.05 })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
 
   // Continuous animation loop with friction deceleration to cruising speed
   const animate = useCallback(() => {
-    if (!isDraggingRef.current && isActive) {
+    if (isInViewRef.current && !isDraggingRef.current && isActive) {
       angleRef.current += velocityRef.current
 
       const cruiseSpeed = 0.0025
@@ -116,6 +128,7 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
 
   return (
     <section
+      ref={sectionRef}
       id="categories-stand"
       onWheel={handleWheel}
       className="relative min-h-[92vh] pt-6 sm:pt-8 pb-12 sm:pb-16 w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#0c1630] dark:to-[#070d1e] select-none hb-decor-stage"

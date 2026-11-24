@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Heart, Instagram, Phone, ArrowUp, ShoppingBag, Sparkles } from 'lucide-react'
+import { Instagram, Phone, ArrowUp, ShoppingBag, Sparkles } from 'lucide-react'
 import { SHOP_INFO } from '../data/happyBeginningData'
 
 export default function Footer() {
@@ -8,7 +8,10 @@ export default function Footer() {
   }
 
   return (
-    <footer id="site-footer" className="relative text-white overflow-hidden" style={{ backgroundColor: '#015de4' }}>
+    <footer
+      id="site-footer"
+      className="relative text-white overflow-hidden bg-[#015de4] dark:bg-[#050b18] border-t border-white/10 dark:border-neutral-800 transition-colors"
+    >
       <div className="absolute top-0 left-0 right-0 h-1 bg-white/20" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
@@ -46,7 +49,7 @@ export default function Footer() {
                 href={SHOP_INFO.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white hover:text-[#015de4] flex items-center justify-center transition-all duration-200"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-white hover:text-[#015de4] flex items-center justify-center transition-all duration-200"
                 aria-label="Instagram"
               >
                 <Instagram size={18} />
@@ -56,7 +59,7 @@ export default function Footer() {
                 href={SHOP_INFO.zomatoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#E23744] hover:text-white flex items-center justify-center transition-all duration-200 font-bold text-xs"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-[#E23744] hover:text-white flex items-center justify-center transition-all duration-200 font-bold text-xs"
                 aria-label="Zomato"
               >
                 Z
@@ -66,7 +69,7 @@ export default function Footer() {
                 href={SHOP_INFO.districtUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#1C1C24] hover:text-white flex items-center justify-center transition-all duration-200"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-[#1C1C24] hover:text-white flex items-center justify-center transition-all duration-200"
                 aria-label="District"
               >
                 <Sparkles size={16} className="text-amber-300" />
@@ -74,7 +77,7 @@ export default function Footer() {
 
               <a
                 href={`tel:${SHOP_INFO.phoneCall}`}
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white hover:text-[#015de4] flex items-center justify-center transition-all duration-200"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-white hover:text-[#015de4] flex items-center justify-center transition-all duration-200"
                 aria-label="Phone"
               >
                 <Phone size={18} />
@@ -172,7 +175,7 @@ export default function Footer() {
             <div className="pt-2">
               <Link
                 to="/order-online/"
-                className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-white text-[#015de4] text-xs font-bold shadow-sm hover:bg-blue-50 active:scale-98 transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white text-[#015de4] text-xs font-bold shadow-sm hover:bg-blue-50 active:scale-98 transition-all min-h-[44px]"
               >
                 <ShoppingBag size={14} />
                 <span>Order on Zomato / District</span>
@@ -185,13 +188,12 @@ export default function Footer() {
         {/* Bottom Credits & Back to Top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
           <p className="flex items-center gap-1">
-            © {new Date().getFullYear()} Happy Beginning.<br/>
-            Handcrafted with ❤️ in Mogappair East, Chennai.
+            © {new Date().getFullYear()} Happy Beginning. Handcrafted with ❤️ in Mogappair East, Chennai.
           </p>
           <button
             type="button"
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 text-white/90 hover:text-white transition-colors"
+            className="min-w-[44px] min-h-[44px] px-3 flex items-center justify-center gap-1.5 text-white/90 hover:text-white transition-colors cursor-pointer"
           >
             <span>Back to top</span>
             <ArrowUp size={14} />

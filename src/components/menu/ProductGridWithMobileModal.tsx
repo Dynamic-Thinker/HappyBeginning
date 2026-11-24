@@ -38,80 +38,28 @@ export default function ProductGridWithMobileModal({
 
   return (
     <>
-      {/* 1. Mobile-Native Compact 2-Column Grid (< sm screens) */}
-      <div className="grid grid-cols-2 gap-3 sm:hidden">
+      {/* Single Unified Responsive Product Grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8">
         {items.map((item, index) => (
           <motion.div
             key={item.id}
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-20px' }}
-            transition={{ duration: 0.3, delay: (index % 6) * 0.04 }}
+            transition={{ duration: 0.35, delay: (index % 6) * 0.05, ease: [0.16, 1, 0.3, 1] }}
+            role="button"
+            tabIndex={0}
             onClick={() => setSelectedItem(item)}
-            className="group/mob rounded-2xl overflow-hidden bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border border-white/80 dark:border-white/10 shadow-xs hover:shadow-md active:scale-97 transition-all cursor-pointer flex flex-col justify-between p-2.5 touch-manipulation select-none"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                setSelectedItem(item)
+              }
+            }}
+            className="group rounded-2xl sm:rounded-3xl overflow-hidden bg-white/85 dark:bg-[#0c1630]/85 backdrop-blur-md border border-[#241411]/8 dark:border-white/10 shadow-[0_4px_20px_rgb(0,0,0,0.03)] sm:shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(1,93,228,0.12)] hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between cursor-pointer focus-visible:ring-2 focus-visible:ring-[#015de4] focus-visible:outline-none p-2.5 sm:p-0 select-none touch-manipulation"
           >
-            {/* Compact Product Image */}
-            <div className="relative h-28 w-full rounded-xl overflow-hidden bg-slate-50 dark:bg-neutral-800 shrink-0">
-              <img
-                src={item.image}
-                alt={item.name}
-                loading="lazy"
-                className="w-full h-full object-cover group-hover/mob:scale-105 transition-transform duration-300"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = fallbackImage
-                }}
-              />
-
-              {item.badge && (
-                <div className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#015de4] text-white shadow-xs">
-                  {item.badge}
-                </div>
-              )}
-
-              {/* Tap to expand hint badge */}
-              <div className="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 backdrop-blur-xs text-white flex items-center justify-center opacity-85">
-                <Eye size={12} />
-              </div>
-            </div>
-
-            {/* Product Meta */}
-            <div className="mt-2 flex-1 flex flex-col justify-between">
-              <div>
-                <h3
-                  className="text-xs font-bold text-[#1E100D] dark:text-white line-clamp-2 leading-tight"
-                  style={{ fontFamily: 'var(--font-heading)' }}
-                >
-                  {item.name}
-                </h3>
-              </div>
-
-              <div className="mt-2 pt-1.5 border-t border-slate-100/80 dark:border-neutral-800 flex items-center justify-between text-xs">
-                <span className="font-black text-[#015de4] dark:text-[#3b82f6]">
-                  {item.priceDisplay}
-                </span>
-                <span className="text-[10px] text-[#604E4B] dark:text-slate-400 font-semibold">
-                  Tap for details
-                </span>
-              </div>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* 2. Desktop Full-Size Responsive Grid (>= sm screens) */}
-      <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        {items.map((item, index) => (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-30px' }}
-            transition={{ duration: 0.35, delay: (index % 6) * 0.06, ease: [0.16, 1, 0.3, 1] }}
-            onClick={() => setSelectedItem(item)}
-            className="group rounded-3xl overflow-hidden bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border border-white/80 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(1,93,228,0.12)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between cursor-pointer"
-          >
-            {/* Product Photo */}
-            <div className="relative h-64 overflow-hidden bg-slate-50 dark:bg-neutral-800">
+            {/* Product Image */}
+            <div className="relative h-32 sm:h-64 w-full rounded-xl sm:rounded-none overflow-hidden bg-slate-50 dark:bg-neutral-800 shrink-0">
               <img
                 src={item.image}
                 alt={item.name}
@@ -123,31 +71,45 @@ export default function ProductGridWithMobileModal({
               />
 
               {item.badge && (
-                <div className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-[#015de4] text-white shadow-md">
+                <div className="absolute top-1.5 left-1.5 sm:top-3 sm:left-3 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[9px] sm:text-xs font-bold uppercase tracking-wider bg-[#015de4] text-white shadow-md">
                   {item.badge}
                 </div>
               )}
 
-              <div className="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-xl bg-slate-900/90 dark:bg-black/90 backdrop-blur-md text-white font-black text-sm shadow-md">
+              {/* Mobile View Icon */}
+              <div className="sm:hidden absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 backdrop-blur-xs text-white flex items-center justify-center opacity-85">
+                <Eye size={12} />
+              </div>
+
+              {/* Desktop Price Badge */}
+              <div className="hidden sm:block absolute bottom-3 right-3 px-3.5 py-1.5 rounded-xl bg-slate-900/90 dark:bg-black/90 backdrop-blur-md text-white font-black text-sm shadow-md">
                 {item.priceDisplay}
               </div>
             </div>
 
-            {/* Item Info */}
-            <div className="p-6 flex-1 flex flex-col justify-between">
+            {/* Product Info */}
+            <div className="mt-2 sm:mt-0 sm:p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h3
-                  className="text-xl font-bold text-[#1E100D] dark:text-white mb-2 leading-tight"
-                  style={{ fontFamily: 'var(--font-heading)' }}
-                >
+                <h3 className="text-xs sm:text-xl font-bold font-body sm:font-heading text-[#1E100D] dark:text-white line-clamp-2 leading-snug sm:leading-tight mb-1 sm:mb-2">
                   {item.name}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#3E2F2C] dark:text-slate-300 leading-relaxed font-light mb-4">
+                <p className="hidden sm:block text-xs sm:text-sm text-[#3E2F2C] dark:text-slate-300 leading-relaxed font-light mb-4 line-clamp-2">
                   {item.description}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-100/80 dark:border-neutral-800 flex items-center justify-between text-xs text-[#604E4B] dark:text-slate-400 font-medium">
+              {/* Mobile Price Row */}
+              <div className="sm:hidden mt-2 pt-1.5 border-t border-slate-100/80 dark:border-neutral-800 flex items-center justify-between text-xs">
+                <span className="font-black text-[#015de4] dark:text-[#3b82f6]">
+                  {item.priceDisplay}
+                </span>
+                <span className="text-[10px] text-[#604E4B] dark:text-slate-400 font-semibold">
+                  Tap to view
+                </span>
+              </div>
+
+              {/* Desktop Details Footer */}
+              <div className="hidden sm:flex pt-3 border-t border-slate-100/80 dark:border-neutral-800 items-center justify-between text-xs text-[#604E4B] dark:text-slate-400 font-medium">
                 <span>{portionLabel}</span>
                 <span className="text-[#015de4] dark:text-[#3b82f6] font-semibold">{badgeLabel}</span>
               </div>
@@ -156,7 +118,7 @@ export default function ProductGridWithMobileModal({
         ))}
       </div>
 
-      {/* 3. Portaled Full-Card Modal (Opens when clicked from mobile or desktop) */}
+      {/* Portaled Full-Card Modal */}
       {typeof document !== 'undefined' &&
         createPortal(
           <AnimatePresence>
@@ -171,18 +133,18 @@ export default function ProductGridWithMobileModal({
                   exit={{ opacity: 0, scale: 0.92, y: 20 }}
                   transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative w-full max-w-sm sm:max-w-md rounded-3xl overflow-hidden bg-white/95 dark:bg-neutral-900/95 backdrop-blur-2xl border-2 border-white/90 dark:border-white/15 shadow-2xl flex flex-col max-h-[90vh]"
+                  className="relative w-full max-w-sm sm:max-w-md rounded-3xl overflow-hidden bg-white/95 dark:bg-[#0c1630]/95 backdrop-blur-2xl border-2 border-white/90 dark:border-white/15 shadow-2xl flex flex-col max-h-[90vh]"
                 >
                   {/* Close Button */}
                   <button
                     onClick={() => setSelectedItem(null)}
-                    className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center shadow-md active:scale-95 transition-all cursor-pointer"
+                    className="absolute top-3 right-3 z-20 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center shadow-md active:scale-95 transition-all cursor-pointer"
                     aria-label="Close details"
                   >
                     <X size={18} />
                   </button>
 
-                  {/* High-Res Product Image */}
+                  {/* Product Image */}
                   <div className="relative h-60 sm:h-64 w-full overflow-hidden bg-slate-50 dark:bg-neutral-800 shrink-0">
                     <img
                       src={selectedItem.image}
@@ -204,7 +166,7 @@ export default function ProductGridWithMobileModal({
                     </div>
                   </div>
 
-                  {/* Detailed Description & Meta */}
+                  {/* Description & Meta */}
                   <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
                     <div>
                       <span className="text-[10px] font-bold uppercase tracking-widest text-[#015de4] dark:text-[#3b82f6]">
@@ -238,7 +200,7 @@ export default function ProductGridWithMobileModal({
                         href={SHOP_INFO.zomatoUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex-1 py-3 px-4 rounded-2xl bg-[#E23744] hover:bg-red-700 active:scale-97 text-white text-xs font-bold shadow-md flex items-center justify-center gap-1.5 transition-all"
+                        className="flex-1 py-3 px-4 min-h-[44px] rounded-2xl bg-[#E23744] hover:bg-red-700 active:scale-97 text-white text-xs font-bold shadow-md flex items-center justify-center gap-1.5 transition-all"
                       >
                         <ShoppingBag size={15} />
                         <span>Zomato</span>
@@ -247,7 +209,7 @@ export default function ProductGridWithMobileModal({
                         href={SHOP_INFO.districtUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex-1 py-3 px-4 rounded-2xl bg-[#1C1C24] dark:bg-neutral-800 hover:bg-black active:scale-97 text-white text-xs font-bold shadow-md border border-white/10 flex items-center justify-center gap-1.5 transition-all"
+                        className="flex-1 py-3 px-4 min-h-[44px] rounded-2xl bg-[#1C1C24] dark:bg-neutral-800 hover:bg-black active:scale-97 text-white text-xs font-bold shadow-md border border-white/10 flex items-center justify-center gap-1.5 transition-all"
                       >
                         <Sparkles size={15} className="text-amber-400" />
                         <span>District</span>

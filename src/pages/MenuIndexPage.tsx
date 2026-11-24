@@ -1,6 +1,7 @@
 ﻿import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Sparkles, ShoppingBag } from 'lucide-react'
+import OrderCtaSection from '../components/menu/OrderCtaSection'
 import PageAtmosphere from '../components/PageAtmosphere'
 import MenuFullPageContainer from '../components/menu/MenuFullPageContainer'
 import { SHOP_INFO } from '../data/happyBeginningData'
@@ -49,47 +50,10 @@ export default function MenuIndexPage() {
           </p>
         </motion.div>
 
-        {/* End of Menu Online Order Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="mt-10 p-8 sm:p-12 rounded-3xl bg-white/85 dark:bg-neutral-900/85 backdrop-blur-xl border border-white/80 dark:border-white/10 text-center space-y-5 shadow-lg"
-        >
-          <span className="text-xs font-bold uppercase tracking-widest text-[#015de4] dark:text-[#3b82f6]">
-            Order Online Delivery
-          </span>
-          <h3
-            className="text-2xl sm:text-3xl font-black text-[#1E100D] dark:text-white"
-            style={{ fontFamily: 'var(--font-heading)' }}
-          >
-            Ready to Place Your Order?
-          </h3>
-          <p className="text-sm text-[#3E2F2C] dark:text-slate-300 max-w-lg mx-auto font-light">
-            Visit our counter in Mogappair East, or order through our online delivery partners on Zomato and District.
-          </p>
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={SHOP_INFO.zomatoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-[#E23744] hover:bg-[#c92834] text-white text-xs font-bold shadow-md active:scale-95 transition-all"
-            >
-              <ShoppingBag size={16} />
-              <span>Order on Zomato</span>
-            </a>
-            <a
-              href={SHOP_INFO.districtUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-[#1C1C24] dark:bg-neutral-800 hover:bg-black text-white text-xs font-bold shadow-md border border-white/10 active:scale-95 transition-all"
-            >
-              <Sparkles size={16} className="text-amber-400" />
-              <span>Order on District</span>
-            </a>
-          </div>
-        </motion.div>
+        <OrderCtaSection
+          title="Ready to Order Online?"
+          subtitle="Visit our counter in Mogappair East, or order through our online delivery partners on Zomato and District."
+        />
       </div>
     </div>
   )
