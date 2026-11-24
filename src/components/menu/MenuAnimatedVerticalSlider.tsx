@@ -140,7 +140,6 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     badge: 'Street Style & Shareable',
     watermarkWord: 'MINI PANCAKES',
     image: '/assets/menu/hero_tight/kinder_surprise-transparent-bg.png',
-    // 5th slide uses the website's original background color (white / light cream, dark slate)
     bgLight: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFFDF9 100%)',
     bgDark: 'linear-gradient(180deg, #070d1e 0%, #070d1e 50%, #070d1e 100%)',
     floaters: [
@@ -183,9 +182,27 @@ function getWatermarkClass(word: string) {
 export default function MenuAnimatedVerticalSlider() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [direction, setDirection] = useState<1 | -1>(1)
+  
+  // Navigation & Gesture State Machine
   const isTransitioningRef = useRef(false)
+  const gestureActiveRef = useRef(false)
+  const gestureTimeoutRef = useRef<number | null>(null)
+  const activeIndexRef = useRef(0)
+  const transitionTimerRef = useRef<number | null>(null)
+
+  // Mobile Touch Tracking
+  const touchStartY = useRef(0)
+  const touchStartX = useRef(0)
+  const touchStartTime = useRef(0)
+  const isTouchActiveRef = useRef(false)
+
   const isMobile = useIsMobile()
   const prefersReduced = useReducedMotion()
+
+  // Keep activeIndexRef in sync
+  useEffect(() => {
+    activeIndexRef.current = activeIndex
+  }, [activeIndex])
 
   const scrollToSection = useCallback((targetIndex: number, forcedDir?: 1 | -1) => {
     if (targetIndex < 0 || targetIndex >= MENU_SLIDES.length) return
@@ -193,7 +210,7 @@ export default function MenuAnimatedVerticalSlider() {
     if (!targetEl) return
 
     isTransitioningRef.current = true
-    const dir = forcedDir !== undefined ? forcedDir : (targetIndex > activeIndex ? 1 : -1)
+    const dir = forcedDir !== undefined ? forcedDir : (targetIndex > activeIndexRef.current ? 1 : -1)
     setDirection(dir)
     setActiveIndex(targetIndex)
 
@@ -203,13 +220,18 @@ export default function MenuAnimatedVerticalSlider() {
       behavior: 'smooth',
     })
 
-    // Debounce lock for 850ms to prevent accidental multiple-slide skipping
-    setTimeout(() => {
-      isTransitioningRef.current = false
-    }, 850)
-  }, [activeIndex])
+    // Reset any pending transition fallback timer
+    if (transitionTimerRef.current !== null) {
+      window.clearTimeout(transitionTimerRef.current)
+    }
 
-  // Observe active section when scrolling naturally
+    // Unlock transition after smooth animation settles (750ms)
+    transitionTimerRef.current = window.setTimeout(() => {
+      isTransitioningRef.current = false
+    }, 750)
+  }, [])
+
+  // Observe active section when scrolling naturally (e.g. scrollbar dragging)
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -239,7 +261,7 @@ export default function MenuAnimatedVerticalSlider() {
     return () => observer.disconnect()
   }, [])
 
-  // Page-level single scroll coordinator
+  // Strict One-Gesture-One-Slide Wheel Navigation Controller
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
       const sliderEl = document.getElementById('menu-slider-sections')
@@ -250,41 +272,188 @@ export default function MenuAnimatedVerticalSlider() {
       const sliderHeight = sliderEl.offsetHeight
       const sliderBottom = sliderTop + sliderHeight
 
-      // Only control scroll while inside the slider sections
-      if (scrollY < sliderTop - 30 || scrollY > sliderBottom - 100) {
-        return // Outside slider sections, allow natural webpage scrolling!
+      // Check if user is scrolling up near the boundary between #menu-bottom-content and the slider
+      let normalizedDelta = e.deltaY
+      if (e.deltaMode === 1) normalizedDelta *= 40
+      else if (e.deltaMode === 2) normalizedDelta *= 800
+
+      if (normalizedDelta < 0 && scrollY >= sliderBottom - 100 && scrollY <= sliderBottom + 40) {
+        e.preventDefault()
+        gestureActiveRef.current = true
+        scrollToSection(MENU_SLIDES.length - 1, -1)
+        return
       }
 
+      // If outside slider sections, allow natural webpage scrolling
+      if (scrollY < sliderTop - 25 || scrollY > sliderBottom - 80) {
+        return
+      }
+
+      // Reset the gesture decay timer on every incoming wheel event
+      if (gestureTimeoutRef.current !== null) {
+        window.clearTimeout(gestureTimeoutRef.current)
+      }
+      gestureTimeoutRef.current = window.setTimeout(() => {
+        // 140ms of wheel inactivity signals that the physical gesture (including momentum/inertia) has ended
+        gestureActiveRef.current = false
+      }, 140)
+
+      // If a transition is currently animating, absorb all wheel events completely
       if (isTransitioningRef.current) {
         e.preventDefault()
         return
       }
 
-      const deltaY = e.deltaY
-      if (Math.abs(deltaY) < 25) return
+      // If the current gesture has already triggered a slide change, absorb the remaining momentum tail
+      if (gestureActiveRef.current) {
+        // Exception: on last slide, allow normal scrolling down into #menu-bottom-content
+        if (activeIndexRef.current === MENU_SLIDES.length - 1 && normalizedDelta > 0) {
+          return
+        }
+        e.preventDefault()
+        return
+      }
 
-      if (deltaY > 0) {
-        // Scrolling down
-        if (activeIndex < MENU_SLIDES.length - 1) {
+      // Intentional threshold: even a slight intentional scroll (8px) triggers
+      if (Math.abs(normalizedDelta) < 8) {
+        return
+      }
+
+      if (normalizedDelta > 0) {
+        // Scrolling DOWN
+        if (activeIndexRef.current < MENU_SLIDES.length - 1) {
           e.preventDefault()
-          scrollToSection(activeIndex + 1, 1)
+          gestureActiveRef.current = true
+          scrollToSection(activeIndexRef.current + 1, 1)
         } else {
-          // On slide 4 (last slide): allow normal scrolling down to #menu-bottom-content
+          // On slide 4: allow natural page scrolling into #menu-bottom-content
+          gestureActiveRef.current = true
         }
       } else {
-        // Scrolling up
-        if (activeIndex > 0) {
+        // Scrolling UP
+        if (activeIndexRef.current > 0) {
           e.preventDefault()
-          scrollToSection(activeIndex - 1, -1)
+          gestureActiveRef.current = true
+          scrollToSection(activeIndexRef.current - 1, -1)
         } else {
-          // On slide 0: allow normal scroll up to top of page/preceding content
+          // On slide 0: allow natural scroll up to top of page/preceding content
+          if (scrollY > 5) {
+            e.preventDefault()
+            gestureActiveRef.current = true
+            scrollToSection(0, -1)
+          }
         }
       }
     }
 
     window.addEventListener('wheel', handleWheel, { passive: false })
-    return () => window.removeEventListener('wheel', handleWheel)
-  }, [activeIndex, scrollToSection])
+    return () => {
+      window.removeEventListener('wheel', handleWheel)
+      if (gestureTimeoutRef.current !== null) window.clearTimeout(gestureTimeoutRef.current)
+      if (transitionTimerRef.current !== null) window.clearTimeout(transitionTimerRef.current)
+    }
+  }, [scrollToSection])
+
+  // Mobile Touch & Swipe Gesture Controller
+  useEffect(() => {
+    const handleTouchStart = (e: TouchEvent) => {
+      const touch = e.touches[0]
+      touchStartY.current = touch.clientY
+      touchStartX.current = touch.clientX
+      touchStartTime.current = Date.now()
+      isTouchActiveRef.current = true
+    }
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (!isTouchActiveRef.current) return
+
+      const sliderEl = document.getElementById('menu-slider-sections')
+      if (!sliderEl) return
+
+      const scrollY = window.scrollY
+      const sliderTop = sliderEl.offsetTop
+      const sliderHeight = sliderEl.offsetHeight
+      const sliderBottom = sliderTop + sliderHeight
+
+      // If outside slider bounds, allow natural touch scroll
+      if (scrollY < sliderTop - 25 || scrollY > sliderBottom - 80) return
+
+      // During active transition, block native drag to prevent getting stuck in between
+      if (isTransitioningRef.current) {
+        if (e.cancelable) e.preventDefault()
+        return
+      }
+
+      const currentY = e.touches[0].clientY
+      const currentX = e.touches[0].clientX
+      const diffY = touchStartY.current - currentY
+      const diffX = touchStartX.current - currentX
+
+      // Check if gesture is predominantly vertical
+      if (Math.abs(diffY) > 8 && Math.abs(diffY) > Math.abs(diffX)) {
+        // On slide 4 swiping up (moving down to bottom content), allow native scrolling
+        if (activeIndexRef.current === MENU_SLIDES.length - 1 && diffY > 0) {
+          return
+        }
+        // Prevent native partial dragging to avoid intermediate stuck positions
+        if (e.cancelable) e.preventDefault()
+      }
+    }
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (!isTouchActiveRef.current) return
+      isTouchActiveRef.current = false
+
+      if (isTransitioningRef.current) return
+
+      const sliderEl = document.getElementById('menu-slider-sections')
+      if (!sliderEl) return
+
+      const scrollY = window.scrollY
+      const sliderTop = sliderEl.offsetTop
+      const sliderHeight = sliderEl.offsetHeight
+      const sliderBottom = sliderTop + sliderHeight
+
+      if (scrollY < sliderTop - 25 || scrollY > sliderBottom - 80) return
+
+      const touch = e.changedTouches[0]
+      const deltaY = touchStartY.current - touch.clientY
+      const deltaX = touchStartX.current - touch.clientX
+      const duration = Date.now() - touchStartTime.current
+
+      // Short, deliberate swipe: 24px within 600ms or 40px anytime
+      const isIntentionalSwipe = (Math.abs(deltaY) >= 24 && duration < 600) || Math.abs(deltaY) >= 40
+
+      if (isIntentionalSwipe && Math.abs(deltaY) > Math.abs(deltaX)) {
+        if (deltaY > 0) {
+          // Swiped UP -> Next slide
+          if (activeIndexRef.current < MENU_SLIDES.length - 1) {
+            scrollToSection(activeIndexRef.current + 1, 1)
+          } else {
+            const bottomEl = document.getElementById('menu-bottom-content')
+            if (bottomEl) bottomEl.scrollIntoView({ behavior: 'smooth' })
+          }
+        } else {
+          // Swiped DOWN -> Prev slide
+          if (activeIndexRef.current > 0) {
+            scrollToSection(activeIndexRef.current - 1, -1)
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          }
+        }
+      }
+    }
+
+    window.addEventListener('touchstart', handleTouchStart, { passive: true })
+    window.addEventListener('touchmove', handleTouchMove, { passive: false })
+    window.addEventListener('touchend', handleTouchEnd, { passive: true })
+
+    return () => {
+      window.removeEventListener('touchstart', handleTouchStart)
+      window.removeEventListener('touchmove', handleTouchMove)
+      window.removeEventListener('touchend', handleTouchEnd)
+    }
+  }, [scrollToSection])
 
   // Keyboard navigation
   useEffect(() => {
@@ -297,29 +466,29 @@ export default function MenuAnimatedVerticalSlider() {
       const sliderHeight = sliderEl.offsetHeight
       const sliderBottom = sliderTop + sliderHeight
 
-      if (scrollY < sliderTop - 30 || scrollY > sliderBottom - 100) return
+      if (scrollY < sliderTop - 25 || scrollY > sliderBottom - 80) return
 
       if (['ArrowDown', 'PageDown'].includes(e.key)) {
-        if (activeIndex < MENU_SLIDES.length - 1) {
+        if (activeIndexRef.current < MENU_SLIDES.length - 1) {
           e.preventDefault()
-          scrollToSection(activeIndex + 1, 1)
+          scrollToSection(activeIndexRef.current + 1, 1)
         }
       } else if (['ArrowUp', 'PageUp'].includes(e.key)) {
-        if (activeIndex > 0) {
+        if (activeIndexRef.current > 0) {
           e.preventDefault()
-          scrollToSection(activeIndex - 1, -1)
+          scrollToSection(activeIndexRef.current - 1, -1)
         }
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [activeIndex, scrollToSection])
+  }, [scrollToSection])
 
   return (
     <div
       id="menu-slider-sections"
-      className="relative w-full snap-y snap-mandatory"
+      className="relative w-full"
       role="region"
       aria-label="Happy Beginning Menu Categories"
     >
@@ -334,7 +503,7 @@ export default function MenuAnimatedVerticalSlider() {
             key={slide.id}
             id={`menu-slide-${slide.slug}`}
             data-slide-index={index}
-            className="relative w-full h-[100svh] min-h-[640px] snap-start snap-always overflow-hidden select-none"
+            className="relative w-full h-[100svh] min-h-[640px] overflow-hidden select-none"
             style={{ background: slide.bgLight }}
           >
             {/* Dark Mode Surface Overlay */}
