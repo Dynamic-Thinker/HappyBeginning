@@ -1,13 +1,11 @@
-﻿import { useEffect, useRef } from 'react'
+﻿import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Sparkles, ShoppingBag } from 'lucide-react'
 import PageAtmosphere from '../components/PageAtmosphere'
-import MenuVerticalSlider from '../components/menu/MenuVerticalSlider'
+import MenuFullPageContainer from '../components/menu/MenuFullPageContainer'
 import { SHOP_INFO } from '../data/happyBeginningData'
 
 export default function MenuIndexPage() {
-  const bottomRef = useRef<HTMLDivElement>(null)
-
   useEffect(() => {
     document.title = 'Menu | Bowl Cakes, Waffles, Laban & Dessert Cups | Happy Beginning'
     const metaDesc = document.querySelector('meta[name="description"]')
@@ -19,23 +17,18 @@ export default function MenuIndexPage() {
     }
   }, [])
 
-  const handleReachEnd = () => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }
-
   return (
-    <div className="relative min-h-screen pb-24 overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] hb-decor-stage">
+    <div className="relative min-h-screen pb-24 overflow-x-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] hb-decor-stage">
       {/* Website default background decorative atmosphere (stars, sparkles, floating doodles) */}
       <PageAtmosphere variant="menu-index" />
 
-      {/* Main Flavour Showcase - Single-Scroll Discrete Vertical Slide Transitions */}
-      <MenuVerticalSlider onReachEnd={handleReachEnd} />
+      {/* Discrete Full-Page Category Slides with Single-Scroll Transitions */}
+      <MenuFullPageContainer />
 
-      {/* Bottom Information, Allergens & Online Ordering (Seamlessly reached upon scrolling past the last slide) */}
+      {/* Bottom Information, Allergens & Online Ordering (Seamlessly reached when scrolling past slide 5) */}
       <div
         id="menu-bottom-content"
-        ref={bottomRef}
-        className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16 scroll-mt-6"
+        className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-24 scroll-mt-12"
       >
         {/* In-Store Pricing & Allergen Note */}
         <motion.div

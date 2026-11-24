@@ -237,3 +237,32 @@ h1, h2, h3, h4, h5 {
   animation: blendyOut 0.85s cubic-bezier(0.22, 0.8, 0.3, 1) forwards;
 }
 
+/* Decorative Micro-Animations for Floating Food Elements */
+@keyframes hb-micro-sway {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-5deg); }
+  50% { transform: translate3d(6px, -12px, 0) rotate(5deg); }
+}
+
+@keyframes hb-micro-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes hb-micro-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-micro-sway {
+  animation: hb-micro-sway 4.5s ease-in-out infinite;
+}
+
+.animate-micro-pulse {
+  animation: hb-micro-pulse 5s ease-in-out infinite;
+}
+
+.animate-micro-spin {
+  animation: hb-micro-spin 28s linear infinite;
+}
+
+
