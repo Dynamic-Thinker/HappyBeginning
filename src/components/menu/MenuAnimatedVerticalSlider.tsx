@@ -1,15 +1,17 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Sparkles, ChevronDown } from 'lucide-react'
 
 export interface FloaterItem {
   src: string
-  x: number // percent 0-100 across screen
-  y: number // percent 0-100 across screen
-  rotation: number
+  x: number // percent 0-100 across screen on desktop
+  y: number // percent 0-100 across screen on desktop
   desktopSize: number
+  mobileX: number // percent 0-100 across screen on mobile (perimeter around dessert)
+  mobileY: number // percent 0-100 across screen on mobile (perimeter around dessert)
   mobileSize: number
+  rotation: number
   animationType: 'sway' | 'pulse' | 'spin'
   delay: number
   blur?: number
@@ -48,13 +50,13 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     bgLight: 'linear-gradient(180deg, #FDF9F4 0%, #F8EFE4 50%, #F3E5D5 100%)',
     bgDark: 'linear-gradient(180deg, #150E0C 0%, #1A110E 50%, #221410 100%)',
     floaters: [
-      { src: '/assets/menu/floating/choco_item_1.png', x: 25, y: 17, rotation: -12, desktopSize: 105, mobileSize: 42, animationType: 'sway', delay: -1.2 },
-      { src: '/assets/menu/floating/choco_item_6.png', x: 68, y: 23, rotation: 18, desktopSize: 115, mobileSize: 45, animationType: 'pulse', delay: -2.5 },
-      { src: '/assets/menu/floating/berry_item_4.png', x: 18, y: 51, rotation: 10, desktopSize: 90, mobileSize: 36, animationType: 'spin', delay: -0.8 },
-      { src: '/assets/menu/floating/choco_item_11.png', x: 84, y: 48, rotation: -15, desktopSize: 105, mobileSize: 40, animationType: 'sway', delay: -3.1 },
-      { src: '/assets/menu/floating/berry_item_7.png', x: 67, y: 64, rotation: 22, desktopSize: 75, mobileSize: 32, animationType: 'pulse', delay: -1.7 },
-      { src: '/assets/menu/floating/choco_item_16.png', x: 2, y: 70, rotation: -8, desktopSize: 210, mobileSize: 0, animationType: 'sway', delay: -0.5, blur: 8, isCorner: true },
-      { src: '/assets/menu/floating/choco_item_17.png', x: 90, y: 7, rotation: 14, desktopSize: 190, mobileSize: 0, animationType: 'pulse', delay: -2.0, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/choco_item_1.png', x: 25, y: 17, desktopSize: 105, mobileX: 13, mobileY: 23, mobileSize: 42, rotation: -12, animationType: 'sway', delay: -1.2 },
+      { src: '/assets/menu/floating/choco_item_6.png', x: 68, y: 23, desktopSize: 115, mobileX: 87, mobileY: 22, mobileSize: 44, rotation: 18, animationType: 'pulse', delay: -2.5 },
+      { src: '/assets/menu/floating/berry_item_4.png', x: 18, y: 51, desktopSize: 90, mobileX: 10, mobileY: 48, mobileSize: 38, rotation: 10, animationType: 'spin', delay: -0.8 },
+      { src: '/assets/menu/floating/choco_item_11.png', x: 84, y: 48, desktopSize: 105, mobileX: 88, mobileY: 47, mobileSize: 42, rotation: -15, animationType: 'sway', delay: -3.1 },
+      { src: '/assets/menu/floating/berry_item_7.png', x: 67, y: 64, desktopSize: 75, mobileX: 15, mobileY: 62, mobileSize: 34, rotation: 22, animationType: 'pulse', delay: -1.7 },
+      { src: '/assets/menu/floating/choco_item_16.png', x: 2, y: 70, desktopSize: 210, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: -8, animationType: 'sway', delay: -0.5, blur: 8, isCorner: true },
+      { src: '/assets/menu/floating/choco_item_17.png', x: 90, y: 7, desktopSize: 190, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: 14, animationType: 'pulse', delay: -2.0, blur: 10, isCorner: true },
     ],
   },
   {
@@ -71,13 +73,13 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     bgLight: 'linear-gradient(180deg, #F8F9F3 0%, #EFF4E3 50%, #E3ECD0 100%)',
     bgDark: 'linear-gradient(180deg, #0D140C 0%, #111A10 50%, #172415 100%)',
     floaters: [
-      { src: '/assets/menu/floating/choco_item_2.png', x: 26, y: 16, rotation: -15, desktopSize: 110, mobileSize: 44, animationType: 'pulse', delay: -1.0 },
-      { src: '/assets/menu/floating/choco_item_9.png', x: 69, y: 22, rotation: 20, desktopSize: 115, mobileSize: 42, animationType: 'sway', delay: -2.2 },
-      { src: '/assets/menu/floating/berry_item_14.png', x: 17, y: 52, rotation: 8, desktopSize: 85, mobileSize: 34, animationType: 'spin', delay: -3.4 },
-      { src: '/assets/menu/floating/choco_item_13.png', x: 85, y: 49, rotation: -22, desktopSize: 105, mobileSize: 40, animationType: 'sway', delay: -1.5 },
-      { src: '/assets/menu/floating/choco_item_14.png', x: 66, y: 65, rotation: 12, desktopSize: 80, mobileSize: 34, animationType: 'pulse', delay: -0.7 },
-      { src: '/assets/menu/floating/choco_item_19.png', x: 2, y: 71, rotation: 15, desktopSize: 205, mobileSize: 0, animationType: 'sway', delay: -1.8, blur: 9, isCorner: true },
-      { src: '/assets/menu/floating/choco_item_16.png', x: 89, y: 8, rotation: -10, desktopSize: 185, mobileSize: 0, animationType: 'pulse', delay: -2.7, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/choco_item_2.png', x: 26, y: 16, desktopSize: 110, mobileX: 13, mobileY: 22, mobileSize: 42, rotation: -15, animationType: 'pulse', delay: -1.0 },
+      { src: '/assets/menu/floating/choco_item_9.png', x: 69, y: 22, desktopSize: 115, mobileX: 87, mobileY: 21, mobileSize: 42, rotation: 20, animationType: 'sway', delay: -2.2 },
+      { src: '/assets/menu/floating/berry_item_14.png', x: 17, y: 52, desktopSize: 85, mobileX: 9, mobileY: 47, mobileSize: 36, rotation: 8, animationType: 'spin', delay: -3.4 },
+      { src: '/assets/menu/floating/choco_item_13.png', x: 85, y: 49, desktopSize: 105, mobileX: 89, mobileY: 48, mobileSize: 40, rotation: -22, animationType: 'sway', delay: -1.5 },
+      { src: '/assets/menu/floating/choco_item_14.png', x: 66, y: 65, desktopSize: 80, mobileX: 15, mobileY: 63, mobileSize: 34, rotation: 12, animationType: 'pulse', delay: -0.7 },
+      { src: '/assets/menu/floating/choco_item_19.png', x: 2, y: 71, desktopSize: 205, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 15, animationType: 'sway', delay: -1.8, blur: 9, isCorner: true },
+      { src: '/assets/menu/floating/choco_item_16.png', x: 89, y: 8, desktopSize: 185, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -10, animationType: 'pulse', delay: -2.7, blur: 10, isCorner: true },
     ],
   },
   {
@@ -89,19 +91,19 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     description: 'Crisp golden Belgian waffles loaded with warm melted chocolate and premium toppings.',
     startingPrice: '₹89',
     badge: 'Freshly Baked',
-    watermarkWord: 'BELGIAN WAFFLES',
+    watermarkWord: 'WAFFLES',
     image: '/assets/menu/hero_tight/Chocolate_drizzle_on_waffle_63cd2831-transparent.png',
     isWaffle: true,
     bgLight: 'linear-gradient(180deg, #FFF9F2 0%, #FDF1E2 50%, #F8E4CE 100%)',
     bgDark: 'linear-gradient(180deg, #181109 0%, #20160B 50%, #2A1D0E 100%)',
     floaters: [
-      { src: '/assets/menu/floating/choco_item_6.png', x: 25, y: 18, rotation: 14, desktopSize: 115, mobileSize: 45, animationType: 'sway', delay: -2.1 },
-      { src: '/assets/menu/floating/choco_item_7.png', x: 67, y: 24, rotation: -18, desktopSize: 100, mobileSize: 40, animationType: 'pulse', delay: -0.9 },
-      { src: '/assets/menu/floating/berry_item_8.png', x: 19, y: 50, rotation: -10, desktopSize: 95, mobileSize: 36, animationType: 'spin', delay: -1.4 },
-      { src: '/assets/menu/floating/choco_item_12.png', x: 83, y: 47, rotation: 25, desktopSize: 105, mobileSize: 42, animationType: 'sway', delay: -3.0 },
-      { src: '/assets/menu/floating/berry_item_9.png', x: 68, y: 64, rotation: -5, desktopSize: 75, mobileSize: 32, animationType: 'pulse', delay: -2.3 },
-      { src: '/assets/menu/floating/choco_item_17.png', x: 2, y: 70, rotation: 10, desktopSize: 200, mobileSize: 0, animationType: 'sway', delay: -1.1, blur: 9, isCorner: true },
-      { src: '/assets/menu/floating/berry_item_21.png', x: 90, y: 7, rotation: -12, desktopSize: 195, mobileSize: 0, animationType: 'pulse', delay: -2.4, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/choco_item_6.png', x: 25, y: 18, desktopSize: 115, mobileX: 14, mobileY: 23, mobileSize: 44, rotation: 14, animationType: 'sway', delay: -2.1 },
+      { src: '/assets/menu/floating/choco_item_7.png', x: 67, y: 24, desktopSize: 100, mobileX: 86, mobileY: 22, mobileSize: 40, rotation: -18, animationType: 'pulse', delay: -0.9 },
+      { src: '/assets/menu/floating/berry_item_8.png', x: 19, y: 50, desktopSize: 95, mobileX: 10, mobileY: 48, mobileSize: 38, rotation: -10, animationType: 'spin', delay: -1.4 },
+      { src: '/assets/menu/floating/choco_item_12.png', x: 83, y: 47, desktopSize: 105, mobileX: 88, mobileY: 46, mobileSize: 42, rotation: 25, animationType: 'sway', delay: -3.0 },
+      { src: '/assets/menu/floating/berry_item_9.png', x: 68, y: 64, desktopSize: 75, mobileX: 16, mobileY: 62, mobileSize: 34, rotation: -5, animationType: 'pulse', delay: -2.3 },
+      { src: '/assets/menu/floating/choco_item_17.png', x: 2, y: 70, desktopSize: 200, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 10, animationType: 'sway', delay: -1.1, blur: 9, isCorner: true },
+      { src: '/assets/menu/floating/berry_item_21.png', x: 90, y: 7, desktopSize: 195, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -12, animationType: 'pulse', delay: -2.4, blur: 10, isCorner: true },
     ],
   },
   {
@@ -118,13 +120,13 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     bgLight: 'linear-gradient(180deg, #FAF4F6 0%, #F5E6EC 50%, #EED5E0 100%)',
     bgDark: 'linear-gradient(180deg, #150B12 0%, #1B0F18 50%, #241420 100%)',
     floaters: [
-      { src: '/assets/menu/floating/choco_item_11.png', x: 26, y: 17, rotation: -8, desktopSize: 110, mobileSize: 44, animationType: 'pulse', delay: -1.7 },
-      { src: '/assets/menu/floating/choco_item_13.png', x: 68, y: 22, rotation: 16, desktopSize: 120, mobileSize: 46, animationType: 'sway', delay: -2.8 },
-      { src: '/assets/menu/floating/berry_item_12.png', x: 18, y: 52, rotation: 22, desktopSize: 90, mobileSize: 35, animationType: 'spin', delay: -0.6 },
-      { src: '/assets/menu/floating/choco_item_1.png', x: 85, y: 49, rotation: -14, desktopSize: 110, mobileSize: 42, animationType: 'sway', delay: -3.2 },
-      { src: '/assets/menu/floating/berry_item_10.png', x: 67, y: 65, rotation: 15, desktopSize: 75, mobileSize: 32, animationType: 'pulse', delay: -1.5 },
-      { src: '/assets/menu/floating/choco_item_19.png', x: 2, y: 72, rotation: -14, desktopSize: 210, mobileSize: 0, animationType: 'sway', delay: -2.2, blur: 8, isCorner: true },
-      { src: '/assets/menu/floating/berry_item_28.png', x: 89, y: 8, rotation: 18, desktopSize: 190, mobileSize: 0, animationType: 'pulse', delay: -0.9, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/choco_item_11.png', x: 26, y: 17, desktopSize: 110, mobileX: 12, mobileY: 21, mobileSize: 42, rotation: -8, animationType: 'pulse', delay: -1.7 },
+      { src: '/assets/menu/floating/choco_item_13.png', x: 68, y: 22, desktopSize: 120, mobileX: 88, mobileY: 23, mobileSize: 44, rotation: 16, animationType: 'sway', delay: -2.8 },
+      { src: '/assets/menu/floating/berry_item_12.png', x: 18, y: 52, desktopSize: 90, mobileX: 9, mobileY: 47, mobileSize: 36, rotation: 22, animationType: 'spin', delay: -0.6 },
+      { src: '/assets/menu/floating/choco_item_1.png', x: 85, y: 49, desktopSize: 110, mobileX: 90, mobileY: 49, mobileSize: 40, rotation: -14, animationType: 'sway', delay: -3.2 },
+      { src: '/assets/menu/floating/berry_item_10.png', x: 67, y: 65, desktopSize: 75, mobileX: 15, mobileY: 63, mobileSize: 34, rotation: 15, animationType: 'pulse', delay: -1.5 },
+      { src: '/assets/menu/floating/choco_item_19.png', x: 2, y: 72, desktopSize: 210, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: -14, animationType: 'sway', delay: -2.2, blur: 8, isCorner: true },
+      { src: '/assets/menu/floating/berry_item_28.png', x: 89, y: 8, desktopSize: 190, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: 18, animationType: 'pulse', delay: -0.9, blur: 10, isCorner: true },
     ],
   },
   {
@@ -138,462 +140,416 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     badge: 'Street Style & Shareable',
     watermarkWord: 'MINI PANCAKES',
     image: '/assets/menu/hero_tight/kinder_surprise-transparent-bg.png',
-    bgLight: 'linear-gradient(180deg, #FDF5F6 0%, #FBE7E9 50%, #F7D6D9 100%)',
-    bgDark: 'linear-gradient(180deg, #140A0D 0%, #1C0E13 50%, #25121A 100%)',
+    // 5th slide uses the website's original background color (white / light cream, dark slate)
+    bgLight: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFFDF9 100%)',
+    bgDark: 'linear-gradient(180deg, #070d1e 0%, #070d1e 50%, #070d1e 100%)',
     floaters: [
-      { src: '/assets/menu/floating/pancake_item_1.png', x: 25, y: 16, rotation: -10, desktopSize: 125, mobileSize: 46, animationType: 'sway', delay: -1.5 },
-      { src: '/assets/menu/floating/berry_item_4.png', x: 69, y: 22, rotation: 15, desktopSize: 100, mobileSize: 40, animationType: 'pulse', delay: -2.3 },
-      { src: '/assets/menu/floating/berry_item_6.png', x: 17, y: 51, rotation: -18, desktopSize: 95, mobileSize: 36, animationType: 'spin', delay: -0.7 },
-      { src: '/assets/menu/floating/choco_item_4.png', x: 84, y: 48, rotation: 12, desktopSize: 90, mobileSize: 36, animationType: 'sway', delay: -3.1 },
-      { src: '/assets/menu/floating/berry_item_15.png', x: 68, y: 65, rotation: 20, desktopSize: 72, mobileSize: 32, animationType: 'pulse', delay: -1.8 },
-      { src: '/assets/menu/floating/berry_item_29.png', x: 2, y: 70, rotation: 12, desktopSize: 215, mobileSize: 0, animationType: 'sway', delay: -1.0, blur: 9, isCorner: true },
-      { src: '/assets/menu/floating/berry_item_28.png', x: 89, y: 7, rotation: -16, desktopSize: 195, mobileSize: 0, animationType: 'pulse', delay: -2.5, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/pancake_item_1.png', x: 25, y: 16, desktopSize: 125, mobileX: 13, mobileY: 22, mobileSize: 44, rotation: -10, animationType: 'sway', delay: -1.5 },
+      { src: '/assets/menu/floating/berry_item_4.png', x: 69, y: 22, desktopSize: 100, mobileX: 87, mobileY: 21, mobileSize: 40, rotation: 15, animationType: 'pulse', delay: -2.3 },
+      { src: '/assets/menu/floating/berry_item_6.png', x: 17, y: 51, desktopSize: 95, mobileX: 10, mobileY: 48, mobileSize: 36, rotation: -18, animationType: 'spin', delay: -0.7 },
+      { src: '/assets/menu/floating/choco_item_4.png', x: 84, y: 48, desktopSize: 90, mobileX: 88, mobileY: 47, mobileSize: 38, rotation: 12, animationType: 'sway', delay: -3.1 },
+      { src: '/assets/menu/floating/berry_item_15.png', x: 68, y: 65, desktopSize: 72, mobileX: 15, mobileY: 62, mobileSize: 34, rotation: 20, animationType: 'pulse', delay: -1.8 },
+      { src: '/assets/menu/floating/berry_item_29.png', x: 2, y: 70, desktopSize: 215, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 12, animationType: 'sway', delay: -1.0, blur: 9, isCorner: true },
+      { src: '/assets/menu/floating/berry_item_28.png', x: 89, y: 7, desktopSize: 195, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -16, animationType: 'pulse', delay: -2.5, blur: 10, isCorner: true },
     ],
   },
 ]
 
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  )
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768)
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
+  return isMobile
+}
+
+function getWatermarkClass(word: string) {
+  const len = word.length
+  if (len > 12) {
+    return 'text-[clamp(1.75rem,7vw,6.5rem)]'
+  } else if (len > 9) {
+    return 'text-[clamp(2.0rem,8.5vw,7.5rem)]'
+  } else {
+    return 'text-[clamp(2.4rem,11vw,9.5rem)]'
+  }
+}
+
 export default function MenuAnimatedVerticalSlider() {
-  const [current, setCurrent] = useState(0)
+  const [activeIndex, setActiveIndex] = useState(0)
   const [direction, setDirection] = useState<1 | -1>(1)
   const isTransitioningRef = useRef(false)
-  const sliderRef = useRef<HTMLDivElement>(null)
-  const touchStartY = useRef(0)
-  const touchStartX = useRef(0)
+  const isMobile = useIsMobile()
   const prefersReduced = useReducedMotion()
 
-  const goToSlide = useCallback((targetIndex: number, forcedDir?: 1 | -1) => {
-    if (isTransitioningRef.current || targetIndex === current) return
+  const scrollToSection = useCallback((targetIndex: number, forcedDir?: 1 | -1) => {
     if (targetIndex < 0 || targetIndex >= MENU_SLIDES.length) return
+    const targetEl = document.getElementById(`menu-slide-${MENU_SLIDES[targetIndex].slug}`)
+    if (!targetEl) return
 
-    const dir: 1 | -1 = forcedDir !== undefined ? forcedDir : (targetIndex > current ? 1 : -1)
     isTransitioningRef.current = true
+    const dir = forcedDir !== undefined ? forcedDir : (targetIndex > activeIndex ? 1 : -1)
     setDirection(dir)
-    setCurrent(targetIndex)
+    setActiveIndex(targetIndex)
 
-    // Debounce / lock further transition triggers until animation finishes and settles
+    const targetTop = targetEl.getBoundingClientRect().top + window.scrollY
+    window.scrollTo({
+      top: targetTop,
+      behavior: 'smooth',
+    })
+
+    // Debounce lock for 850ms to prevent accidental multiple-slide skipping
     setTimeout(() => {
       isTransitioningRef.current = false
-    }, 950)
-  }, [current])
+    }, 850)
+  }, [activeIndex])
 
-  // Mouse wheel listener with single-scroll locking and handoff to bottom content
+  // Observe active section when scrolling naturally
   useEffect(() => {
-    const el = sliderRef.current
-    if (!el) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const idx = Number(entry.target.getAttribute('data-slide-index'))
+            if (!isNaN(idx)) {
+              setActiveIndex((prev) => {
+                if (prev !== idx) {
+                  setDirection(idx > prev ? 1 : -1)
+                  return idx
+                }
+                return prev
+              })
+            }
+          }
+        }
+      },
+      { threshold: 0.5 }
+    )
 
+    MENU_SLIDES.forEach((slide) => {
+      const el = document.getElementById(`menu-slide-${slide.slug}`)
+      if (el) observer.observe(el)
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
+  // Page-level single scroll coordinator
+  useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
-      // If already animating, lock further triggers
+      const sliderEl = document.getElementById('menu-slider-sections')
+      if (!sliderEl) return
+
+      const scrollY = window.scrollY
+      const sliderTop = sliderEl.offsetTop
+      const sliderHeight = sliderEl.offsetHeight
+      const sliderBottom = sliderTop + sliderHeight
+
+      // Only control scroll while inside the slider sections
+      if (scrollY < sliderTop - 30 || scrollY > sliderBottom - 100) {
+        return // Outside slider sections, allow natural webpage scrolling!
+      }
+
       if (isTransitioningRef.current) {
         e.preventDefault()
         return
       }
 
       const deltaY = e.deltaY
-      if (Math.abs(deltaY) < 22) return
+      if (Math.abs(deltaY) < 25) return
 
       if (deltaY > 0) {
         // Scrolling down
-        if (current < MENU_SLIDES.length - 1) {
+        if (activeIndex < MENU_SLIDES.length - 1) {
           e.preventDefault()
-          goToSlide(current + 1, 1)
+          scrollToSection(activeIndex + 1, 1)
         } else {
-          // On last slide (slide 4): let natural page scroll continue down to #menu-bottom-content
+          // On slide 4 (last slide): allow normal scrolling down to #menu-bottom-content
         }
       } else {
         // Scrolling up
-        if (current > 0) {
+        if (activeIndex > 0) {
           e.preventDefault()
-          goToSlide(current - 1, -1)
+          scrollToSection(activeIndex - 1, -1)
         } else {
-          // On slide 0, allow natural scroll up to top of page if scrolled
+          // On slide 0: allow normal scroll up to top of page/preceding content
         }
       }
     }
 
-    el.addEventListener('wheel', handleWheel, { passive: false })
-    return () => el.removeEventListener('wheel', handleWheel)
-  }, [current, goToSlide])
+    window.addEventListener('wheel', handleWheel, { passive: false })
+    return () => window.removeEventListener('wheel', handleWheel)
+  }, [activeIndex, scrollToSection])
 
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      const sliderEl = document.getElementById('menu-slider-sections')
+      if (!sliderEl) return
+
+      const scrollY = window.scrollY
+      const sliderTop = sliderEl.offsetTop
+      const sliderHeight = sliderEl.offsetHeight
+      const sliderBottom = sliderTop + sliderHeight
+
+      if (scrollY < sliderTop - 30 || scrollY > sliderBottom - 100) return
+
       if (['ArrowDown', 'PageDown'].includes(e.key)) {
-        if (current < MENU_SLIDES.length - 1) {
+        if (activeIndex < MENU_SLIDES.length - 1) {
           e.preventDefault()
-          goToSlide(current + 1, 1)
-        } else {
-          const bottomEl = document.getElementById('menu-bottom-content')
-          if (bottomEl) bottomEl.scrollIntoView({ behavior: 'smooth' })
+          scrollToSection(activeIndex + 1, 1)
         }
       } else if (['ArrowUp', 'PageUp'].includes(e.key)) {
-        if (current > 0) {
+        if (activeIndex > 0) {
           e.preventDefault()
-          goToSlide(current - 1, -1)
+          scrollToSection(activeIndex - 1, -1)
         }
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [current, goToSlide])
-
-  // Touch gesture listeners
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartY.current = e.touches[0].clientY
-    touchStartX.current = e.touches[0].clientX
-  }
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (isTransitioningRef.current) return
-    const endY = e.changedTouches[0].clientY
-    const endX = e.changedTouches[0].clientX
-    const deltaY = touchStartY.current - endY
-    const deltaX = touchStartX.current - endX
-
-    // Ensure vertical swipe is dominant
-    if (Math.abs(deltaY) > 42 && Math.abs(deltaY) > Math.abs(deltaX)) {
-      if (deltaY > 0) {
-        // Swiped up -> next slide
-        if (current < MENU_SLIDES.length - 1) {
-          goToSlide(current + 1, 1)
-        } else {
-          const bottomEl = document.getElementById('menu-bottom-content')
-          if (bottomEl) bottomEl.scrollIntoView({ behavior: 'smooth' })
-        }
-      } else {
-        // Swiped down -> previous slide
-        if (current > 0) {
-          goToSlide(current - 1, -1)
-        }
-      }
-    }
-  }
-
-  const activeSlide = MENU_SLIDES[current]
-
-  // Image size classes respecting 0.75x waffle proportion
-  const imageSizeClasses = activeSlide.isWaffle
-    ? 'w-[195px] h-[195px] sm:w-[250px] sm:h-[250px] md:w-[310px] md:h-[310px] lg:w-[370px] lg:h-[370px]'
-    : 'w-[240px] h-[240px] sm:w-[310px] sm:h-[310px] md:w-[380px] md:h-[380px] lg:w-[450px] lg:h-[450px]'
+  }, [activeIndex, scrollToSection])
 
   return (
     <div
-      ref={sliderRef}
-      id="menu-vertical-slider"
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-      className="relative w-full h-[100svh] min-h-[640px] max-h-screen overflow-hidden select-none"
+      id="menu-slider-sections"
+      className="relative w-full snap-y snap-mandatory"
       role="region"
-      aria-label="Interactive Menu Category Slider"
+      aria-label="Happy Beginning Menu Categories"
     >
-      {/* 1. Category Quick-Jump Navigation Tabs */}
-      <div className="absolute top-3 sm:top-5 inset-x-0 z-40 flex items-center justify-center px-3 pointer-events-auto">
-        <div className="inline-flex items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-full bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border border-[#241411]/10 dark:border-white/10 shadow-md max-w-full overflow-x-auto scrollbar-none">
-          {MENU_SLIDES.map((s, idx) => {
-            const isSelected = current === idx
-            return (
-              <button
-                key={s.id}
-                onClick={() => goToSlide(idx, idx > current ? 1 : -1)}
-                className={`relative px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-xs font-bold transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#015de4] ${
-                  isSelected
-                    ? 'text-white'
-                    : 'text-[#4A3E3D] dark:text-slate-300 hover:text-[#015de4] dark:hover:text-[#3b82f6]'
-                }`}
-              >
-                {isSelected && (
-                  <motion.div
-                    layoutId="activeCategoryMenuPill"
-                    className="absolute inset-0 rounded-full bg-[#015de4] shadow-sm shadow-blue-500/30"
-                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10">{s.shortTitle}</span>
-              </button>
-            )
-          })}
-        </div>
-      </div>
+      {MENU_SLIDES.map((slide, index) => {
+        const isActive = activeIndex === index
+        const imageSizeClasses = slide.isWaffle
+          ? 'w-[195px] h-[195px] sm:w-[250px] sm:h-[250px] md:w-[310px] md:h-[310px] lg:w-[370px] lg:h-[370px]'
+          : 'w-[240px] h-[240px] sm:w-[310px] sm:h-[310px] md:w-[380px] md:h-[380px] lg:w-[450px] lg:h-[450px]'
 
-      {/* 2. Desktop Vertical Slide Progress Pager */}
-      <div className="hidden lg:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-3.5 pointer-events-auto">
-        {MENU_SLIDES.map((s, idx) => (
-          <button
-            key={s.id}
-            onClick={() => goToSlide(idx, idx > current ? 1 : -1)}
-            className="group flex items-center gap-2.5 focus:outline-none py-1"
-            aria-label={`Jump to ${s.title}`}
+        return (
+          <section
+            key={slide.id}
+            id={`menu-slide-${slide.slug}`}
+            data-slide-index={index}
+            className="relative w-full h-[100svh] min-h-[640px] snap-start snap-always overflow-hidden select-none"
+            style={{ background: slide.bgLight }}
           >
-            <span
-              className={`text-[11px] font-mono font-bold transition-all ${
-                current === idx
-                  ? 'text-[#015de4] dark:text-[#3b82f6] opacity-100 scale-105'
-                  : 'text-[#4A3E3D] dark:text-slate-400 opacity-0 group-hover:opacity-100'
-              }`}
-            >
-              0{idx + 1}
-            </span>
-            <span
-              className={`w-2.5 rounded-full transition-all duration-300 ${
-                current === idx
-                  ? 'h-8 bg-[#015de4] shadow-sm shadow-blue-500/50'
-                  : 'h-2.5 bg-black/20 dark:bg-white/20 group-hover:bg-[#015de4]/70'
-              }`}
-            />
-          </button>
-        ))}
-      </div>
-
-      {/* 3. Immersive Animated Slide Canvas with Coordinated Layered Parallax */}
-      <AnimatePresence initial={false} custom={direction} mode="popLayout">
-        <motion.div
-          key={activeSlide.id}
-          custom={direction}
-          initial={prefersReduced ? { opacity: 0 } : { y: direction > 0 ? '100%' : '-100%', opacity: 1 }}
-          animate={prefersReduced ? { opacity: 1 } : { y: '0%', opacity: 1 }}
-          exit={prefersReduced ? { opacity: 0 } : { y: direction > 0 ? '-35%' : '35%', opacity: 0.25 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 w-full h-full overflow-hidden"
-          style={{
-            background: activeSlide.bgLight,
-          }}
-        >
-          {/* Dark Mode Gradient Overlay */}
-          <div
-            className="hidden dark:block absolute inset-0 pointer-events-none"
-            style={{ background: activeSlide.bgDark }}
-          />
-
-          {/* Layer A: Giant Atmospheric Watermark Category Word */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0">
-            <motion.span
-              custom={direction}
-              initial={prefersReduced ? { opacity: 0 } : { y: direction * 120, scale: 0.9, opacity: 0 }}
-              animate={prefersReduced ? { opacity: 0.05 } : { y: 0, scale: 1, opacity: 1 }}
-              exit={prefersReduced ? { opacity: 0 } : { y: -direction * 100, scale: 0.95, opacity: 0 }}
-              transition={{ duration: 0.9, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[13vw] sm:text-[14vw] md:text-[15vw] font-black uppercase tracking-wider text-black/[0.045] dark:text-white/[0.035] leading-none whitespace-nowrap"
-              style={{ fontFamily: 'var(--font-heading)' }}
-            >
-              {activeSlide.watermarkWord}
-            </motion.span>
-          </div>
-
-          {/* Layer B: Top Category Badge & Starting Price */}
-          <div className="absolute top-19 sm:top-22 lg:top-24 inset-x-0 z-30 flex flex-col items-center justify-center text-center px-4 pointer-events-none">
-            <motion.div
-              custom={direction}
-              initial={prefersReduced ? { opacity: 0 } : { y: direction * 35, opacity: 0 }}
-              animate={prefersReduced ? { opacity: 1 } : { y: 0, opacity: 1 }}
-              exit={prefersReduced ? { opacity: 0 } : { y: -direction * 25, opacity: 0 }}
-              transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col items-center gap-1.5"
-            >
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 dark:bg-neutral-900/90 backdrop-blur-md border border-[#015de4]/20 dark:border-blue-500/30 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#015de4] dark:text-[#3b82f6] shadow-xs">
-                <Sparkles size={12} className="text-amber-400" />
-                <span>{activeSlide.badge}</span>
-              </span>
-              <span className="text-[#604E4B] dark:text-slate-300 text-[11px] sm:text-xs font-semibold">
-                Starting from {activeSlide.startingPrice}
-              </span>
-            </motion.div>
-          </div>
-
-          {/* Layer C: Main Food Imagery in Absolute Center (X and Y) with 3D Depth Settle */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center pointer-events-none">
-            {/* Soft Radial Ambient Floor Shadow */}
-            <motion.div
-              custom={direction}
-              initial={prefersReduced ? { opacity: 0 } : { scale: 0.6, opacity: 0 }}
-              animate={prefersReduced ? { opacity: 1 } : { scale: 1, opacity: 1 }}
-              exit={prefersReduced ? { opacity: 0 } : { scale: 0.6, opacity: 0 }}
-              transition={{ duration: 0.85, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute -bottom-3 sm:-bottom-5 left-1/2 -translate-x-1/2 w-[85%] h-7 sm:h-11 rounded-full pointer-events-none"
-              style={{
-                background: 'radial-gradient(ellipse at center, rgba(36,20,17,0.34) 0%, rgba(36,20,17,0.06) 55%, transparent 75%)',
-                filter: 'blur(10px)',
-              }}
+            {/* Dark Mode Surface Overlay */}
+            <div
+              className="hidden dark:block absolute inset-0 pointer-events-none"
+              style={{ background: slide.bgDark }}
             />
 
-            {/* Food Product Image */}
-            <motion.div
-              custom={direction}
-              initial={
-                prefersReduced
-                  ? { opacity: 0 }
-                  : {
-                      y: direction > 0 ? 170 : -170,
-                      scale: 0.84,
-                      rotate: direction > 0 ? -4 : 4,
-                      opacity: 0,
-                    }
-              }
-              animate={
-                prefersReduced
-                  ? { opacity: 1 }
-                  : {
-                      y: 0,
-                      scale: 1,
-                      rotate: 0,
-                      opacity: 1,
-                    }
-              }
-              exit={
-                prefersReduced
-                  ? { opacity: 0 }
-                  : {
-                      y: direction > 0 ? -150 : 150,
-                      scale: 0.88,
-                      rotate: direction > 0 ? 3 : -3,
-                      opacity: 0,
-                    }
-              }
-              transition={{ duration: 0.9, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
-              className={`${imageSizeClasses} flex items-center justify-center drop-shadow-[0_22px_40px_rgba(36,20,17,0.22)] dark:drop-shadow-[0_24px_44px_rgba(0,0,0,0.6)] transition-transform duration-500 ease-out hover:scale-103`}
-            >
-              <img
-                src={activeSlide.image}
-                alt={activeSlide.title}
-                draggable={false}
-                className="w-full h-full object-contain pointer-events-none"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = '/assets/menu/bowl-cakes/signature_bowl_cake.png'
-                }}
-              />
-            </motion.div>
-          </div>
-
-          {/* Layer D: Floating Ingredients with Independent Parallax Speeds & Micro-Animations */}
-          <div className="absolute inset-0 pointer-events-none overflow-hidden z-10">
-            {activeSlide.floaters.map((floater, fIdx) => {
-              let animClass = 'animate-micro-sway'
-              if (floater.animationType === 'pulse') animClass = 'animate-micro-pulse'
-              else if (floater.animationType === 'spin') animClass = 'animate-micro-spin'
-
-              const parallaxFactor = floater.isCorner ? 1.4 : 1.0 + (fIdx % 3) * 0.25
-
-              return (
-                <motion.div
-                  key={`${activeSlide.id}-floater-${fIdx}`}
-                  custom={direction}
-                  initial={
-                    prefersReduced
-                      ? { opacity: 0 }
-                      : {
-                          y: direction * 220 * parallaxFactor,
-                          rotate: floater.rotation + direction * 16,
-                          scale: 0.65,
-                          opacity: 0,
-                        }
-                  }
-                  animate={
-                    prefersReduced
-                      ? { opacity: 1 }
-                      : {
-                          y: 0,
-                          rotate: floater.rotation,
-                          scale: 1,
-                          opacity: 1,
-                        }
-                  }
-                  exit={
-                    prefersReduced
-                      ? { opacity: 0 }
-                      : {
-                          y: -direction * 180 * parallaxFactor,
-                          rotate: floater.rotation - direction * 12,
-                          scale: 0.7,
-                          opacity: 0,
-                        }
-                  }
-                  transition={{
-                    duration: 0.95,
-                    delay: 0.08 + fIdx * 0.035,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className={`absolute ${floater.isCorner ? 'hidden md:block' : ''}`}
-                  style={{
-                    left: `${floater.x}%`,
-                    top: `${floater.y}%`,
-                    transform: 'translate(-50%, -50%)',
-                    filter: floater.blur ? `blur(${floater.blur}px)` : 'drop-shadow(0 10px 20px rgba(36,20,17,0.15))',
-                    zIndex: floater.isCorner ? 5 : 15,
-                  }}
-                >
-                  <img
-                    src={floater.src}
-                    alt=""
-                    draggable={false}
-                    className={`object-contain pointer-events-none ${animClass} ${
-                      floater.isCorner
-                        ? 'w-[160px] h-[160px] lg:w-[210px] lg:h-[210px]'
-                        : 'w-[36px] h-[36px] sm:w-[48px] sm:h-[48px] md:w-[70px] md:h-[70px] lg:w-[92px] lg:h-[92px]'
-                    }`}
-                    style={{
-                      animationDelay: `${floater.delay}s`,
-                    }}
-                  />
-                </motion.div>
-              )
-            })}
-          </div>
-
-          {/* Layer E: Bottom Content: Centered between dessert and bottom on mobile, elegantly positioned on desktop */}
-          <div className="absolute top-[calc(50%+125px)] bottom-2 sm:bottom-4 inset-x-0 z-30 flex flex-col items-center justify-center text-center px-4 sm:px-6 pointer-events-auto md:top-auto md:bottom-7 lg:bottom-9 md:h-auto">
-            <motion.div
-              custom={direction}
-              initial={prefersReduced ? { opacity: 0 } : { y: direction * 45, opacity: 0 }}
-              animate={prefersReduced ? { opacity: 1 } : { y: 0, opacity: 1 }}
-              exit={prefersReduced ? { opacity: 0 } : { y: -direction * 35, opacity: 0 }}
-              transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-xl mx-auto space-y-1 sm:space-y-2"
-            >
-              {/* Title */}
-              <h2
-                className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-black text-[#1E100D] dark:text-white tracking-tight leading-tight"
+            {/* Layer A: Giant Atmospheric Watermark Category Word (Responsively sized, never overflows) */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0 px-4">
+              <motion.span
+                initial={prefersReduced ? { opacity: 0 } : { y: direction * 100, scale: 0.92, opacity: 0 }}
+                animate={isActive ? { y: 0, scale: 1, opacity: 1 } : { y: -direction * 80, scale: 0.95, opacity: 0 }}
+                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                className={`${getWatermarkClass(slide.watermarkWord)} font-black uppercase tracking-tight sm:tracking-normal text-black/[0.045] dark:text-white/[0.035] leading-none text-center max-w-[92vw] truncate select-none`}
                 style={{ fontFamily: 'var(--font-heading)' }}
               >
-                {activeSlide.title}
-              </h2>
+                {slide.watermarkWord}
+              </motion.span>
+            </div>
 
-              {/* Rephrased Caption (Concise, no truncation, fits cleanly in 1-2 lines) */}
-              <p className="text-xs sm:text-sm md:text-sm lg:text-base text-[#3E2F2C] dark:text-slate-200 font-normal leading-relaxed max-w-sm sm:max-w-md mx-auto line-clamp-2">
-                {activeSlide.description}
-              </p>
+            {/* Layer B: Top Category Badge & Starting Price
+                - On desktop: preserved at sm:top-20 lg:top-24
+                - On mobile: positioned centrally at top-[18svh] in the clear space between the 64px header and dessert top
+            */}
+            <div className="absolute top-[18svh] sm:top-20 lg:top-24 inset-x-0 z-30 flex flex-col items-center justify-center text-center px-4 pointer-events-none">
+              <motion.div
+                initial={prefersReduced ? { opacity: 0 } : { y: direction * 35, opacity: 0 }}
+                animate={isActive ? { y: 0, opacity: 1 } : { y: -direction * 25, opacity: 0 }}
+                transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-col items-center gap-1.5"
+              >
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 dark:bg-neutral-900/90 backdrop-blur-md border border-[#015de4]/20 dark:border-blue-500/30 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#015de4] dark:text-[#3b82f6] shadow-xs">
+                  <Sparkles size={12} className="text-amber-400" />
+                  <span>{slide.badge}</span>
+                </span>
+                <span className="text-[#604E4B] dark:text-slate-300 text-[11px] sm:text-xs font-semibold">
+                  Starting from {slide.startingPrice}
+                </span>
+              </motion.div>
+            </div>
 
-              {/* Explore All Button */}
-              <div className="pt-1.5 sm:pt-2.5">
-                <Link
-                  to={`/menu/${activeSlide.slug}/`}
-                  className="inline-flex items-center gap-2 px-6 sm:px-7 py-2.5 sm:py-3 rounded-2xl bg-[#015de4] hover:bg-blue-700 active:scale-97 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-500/25 transition-all touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#015de4]"
-                >
-                  <Sparkles size={16} className="text-amber-300" />
-                  <span>Explore All {activeSlide.title}</span>
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
-            </motion.div>
-          </div>
+            {/* Layer C: Main Food Imagery in Absolute Center (X and Y) with 3D Depth Settle */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center pointer-events-none">
+              {/* Soft Radial Ambient Floor Shadow */}
+              <motion.div
+                initial={prefersReduced ? { opacity: 0 } : { scale: 0.6, opacity: 0 }}
+                animate={isActive ? { scale: 1, opacity: 1 } : { scale: 0.6, opacity: 0 }}
+                transition={{ duration: 0.85, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute -bottom-3 sm:-bottom-5 left-1/2 -translate-x-1/2 w-[85%] h-7 sm:h-11 rounded-full pointer-events-none"
+                style={{
+                  background: 'radial-gradient(ellipse at center, rgba(36,20,17,0.34) 0%, rgba(36,20,17,0.06) 55%, transparent 75%)',
+                  filter: 'blur(10px)',
+                }}
+              />
 
-          {/* Layer F: Subtle Scroll Hint Arrow at Bottom */}
-          <div className="absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex flex-col items-center opacity-60 hover:opacity-100 transition-opacity">
-            <button
-              onClick={() => {
-                if (current < MENU_SLIDES.length - 1) {
-                  goToSlide(current + 1, 1)
-                } else {
-                  const bottomSection = document.getElementById('menu-bottom-content')
-                  if (bottomSection) bottomSection.scrollIntoView({ behavior: 'smooth' })
+              {/* Food Product Image */}
+              <motion.div
+                initial={
+                  prefersReduced
+                    ? { opacity: 0 }
+                    : {
+                        y: direction > 0 ? 150 : -150,
+                        scale: 0.86,
+                        rotate: direction > 0 ? -3 : 3,
+                        opacity: 0,
+                      }
                 }
-              }}
-              className="pointer-events-auto p-1 text-[#5A4540] dark:text-slate-300 hover:text-[#015de4] transition-colors focus:outline-none"
-              aria-label={current < MENU_SLIDES.length - 1 ? 'Next category slide' : 'Scroll to menu details'}
-            >
-              <ChevronDown size={18} className="animate-bounce" />
-            </button>
-          </div>
-        </motion.div>
-      </AnimatePresence>
+                animate={
+                  isActive
+                    ? {
+                        y: 0,
+                        scale: 1,
+                        rotate: 0,
+                        opacity: 1,
+                      }
+                    : {
+                        y: direction > 0 ? -130 : 130,
+                        scale: 0.88,
+                        opacity: 0,
+                      }
+                }
+                transition={{ duration: 0.85, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
+                className={`${imageSizeClasses} flex items-center justify-center drop-shadow-[0_22px_40px_rgba(36,20,17,0.22)] dark:drop-shadow-[0_24px_44px_rgba(0,0,0,0.6)] transition-transform duration-500 ease-out hover:scale-103`}
+              >
+                <img
+                  src={slide.image}
+                  alt={slide.title}
+                  draggable={false}
+                  className="w-full h-full object-contain pointer-events-none"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = '/assets/menu/bowl-cakes/signature_bowl_cake.png'
+                  }}
+                />
+              </motion.div>
+            </div>
+
+            {/* Layer D: Floating Ingredients with Mobile-Specific Positioning & Desktop Preservation */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden z-25">
+              {slide.floaters.map((floater, fIdx) => {
+                let animClass = 'animate-micro-sway'
+                if (floater.animationType === 'pulse') animClass = 'animate-micro-pulse'
+                else if (floater.animationType === 'spin') animClass = 'animate-micro-spin'
+
+                const parallaxFactor = floater.isCorner ? 1.3 : 1.0 + (fIdx % 3) * 0.2
+
+                return (
+                  <motion.div
+                    key={`${slide.id}-floater-${fIdx}`}
+                    initial={
+                      prefersReduced
+                        ? { opacity: 0 }
+                        : {
+                            y: direction * 190 * parallaxFactor,
+                            rotate: floater.rotation + direction * 14,
+                            scale: 0.65,
+                            opacity: 0,
+                          }
+                    }
+                    animate={
+                      isActive
+                        ? {
+                            y: 0,
+                            rotate: floater.rotation,
+                            scale: 1,
+                            opacity: 1,
+                          }
+                        : {
+                            y: -direction * 150 * parallaxFactor,
+                            scale: 0.7,
+                            opacity: 0,
+                          }
+                    }
+                    transition={{
+                      duration: 0.9,
+                      delay: 0.08 + fIdx * 0.035,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className={`absolute ${floater.isCorner ? 'hidden md:block' : ''}`}
+                    style={{
+                      left: isMobile ? `${floater.mobileX}%` : `${floater.x}%`,
+                      top: isMobile ? `${floater.mobileY}%` : `${floater.y}%`,
+                      transform: 'translate(-50%, -50%)',
+                      filter: floater.blur ? `blur(${floater.blur}px)` : 'drop-shadow(0 10px 20px rgba(36,20,17,0.15))',
+                      zIndex: floater.isCorner ? 5 : 25,
+                    }}
+                  >
+                    <img
+                      src={floater.src}
+                      alt=""
+                      draggable={false}
+                      className={`object-contain pointer-events-none ${animClass}`}
+                      style={{
+                        width: isMobile ? `${floater.mobileSize}px` : `${floater.desktopSize}px`,
+                        height: isMobile ? `${floater.mobileSize}px` : `${floater.desktopSize}px`,
+                        animationDelay: `${floater.delay}s`,
+                      }}
+                    />
+                  </motion.div>
+                )
+              })}
+            </div>
+
+            {/* Layer E: Bottom Content: Centered between dessert and bottom on mobile, elegantly positioned on desktop */}
+            <div className="absolute top-[calc(50%+125px)] bottom-2 sm:bottom-4 inset-x-0 z-30 flex flex-col items-center justify-center text-center px-4 sm:px-6 pointer-events-auto md:top-auto md:bottom-7 lg:bottom-9 md:h-auto">
+              <motion.div
+                initial={prefersReduced ? { opacity: 0 } : { y: direction * 40, opacity: 0 }}
+                animate={isActive ? { y: 0, opacity: 1 } : { y: -direction * 30, opacity: 0 }}
+                transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="max-w-xl mx-auto space-y-1 sm:space-y-2"
+              >
+                <h2
+                  className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-black text-[#1E100D] dark:text-white tracking-tight leading-tight"
+                  style={{ fontFamily: 'var(--font-heading)' }}
+                >
+                  {slide.title}
+                </h2>
+
+                <p className="text-xs sm:text-sm md:text-sm lg:text-base text-[#3E2F2C] dark:text-slate-200 font-normal leading-relaxed max-w-sm sm:max-w-md mx-auto line-clamp-2">
+                  {slide.description}
+                </p>
+
+                <div className="pt-1.5 sm:pt-2.5">
+                  <Link
+                    to={`/menu/${slide.slug}/`}
+                    className="inline-flex items-center gap-2 px-6 sm:px-7 py-2.5 sm:py-3 rounded-2xl bg-[#015de4] hover:bg-blue-700 active:scale-97 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-500/25 transition-all touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#015de4]"
+                  >
+                    <Sparkles size={16} className="text-amber-300" />
+                    <span>Explore All {slide.title}</span>
+                    <ArrowRight size={16} />
+                  </Link>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Subtle Down Arrow Indicator (Points to next section or bottom content) */}
+            <div className="absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex flex-col items-center opacity-60 hover:opacity-100 transition-opacity">
+              <button
+                onClick={() => {
+                  if (index < MENU_SLIDES.length - 1) {
+                    scrollToSection(index + 1, 1)
+                  } else {
+                    const bottomEl = document.getElementById('menu-bottom-content')
+                    if (bottomEl) bottomEl.scrollIntoView({ behavior: 'smooth' })
+                  }
+                }}
+                className="pointer-events-auto p-1 text-[#5A4540] dark:text-slate-300 hover:text-[#015de4] transition-colors focus:outline-none"
+                aria-label={index < MENU_SLIDES.length - 1 ? 'Next category section' : 'Scroll to menu details'}
+              >
+                <ChevronDown size={18} className="animate-bounce" />
+              </button>
+            </div>
+          </section>
+        )
+      })}
     </div>
   )
 }
