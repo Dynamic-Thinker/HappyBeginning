@@ -50,13 +50,13 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     bgLight: 'linear-gradient(180deg, #FDF9F4 0%, #F8EFE4 50%, #F3E5D5 100%)',
     bgDark: 'linear-gradient(180deg, #150E0C 0%, #1A110E 50%, #221410 100%)',
     floaters: [
-      { src: '/assets/menu/floating/choco_item_1.png', x: 25, y: 17, desktopSize: 105, mobileX: 13, mobileY: 23, mobileSize: 42, rotation: -12, animationType: 'sway', delay: -1.2 },
-      { src: '/assets/menu/floating/choco_item_6.png', x: 68, y: 23, desktopSize: 115, mobileX: 87, mobileY: 22, mobileSize: 44, rotation: 18, animationType: 'pulse', delay: -2.5 },
-      { src: '/assets/menu/floating/berry_item_4.png', x: 18, y: 51, desktopSize: 90, mobileX: 10, mobileY: 48, mobileSize: 38, rotation: 10, animationType: 'spin', delay: -0.8 },
-      { src: '/assets/menu/floating/choco_item_11.png', x: 84, y: 48, desktopSize: 105, mobileX: 88, mobileY: 47, mobileSize: 42, rotation: -15, animationType: 'sway', delay: -3.1 },
-      { src: '/assets/menu/floating/berry_item_7.png', x: 67, y: 64, desktopSize: 75, mobileX: 15, mobileY: 62, mobileSize: 34, rotation: 22, animationType: 'pulse', delay: -1.7 },
-      { src: '/assets/menu/floating/choco_item_16.png', x: 2, y: 70, desktopSize: 210, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: -8, animationType: 'sway', delay: -0.5, blur: 8, isCorner: true },
-      { src: '/assets/menu/floating/choco_item_17.png', x: 90, y: 7, desktopSize: 190, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: 14, animationType: 'pulse', delay: -2.0, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/bowl_cake_item_1.png', x: 25, y: 17, desktopSize: 105, mobileX: 15, mobileY: 24, mobileSize: 44, rotation: -12, animationType: 'sway', delay: -1.2 },
+      { src: '/assets/menu/floating/choco_laban_item_4.png', x: 68, y: 23, desktopSize: 115, mobileX: 84, mobileY: 20, mobileSize: 42, rotation: 16, animationType: 'pulse', delay: -2.5 },
+      { src: '/assets/menu/floating/bowl_cake_item_2.png', x: 18, y: 51, desktopSize: 90, mobileX: 8, mobileY: 48, mobileSize: 38, rotation: 8, animationType: 'spin', delay: -0.8 },
+      { src: '/assets/menu/floating/bowl_cake_item_3.png', x: 84, y: 48, desktopSize: 105, mobileX: 92, mobileY: 44, mobileSize: 40, rotation: -14, animationType: 'sway', delay: -3.1 },
+      { src: '/assets/menu/floating/bowl_cake_item_5.png', x: 67, y: 64, desktopSize: 75, mobileX: 20, mobileY: 66, mobileSize: 32, rotation: 20, animationType: 'pulse', delay: -1.7 },
+      { src: '/assets/menu/floating/bowl_cake_item_1.png', x: 2, y: 70, desktopSize: 210, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: -8, animationType: 'sway', delay: -0.5, blur: 8, isCorner: true },
+      { src: '/assets/menu/floating/choco_laban_item_1.png', x: 90, y: 7, desktopSize: 190, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: 14, animationType: 'pulse', delay: -2.0, blur: 10, isCorner: true },
     ],
   },
   {
@@ -73,13 +73,13 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     bgLight: 'linear-gradient(180deg, #F8F9F3 0%, #EFF4E3 50%, #E3ECD0 100%)',
     bgDark: 'linear-gradient(180deg, #0D140C 0%, #111A10 50%, #172415 100%)',
     floaters: [
-      { src: '/assets/menu/floating/choco_item_2.png', x: 26, y: 16, desktopSize: 110, mobileX: 13, mobileY: 22, mobileSize: 42, rotation: -15, animationType: 'pulse', delay: -1.0 },
-      { src: '/assets/menu/floating/choco_item_9.png', x: 69, y: 22, desktopSize: 115, mobileX: 87, mobileY: 21, mobileSize: 42, rotation: 20, animationType: 'sway', delay: -2.2 },
-      { src: '/assets/menu/floating/berry_item_14.png', x: 17, y: 52, desktopSize: 85, mobileX: 9, mobileY: 47, mobileSize: 36, rotation: 8, animationType: 'spin', delay: -3.4 },
-      { src: '/assets/menu/floating/choco_item_13.png', x: 85, y: 49, desktopSize: 105, mobileX: 89, mobileY: 48, mobileSize: 40, rotation: -22, animationType: 'sway', delay: -1.5 },
-      { src: '/assets/menu/floating/choco_item_14.png', x: 66, y: 65, desktopSize: 80, mobileX: 15, mobileY: 63, mobileSize: 34, rotation: 12, animationType: 'pulse', delay: -0.7 },
-      { src: '/assets/menu/floating/choco_item_19.png', x: 2, y: 71, desktopSize: 205, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 15, animationType: 'sway', delay: -1.8, blur: 9, isCorner: true },
-      { src: '/assets/menu/floating/choco_item_16.png', x: 89, y: 8, desktopSize: 185, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -10, animationType: 'pulse', delay: -2.7, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/choco_laban_item_1.png', x: 26, y: 16, desktopSize: 110, mobileX: 18, mobileY: 22, mobileSize: 42, rotation: -15, animationType: 'pulse', delay: -1.0 },
+      { src: '/assets/menu/floating/choco_laban_item_2.png', x: 69, y: 22, desktopSize: 115, mobileX: 82, mobileY: 25, mobileSize: 44, rotation: 18, animationType: 'sway', delay: -2.2 },
+      { src: '/assets/menu/floating/choco_laban_item_3.png', x: 17, y: 52, desktopSize: 85, mobileX: 9, mobileY: 46, mobileSize: 38, rotation: 10, animationType: 'spin', delay: -3.4 },
+      { src: '/assets/menu/floating/choco_laban_item_4.png', x: 85, y: 49, desktopSize: 105, mobileX: 91, mobileY: 50, mobileSize: 40, rotation: -20, animationType: 'sway', delay: -1.5 },
+      { src: '/assets/menu/floating/choco_laban_item_5.png', x: 66, y: 65, desktopSize: 80, mobileX: 22, mobileY: 65, mobileSize: 32, rotation: 14, animationType: 'pulse', delay: -0.7 },
+      { src: '/assets/menu/floating/choco_laban_item_1.png', x: 2, y: 71, desktopSize: 205, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 15, animationType: 'sway', delay: -1.8, blur: 9, isCorner: true },
+      { src: '/assets/menu/floating/choco_laban_item_2.png', x: 89, y: 8, desktopSize: 185, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -10, animationType: 'pulse', delay: -2.7, blur: 10, isCorner: true },
     ],
   },
   {
@@ -97,13 +97,13 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     bgLight: 'linear-gradient(180deg, #FFF9F2 0%, #FDF1E2 50%, #F8E4CE 100%)',
     bgDark: 'linear-gradient(180deg, #181109 0%, #20160B 50%, #2A1D0E 100%)',
     floaters: [
-      { src: '/assets/menu/floating/choco_item_6.png', x: 25, y: 18, desktopSize: 115, mobileX: 14, mobileY: 23, mobileSize: 44, rotation: 14, animationType: 'sway', delay: -2.1 },
-      { src: '/assets/menu/floating/choco_item_7.png', x: 67, y: 24, desktopSize: 100, mobileX: 86, mobileY: 22, mobileSize: 40, rotation: -18, animationType: 'pulse', delay: -0.9 },
-      { src: '/assets/menu/floating/berry_item_8.png', x: 19, y: 50, desktopSize: 95, mobileX: 10, mobileY: 48, mobileSize: 38, rotation: -10, animationType: 'spin', delay: -1.4 },
-      { src: '/assets/menu/floating/choco_item_12.png', x: 83, y: 47, desktopSize: 105, mobileX: 88, mobileY: 46, mobileSize: 42, rotation: 25, animationType: 'sway', delay: -3.0 },
-      { src: '/assets/menu/floating/berry_item_9.png', x: 68, y: 64, desktopSize: 75, mobileX: 16, mobileY: 62, mobileSize: 34, rotation: -5, animationType: 'pulse', delay: -2.3 },
-      { src: '/assets/menu/floating/choco_item_17.png', x: 2, y: 70, desktopSize: 200, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 10, animationType: 'sway', delay: -1.1, blur: 9, isCorner: true },
-      { src: '/assets/menu/floating/berry_item_21.png', x: 90, y: 7, desktopSize: 195, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -12, animationType: 'pulse', delay: -2.4, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/waffle_item_3.png', x: 25, y: 18, desktopSize: 115, mobileX: 16, mobileY: 25, mobileSize: 46, rotation: 14, animationType: 'sway', delay: -2.1 },
+      { src: '/assets/menu/floating/waffle_item_5.png', x: 67, y: 24, desktopSize: 100, mobileX: 85, mobileY: 21, mobileSize: 38, rotation: -12, animationType: 'pulse', delay: -0.9 },
+      { src: '/assets/menu/floating/waffle_item_4.png', x: 19, y: 50, desktopSize: 95, mobileX: 8, mobileY: 49, mobileSize: 40, rotation: -18, animationType: 'spin', delay: -1.4 },
+      { src: '/assets/menu/floating/waffle_item_6.png', x: 83, y: 47, desktopSize: 105, mobileX: 92, mobileY: 45, mobileSize: 42, rotation: 22, animationType: 'sway', delay: -3.0 },
+      { src: '/assets/menu/floating/waffle_item_7.png', x: 68, y: 64, desktopSize: 75, mobileX: 24, mobileY: 66, mobileSize: 30, rotation: 8, animationType: 'pulse', delay: -2.3 },
+      { src: '/assets/menu/floating/waffle_item_3.png', x: 2, y: 70, desktopSize: 200, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 10, animationType: 'sway', delay: -1.1, blur: 9, isCorner: true },
+      { src: '/assets/menu/floating/waffle_item_4.png', x: 90, y: 7, desktopSize: 195, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -12, animationType: 'pulse', delay: -2.4, blur: 10, isCorner: true },
     ],
   },
   {
@@ -120,36 +120,59 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     bgLight: 'linear-gradient(180deg, #FAF4F6 0%, #F5E6EC 50%, #EED5E0 100%)',
     bgDark: 'linear-gradient(180deg, #150B12 0%, #1B0F18 50%, #241420 100%)',
     floaters: [
-      { src: '/assets/menu/floating/choco_item_11.png', x: 26, y: 17, desktopSize: 110, mobileX: 12, mobileY: 21, mobileSize: 42, rotation: -8, animationType: 'pulse', delay: -1.7 },
-      { src: '/assets/menu/floating/choco_item_13.png', x: 68, y: 22, desktopSize: 120, mobileX: 88, mobileY: 23, mobileSize: 44, rotation: 16, animationType: 'sway', delay: -2.8 },
-      { src: '/assets/menu/floating/berry_item_12.png', x: 18, y: 52, desktopSize: 90, mobileX: 9, mobileY: 47, mobileSize: 36, rotation: 22, animationType: 'spin', delay: -0.6 },
-      { src: '/assets/menu/floating/choco_item_1.png', x: 85, y: 49, desktopSize: 110, mobileX: 90, mobileY: 49, mobileSize: 40, rotation: -14, animationType: 'sway', delay: -3.2 },
-      { src: '/assets/menu/floating/berry_item_10.png', x: 67, y: 65, desktopSize: 75, mobileX: 15, mobileY: 63, mobileSize: 34, rotation: 15, animationType: 'pulse', delay: -1.5 },
-      { src: '/assets/menu/floating/choco_item_19.png', x: 2, y: 72, desktopSize: 210, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: -14, animationType: 'sway', delay: -2.2, blur: 8, isCorner: true },
-      { src: '/assets/menu/floating/berry_item_28.png', x: 89, y: 8, desktopSize: 190, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: 18, animationType: 'pulse', delay: -0.9, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/truffle_item_2.png', x: 26, y: 17, desktopSize: 110, mobileX: 14, mobileY: 23, mobileSize: 44, rotation: -10, animationType: 'pulse', delay: -1.7 },
+      { src: '/assets/menu/floating/truffle_item_3.png', x: 68, y: 22, desktopSize: 120, mobileX: 86, mobileY: 24, mobileSize: 42, rotation: 18, animationType: 'sway', delay: -2.8 },
+      { src: '/assets/menu/floating/truffle_item_4.png', x: 18, y: 52, desktopSize: 90, mobileX: 10, mobileY: 47, mobileSize: 36, rotation: 14, animationType: 'spin', delay: -0.6 },
+      { src: '/assets/menu/floating/truffle_item_5.png', x: 85, y: 49, desktopSize: 110, mobileX: 90, mobileY: 51, mobileSize: 40, rotation: -16, animationType: 'sway', delay: -3.2 },
+      { src: '/assets/menu/floating/truffle_item_6.png', x: 67, y: 65, desktopSize: 75, mobileX: 21, mobileY: 67, mobileSize: 30, rotation: 12, animationType: 'pulse', delay: -1.5 },
+      { src: '/assets/menu/floating/truffle_item_2.png', x: 2, y: 72, desktopSize: 210, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: -14, animationType: 'sway', delay: -2.2, blur: 8, isCorner: true },
+      { src: '/assets/menu/floating/truffle_item_3.png', x: 89, y: 8, desktopSize: 190, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: 18, animationType: 'pulse', delay: -0.9, blur: 10, isCorner: true },
+    ],
+  },
+  {
+    id: 'mini-pancakes',
+    slug: 'stick-waffles-mini-pancakes',
+    title: 'Dutch Mini Pancakes',
+    shortTitle: 'Mini Pancakes',
+    tagline: 'Fluffy Bite-Sized Dutch Delights',
+    description: '8 or 12-piece warm, fluffy bite-sized mini pancakes drenched in decadent chocolate drizzles.',
+    startingPrice: '₹99',
+    badge: 'Bite-Sized Delight',
+    watermarkWord: 'MINI PANCAKES',
+    image: '/assets/best_seller/kinder_surprise-transparent-bg.png',
+    bgLight: 'linear-gradient(180deg, #FFFDF7 0%, #FDF6E9 50%, #F9EDD6 100%)',
+    bgDark: 'linear-gradient(180deg, #16120b 0%, #1c170e 50%, #241e12 100%)',
+    floaters: [
+      { src: '/assets/menu/floating/pancake_item_2.png', x: 25, y: 16, desktopSize: 120, mobileX: 17, mobileY: 22, mobileSize: 46, rotation: -8, animationType: 'sway', delay: -1.5 },
+      { src: '/assets/menu/floating/pancake_item_1.png', x: 69, y: 22, desktopSize: 110, mobileX: 83, mobileY: 26, mobileSize: 42, rotation: 14, animationType: 'pulse', delay: -2.3 },
+      { src: '/assets/menu/floating/pancake_item_3.png', x: 17, y: 51, desktopSize: 95, mobileX: 9, mobileY: 48, mobileSize: 36, rotation: -15, animationType: 'spin', delay: -0.7 },
+      { src: '/assets/menu/floating/pancake_item_4.png', x: 84, y: 48, desktopSize: 100, mobileX: 91, mobileY: 46, mobileSize: 40, rotation: 12, animationType: 'sway', delay: -3.1 },
+      { src: '/assets/menu/floating/pancake_item_5.png', x: 68, y: 65, desktopSize: 75, mobileX: 23, mobileY: 65, mobileSize: 30, rotation: 6, animationType: 'pulse', delay: -1.8 },
+      { src: '/assets/menu/floating/pancake_item_1.png', x: 2, y: 70, desktopSize: 215, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 12, animationType: 'sway', delay: -1.0, blur: 9, isCorner: true },
+      { src: '/assets/menu/floating/pancake_item_2.png', x: 89, y: 7, desktopSize: 195, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -16, animationType: 'pulse', delay: -2.5, blur: 10, isCorner: true },
     ],
   },
   {
     id: 'stick-waffles',
     slug: 'stick-waffles-mini-pancakes',
-    title: 'Mini Pancakes & Stick Waffles',
-    shortTitle: 'Mini Pancakes',
-    tagline: 'Fluffy Bite-Sized Street Delights',
-    description: 'Fluffy Dutch mini pancakes and stick waffles with rich chocolate drizzles.',
+    title: 'Crispy Stick Waffles',
+    shortTitle: 'Stick Waffles',
+    tagline: 'On-the-Go Belgian Waffle Sticks',
+    description: 'Freshly baked golden waffle sticks coated with Belgian chocolate, Biscoff, and crunchy sprinkles.',
     startingPrice: '₹49',
     badge: 'Street Style & Shareable',
-    watermarkWord: 'MINI PANCAKES',
-    image: '/assets/menu/hero_tight/kinder_surprise-transparent-bg.png',
+    watermarkWord: 'STICK WAFFLES',
+    image: '/assets/menu/hero_tight/stick_waffle-transparent.png',
     bgLight: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFFDF9 100%)',
     bgDark: 'linear-gradient(180deg, #070d1e 0%, #070d1e 50%, #070d1e 100%)',
     floaters: [
-      { src: '/assets/menu/floating/pancake_item_1.png', x: 25, y: 16, desktopSize: 125, mobileX: 13, mobileY: 22, mobileSize: 44, rotation: -10, animationType: 'sway', delay: -1.5 },
-      { src: '/assets/menu/floating/berry_item_4.png', x: 69, y: 22, desktopSize: 100, mobileX: 87, mobileY: 21, mobileSize: 40, rotation: 15, animationType: 'pulse', delay: -2.3 },
-      { src: '/assets/menu/floating/berry_item_6.png', x: 17, y: 51, desktopSize: 95, mobileX: 10, mobileY: 48, mobileSize: 36, rotation: -18, animationType: 'spin', delay: -0.7 },
-      { src: '/assets/menu/floating/choco_item_4.png', x: 84, y: 48, desktopSize: 90, mobileX: 88, mobileY: 47, mobileSize: 38, rotation: 12, animationType: 'sway', delay: -3.1 },
-      { src: '/assets/menu/floating/berry_item_15.png', x: 68, y: 65, desktopSize: 72, mobileX: 15, mobileY: 62, mobileSize: 34, rotation: 20, animationType: 'pulse', delay: -1.8 },
-      { src: '/assets/menu/floating/berry_item_29.png', x: 2, y: 70, desktopSize: 215, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 12, animationType: 'sway', delay: -1.0, blur: 9, isCorner: true },
-      { src: '/assets/menu/floating/berry_item_28.png', x: 89, y: 7, desktopSize: 195, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -16, animationType: 'pulse', delay: -2.5, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/stick_waffle_item_2.png', x: 24, y: 17, desktopSize: 125, mobileX: 15, mobileY: 24, mobileSize: 46, rotation: -14, animationType: 'sway', delay: -1.6 },
+      { src: '/assets/menu/floating/choco_laban_item_4.png', x: 70, y: 23, desktopSize: 105, mobileX: 84, mobileY: 22, mobileSize: 40, rotation: 16, animationType: 'pulse', delay: -2.4 },
+      { src: '/assets/menu/floating/waffle_item_4.png', x: 18, y: 50, desktopSize: 110, mobileX: 8, mobileY: 50, mobileSize: 34, rotation: 12, animationType: 'spin', delay: -0.8 },
+      { src: '/assets/menu/floating/stick_waffle_item_3.png', x: 85, y: 48, desktopSize: 95, mobileX: 92, mobileY: 48, mobileSize: 42, rotation: -18, animationType: 'sway', delay: -3.0 },
+      { src: '/assets/menu/floating/stick_waffle_item_5.png', x: 67, y: 64, desktopSize: 85, mobileX: 22, mobileY: 66, mobileSize: 36, rotation: 8, animationType: 'pulse', delay: -1.9 },
+      { src: '/assets/menu/floating/stick_waffle_item_2.png', x: 2, y: 72, desktopSize: 220, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 10, animationType: 'sway', delay: -1.2, blur: 9, isCorner: true },
+      { src: '/assets/menu/floating/waffle_item_3.png', x: 90, y: 8, desktopSize: 190, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -12, animationType: 'pulse', delay: -2.2, blur: 10, isCorner: true },
     ],
   },
 ]
@@ -226,7 +249,7 @@ export default function MenuAnimatedVerticalSlider() {
   const scrollToSection = useCallback(
     (targetIndex: number, forcedDir?: 1 | -1) => {
       if (targetIndex < 0 || targetIndex >= MENU_SLIDES.length) return
-      const targetEl = document.getElementById(`menu-slide-${MENU_SLIDES[targetIndex].slug}`)
+      const targetEl = document.getElementById(`menu-slide-${MENU_SLIDES[targetIndex].id}`)
       if (!targetEl) return
 
       isTransitioningRef.current = true
@@ -278,7 +301,7 @@ export default function MenuAnimatedVerticalSlider() {
     )
 
     MENU_SLIDES.forEach((slide) => {
-      const el = document.getElementById(`menu-slide-${slide.slug}`)
+      const el = document.getElementById(`menu-slide-${slide.id}`)
       if (el) observer.observe(el)
     })
 
@@ -558,7 +581,7 @@ export default function MenuAnimatedVerticalSlider() {
         return (
           <section
             key={slide.id}
-            id={`menu-slide-${slide.slug}`}
+            id={`menu-slide-${slide.id}`}
             data-slide-index={index}
             className="relative w-full h-[100svh] min-h-[640px] overflow-hidden select-none"
             style={{ background: slide.bgLight }}

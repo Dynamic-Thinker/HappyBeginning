@@ -38,7 +38,7 @@ const MENU_SLIDES: MenuSlideItem[] = [
     floaters: [
       { src: '/assets/menu/floating/choco_item_1.png', x: 18, y: 22, rotation: -12, duration: 4.2, delay: -1.2 },
       { src: '/assets/menu/floating/choco_item_6.png', x: 80, y: 20, rotation: 18, duration: 3.8, delay: -2.5 },
-      { src: '/assets/menu/floating/berry_item_4.png', x: 14, y: 50, rotation: 10, duration: 4.6, delay: -0.8 },
+      { src: '/assets/menu/floating/choco_item_4.png', x: 14, y: 50, rotation: 10, duration: 4.6, delay: -0.8 },
       { src: '/assets/menu/floating/choco_item_11.png', x: 82, y: 48, rotation: -15, duration: 4.0, delay: -3.1 },
       { src: '/assets/menu/floating/choco_item_16.png', x: 4, y: 78, rotation: -8, duration: 5.2, delay: -0.5, blur: 8, isCorner: true },
       { src: '/assets/menu/floating/choco_item_17.png', x: 88, y: 12, rotation: 14, duration: 4.8, delay: -2.0, blur: 10, isCorner: true },
@@ -56,7 +56,7 @@ const MENU_SLIDES: MenuSlideItem[] = [
     floaters: [
       { src: '/assets/menu/floating/choco_item_2.png', x: 16, y: 24, rotation: -15, duration: 4.4, delay: -1.0 },
       { src: '/assets/menu/floating/choco_item_9.png', x: 82, y: 22, rotation: 20, duration: 3.9, delay: -2.2 },
-      { src: '/assets/menu/floating/berry_item_14.png', x: 12, y: 52, rotation: 8, duration: 4.1, delay: -3.4 },
+      { src: '/assets/menu/floating/choco_item_14.png', x: 12, y: 52, rotation: 8, duration: 4.1, delay: -3.4 },
       { src: '/assets/menu/floating/choco_item_13.png', x: 84, y: 50, rotation: -22, duration: 4.7, delay: -1.5 },
       { src: '/assets/menu/floating/choco_item_19.png', x: 5, y: 76, rotation: 15, duration: 5.0, delay: -1.8, blur: 9, isCorner: true },
       { src: '/assets/menu/floating/choco_item_16.png', x: 87, y: 14, rotation: -10, duration: 4.5, delay: -2.7, blur: 10, isCorner: true },
@@ -75,10 +75,10 @@ const MENU_SLIDES: MenuSlideItem[] = [
     floaters: [
       { src: '/assets/menu/floating/choco_item_6.png', x: 18, y: 22, rotation: 14, duration: 4.1, delay: -2.1 },
       { src: '/assets/menu/floating/choco_item_7.png', x: 80, y: 24, rotation: -18, duration: 4.5, delay: -0.9 },
-      { src: '/assets/menu/floating/berry_item_8.png', x: 15, y: 50, rotation: -10, duration: 3.7, delay: -1.4 },
+      { src: '/assets/menu/floating/choco_item_8.png', x: 15, y: 50, rotation: -10, duration: 3.7, delay: -1.4 },
       { src: '/assets/menu/floating/choco_item_12.png', x: 83, y: 52, rotation: 25, duration: 4.3, delay: -3.0 },
       { src: '/assets/menu/floating/choco_item_17.png', x: 4, y: 77, rotation: 10, duration: 5.1, delay: -1.1, blur: 9, isCorner: true },
-      { src: '/assets/menu/floating/berry_item_21.png', x: 88, y: 10, rotation: -12, duration: 4.6, delay: -2.4, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/choco_item_21.png', x: 88, y: 10, rotation: -12, duration: 4.6, delay: -2.4, blur: 10, isCorner: true },
     ],
   },
   {
@@ -93,10 +93,10 @@ const MENU_SLIDES: MenuSlideItem[] = [
     floaters: [
       { src: '/assets/menu/floating/choco_item_11.png', x: 17, y: 22, rotation: -8, duration: 4.0, delay: -1.7 },
       { src: '/assets/menu/floating/choco_item_13.png', x: 81, y: 20, rotation: 16, duration: 4.4, delay: -2.8 },
-      { src: '/assets/menu/floating/berry_item_12.png', x: 13, y: 52, rotation: 22, duration: 3.6, delay: -0.6 },
+      { src: '/assets/menu/floating/choco_item_12.png', x: 13, y: 52, rotation: 22, duration: 3.6, delay: -0.6 },
       { src: '/assets/menu/floating/choco_item_1.png', x: 84, y: 50, rotation: -14, duration: 4.2, delay: -3.2 },
       { src: '/assets/menu/floating/choco_item_19.png', x: 4, y: 78, rotation: -14, duration: 5.3, delay: -2.2, blur: 8, isCorner: true },
-      { src: '/assets/menu/floating/berry_item_28.png', x: 87, y: 12, rotation: 18, duration: 4.7, delay: -0.9, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/choco_item_18.png', x: 87, y: 12, rotation: 18, duration: 4.7, delay: -0.9, blur: 10, isCorner: true },
     ],
   },
   {
@@ -110,11 +110,11 @@ const MENU_SLIDES: MenuSlideItem[] = [
     image: '/assets/best_seller/kinder_surprise-transparent-bg.png',
     floaters: [
       { src: '/assets/menu/floating/pancake_item_1.png', x: 16, y: 22, rotation: -10, duration: 4.3, delay: -1.5 },
-      { src: '/assets/menu/floating/berry_item_4.png', x: 82, y: 20, rotation: 15, duration: 3.9, delay: -2.3 },
-      { src: '/assets/menu/floating/berry_item_6.png', x: 14, y: 52, rotation: -18, duration: 4.5, delay: -0.7 },
+      { src: '/assets/menu/floating/choco_item_4.png', x: 82, y: 20, rotation: 15, duration: 3.9, delay: -2.3 },
+      { src: '/assets/menu/floating/choco_item_6.png', x: 14, y: 52, rotation: -18, duration: 4.5, delay: -0.7 },
       { src: '/assets/menu/floating/choco_item_4.png', x: 85, y: 50, rotation: 12, duration: 3.7, delay: -3.1 },
-      { src: '/assets/menu/floating/berry_item_29.png', x: 4, y: 76, rotation: 12, duration: 5.2, delay: -1.0, blur: 9, isCorner: true },
-      { src: '/assets/menu/floating/berry_item_28.png', x: 86, y: 10, rotation: -16, duration: 4.8, delay: -2.5, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/choco_item_19.png', x: 4, y: 76, rotation: 12, duration: 5.2, delay: -1.0, blur: 9, isCorner: true },
+      { src: '/assets/menu/floating/choco_item_18.png', x: 86, y: 10, rotation: -16, duration: 4.8, delay: -2.5, blur: 10, isCorner: true },
     ],
   },
 ]

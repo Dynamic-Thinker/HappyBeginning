@@ -42,9 +42,9 @@ const CATEGORIES: BlendyCategory[] = [
     floaters: [
       { src: '/assets/menu/floating/choco_item_1.png', x: 22, y: 24, size: 105, rotation: -12, duration: 4.2, delay: -1.2 },
       { src: '/assets/menu/floating/choco_item_6.png', x: 74, y: 22, size: 120, rotation: 18, duration: 3.8, delay: -2.5 },
-      { src: '/assets/menu/floating/berry_item_4.png', x: 18, y: 56, size: 90, rotation: 10, duration: 4.6, delay: -0.8 },
+      { src: '/assets/menu/floating/choco_item_4.png', x: 18, y: 56, size: 90, rotation: 10, duration: 4.6, delay: -0.8 },
       { src: '/assets/menu/floating/choco_item_11.png', x: 78, y: 58, size: 110, rotation: -15, duration: 4.0, delay: -3.1 },
-      { src: '/assets/menu/floating/berry_item_7.png', x: 64, y: 72, size: 68, rotation: 25, duration: 3.5, delay: -1.9 },
+      { src: '/assets/menu/floating/choco_item_7.png', x: 64, y: 72, size: 68, rotation: 25, duration: 3.5, delay: -1.9 },
       // Corner bokeh elements
       { src: '/assets/menu/floating/choco_item_16.png', x: 3, y: 76, size: 210, rotation: -8, duration: 5.2, delay: -0.5, blur: 8, isCorner: true },
       { src: '/assets/menu/floating/choco_item_17.png', x: 86, y: 8, size: 190, rotation: 14, duration: 4.8, delay: -2.0, blur: 10, isCorner: true },
@@ -64,7 +64,7 @@ const CATEGORIES: BlendyCategory[] = [
     floaters: [
       { src: '/assets/menu/floating/choco_item_2.png', x: 20, y: 26, size: 110, rotation: -15, duration: 4.4, delay: -1.0 },
       { src: '/assets/menu/floating/choco_item_9.png', x: 76, y: 24, size: 115, rotation: 20, duration: 3.9, delay: -2.2 },
-      { src: '/assets/menu/floating/berry_item_14.png', x: 16, y: 58, size: 85, rotation: 8, duration: 4.1, delay: -3.4 },
+      { src: '/assets/menu/floating/choco_item_14.png', x: 16, y: 58, size: 85, rotation: 8, duration: 4.1, delay: -3.4 },
       { src: '/assets/menu/floating/choco_item_13.png', x: 80, y: 55, size: 105, rotation: -22, duration: 4.7, delay: -1.5 },
       { src: '/assets/menu/floating/choco_item_14.png', x: 62, y: 74, size: 80, rotation: 12, duration: 3.6, delay: -0.7 },
       // Corner bokeh elements
@@ -86,12 +86,12 @@ const CATEGORIES: BlendyCategory[] = [
     floaters: [
       { src: '/assets/menu/floating/choco_item_6.png', x: 24, y: 22, size: 115, rotation: 14, duration: 4.1, delay: -2.1 },
       { src: '/assets/menu/floating/choco_item_7.png', x: 75, y: 26, size: 100, rotation: -18, duration: 4.5, delay: -0.9 },
-      { src: '/assets/menu/floating/berry_item_8.png', x: 18, y: 54, size: 95, rotation: -10, duration: 3.7, delay: -1.4 },
+      { src: '/assets/menu/floating/choco_item_8.png', x: 18, y: 54, size: 95, rotation: -10, duration: 3.7, delay: -1.4 },
       { src: '/assets/menu/floating/choco_item_12.png', x: 79, y: 58, size: 105, rotation: 25, duration: 4.3, delay: -3.0 },
-      { src: '/assets/menu/floating/berry_item_9.png', x: 65, y: 72, size: 70, rotation: -5, duration: 3.9, delay: -2.3 },
+      { src: '/assets/menu/floating/choco_item_9.png', x: 65, y: 72, size: 70, rotation: -5, duration: 3.9, delay: -2.3 },
       // Corner bokeh elements
       { src: '/assets/menu/floating/choco_item_17.png', x: 2, y: 75, size: 200, rotation: 10, duration: 5.1, delay: -1.1, blur: 9, isCorner: true },
-      { src: '/assets/menu/floating/berry_item_21.png', x: 87, y: 8, size: 195, rotation: -12, duration: 4.6, delay: -2.4, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/choco_item_21.png', x: 87, y: 8, size: 195, rotation: -12, duration: 4.6, delay: -2.4, blur: 10, isCorner: true },
     ],
   },
   {
@@ -108,12 +108,12 @@ const CATEGORIES: BlendyCategory[] = [
     floaters: [
       { src: '/assets/menu/floating/choco_item_11.png', x: 22, y: 24, size: 110, rotation: -8, duration: 4.0, delay: -1.7 },
       { src: '/assets/menu/floating/choco_item_13.png', x: 76, y: 20, size: 120, rotation: 16, duration: 4.4, delay: -2.8 },
-      { src: '/assets/menu/floating/berry_item_12.png', x: 17, y: 57, size: 90, rotation: 22, duration: 3.6, delay: -0.6 },
+      { src: '/assets/menu/floating/choco_item_12.png', x: 17, y: 57, size: 90, rotation: 22, duration: 3.6, delay: -0.6 },
       { src: '/assets/menu/floating/choco_item_1.png', x: 81, y: 56, size: 110, rotation: -14, duration: 4.2, delay: -3.2 },
-      { src: '/assets/menu/floating/berry_item_10.png', x: 63, y: 73, size: 72, rotation: 15, duration: 3.8, delay: -1.5 },
+      { src: '/assets/menu/floating/choco_item_10.png', x: 63, y: 73, size: 72, rotation: 15, duration: 3.8, delay: -1.5 },
       // Corner bokeh elements
       { src: '/assets/menu/floating/choco_item_19.png', x: 3, y: 76, size: 210, rotation: -14, duration: 5.3, delay: -2.2, blur: 8, isCorner: true },
-      { src: '/assets/menu/floating/berry_item_28.png', x: 86, y: 9, size: 190, rotation: 18, duration: 4.7, delay: -0.9, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/choco_item_18.png', x: 86, y: 9, size: 190, rotation: 18, duration: 4.7, delay: -0.9, blur: 10, isCorner: true },
     ],
   },
   {
@@ -129,13 +129,13 @@ const CATEGORIES: BlendyCategory[] = [
     shadowHeight: 40,
     floaters: [
       { src: '/assets/menu/floating/pancake_item_1.png', x: 22, y: 22, size: 130, rotation: -10, duration: 4.3, delay: -1.5 },
-      { src: '/assets/menu/floating/berry_item_4.png', x: 77, y: 22, size: 100, rotation: 15, duration: 3.9, delay: -2.3 },
-      { src: '/assets/menu/floating/berry_item_6.png', x: 16, y: 56, size: 95, rotation: -18, duration: 4.5, delay: -0.7 },
+      { src: '/assets/menu/floating/choco_item_4.png', x: 77, y: 22, size: 100, rotation: 15, duration: 3.9, delay: -2.3 },
+      { src: '/assets/menu/floating/choco_item_6.png', x: 16, y: 56, size: 95, rotation: -18, duration: 4.5, delay: -0.7 },
       { src: '/assets/menu/floating/choco_item_4.png', x: 82, y: 55, size: 90, rotation: 12, duration: 3.7, delay: -3.1 },
-      { src: '/assets/menu/floating/berry_item_15.png', x: 64, y: 71, size: 70, rotation: 20, duration: 4.0, delay: -1.8 },
+      { src: '/assets/menu/floating/choco_item_15.png', x: 64, y: 71, size: 70, rotation: 20, duration: 4.0, delay: -1.8 },
       // Corner bokeh elements
-      { src: '/assets/menu/floating/berry_item_29.png', x: 2, y: 74, size: 215, rotation: 12, duration: 5.2, delay: -1.0, blur: 9, isCorner: true },
-      { src: '/assets/menu/floating/berry_item_28.png', x: 85, y: 8, size: 195, rotation: -16, duration: 4.8, delay: -2.5, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating/choco_item_19.png', x: 2, y: 74, size: 215, rotation: 12, duration: 5.2, delay: -1.0, blur: 9, isCorner: true },
+      { src: '/assets/menu/floating/choco_item_18.png', x: 85, y: 8, size: 195, rotation: -16, duration: 4.8, delay: -2.5, blur: 10, isCorner: true },
     ],
   },
 ]
