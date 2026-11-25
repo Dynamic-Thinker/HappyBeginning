@@ -17,24 +17,24 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/15">
           
-          {/* Col 1 & 2: Brand */}
+          {/* Col 1 & 2: Brand with Frosted Glass Badge */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
+            <div className="inline-flex items-center gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-white/10 dark:bg-white/5 backdrop-blur-md border border-white/20 shadow-lg max-w-fit">
               <img
                 src="/assets/logo/logo.svg"
                 alt="Happy Beginning Logo"
-                className="w-12 h-12 object-contain drop-shadow-md"
+                className="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-md shrink-0"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/logo.svg'
                 }}
               />
-              <div>
+              <div className="flex flex-col justify-center">
                 <img
                   src="/assets/logo/brand_name.svg"
                   alt="Happy Beginning"
-                  className="h-8 w-auto object-contain brightness-0 invert"
+                  className="h-8 sm:h-9 w-auto object-contain brightness-0 invert drop-shadow"
                 />
-                <span className="text-xs uppercase tracking-widest text-blue-100 font-semibold block mt-0.5">
+                <span className="text-xs uppercase tracking-widest text-blue-100 font-semibold block mt-1">
                   {SHOP_INFO.tagline}
                 </span>
               </div>
@@ -185,19 +185,36 @@ export default function Footer() {
 
         </div>
 
-        {/* Bottom Credits & Back to Top */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
-          <p className="flex items-center gap-1">
-            © {new Date().getFullYear()} Happy Beginning. Handcrafted with ❤️ in Mogappair East, Chennai.
+        {/* Bottom Bar: Copyright, Developer Credits & Centered Back-to-Top */}
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-5 relative">
+          {/* 1. Left on desktop, Top on mobile: Copyright */}
+          <p className="order-1 text-sm sm:text-base font-semibold text-white/90 text-center md:text-left">
+            © {new Date().getFullYear()} Happy Beginning. All Rights Reserved
           </p>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="min-w-[44px] min-h-[44px] px-3 flex items-center justify-center gap-1.5 text-white/90 hover:text-white transition-colors cursor-pointer"
-          >
-            <span>Back to top</span>
-            <ArrowUp size={14} />
-          </button>
+
+          {/* 2. Horizontal Center on desktop, Bottom on mobile: Back to top */}
+          <div className="order-3 md:order-2 md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center justify-center">
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="min-h-[44px] px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white/95 hover:text-white flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold backdrop-blur-sm border border-white/15 transition-all cursor-pointer active:scale-95 shadow-sm"
+            >
+              <span>Back to top</span>
+              <ArrowUp size={14} />
+            </button>
+          </div>
+
+          {/* 3. Right on desktop (with mascot clearance), Middle on mobile (above Back to top): Developer Credits */}
+          <div className="order-2 md:order-3 text-center md:text-right md:mr-36 lg:mr-44">
+            <a
+              href="https://www.ausdauergroups.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs sm:text-sm font-semibold text-blue-100 hover:text-white underline underline-offset-4 decoration-blue-300/60 hover:decoration-white transition-all inline-flex items-center min-h-[44px] py-1"
+            >
+              Developed By Ausdauer Groups
+            </a>
+          </div>
         </div>
 
       </div>

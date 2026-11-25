@@ -131,7 +131,7 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
       ref={sectionRef}
       id="categories-stand"
       onWheel={handleWheel}
-      className="relative min-h-[92vh] pt-6 sm:pt-8 pb-12 sm:pb-16 w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#0c1630] dark:to-[#070d1e] select-none hb-decor-stage"
+      className="relative min-h-[92vh] pt-6 sm:pt-8 pb-12 sm:pb-16 w-full max-w-full flex flex-col justify-between overflow-hidden overflow-x-clip bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#0c1630] dark:to-[#070d1e] select-none hb-decor-stage"
     >
       
       {/* Milky Way Galaxy Atmosphere & Sparkles (Same as Bestsellers Section) */}
