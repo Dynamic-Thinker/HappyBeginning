@@ -5,6 +5,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MENU_CATEGORIES } from '../../data/happyBeginningData'
 import { getLenis } from '../../hooks/useLenis'
+import { SkeletonImage } from '../Skeleton'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -135,13 +136,14 @@ export default function MenuZoomStack() {
               <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-4/5 h-10 rounded-full bg-black/25 dark:bg-black/50 blur-xl pointer-events-none" />
 
               <div className="w-56 h-56 sm:w-72 sm:h-72 md:w-88 md:h-88 lg:w-96 lg:h-96 flex items-center justify-center drop-shadow-[0_24px_48px_rgba(0,0,0,0.22)] group-hover:scale-106 transition-transform duration-500 ease-out">
-                <img
+                <SkeletonImage
                   src={cat.coverImage}
                   alt={cat.title}
                   draggable={false}
+                  containerClassName="w-full h-full flex items-center justify-center"
                   className="w-full h-full object-contain pointer-events-none"
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = '/assets/menu/bowl-cakes/signature_bowl_cake.png'
+                    ;(e.target as HTMLImageElement).src = '/assets/menu/bowl-cakes/signature_bowl_cake.png'
                   }}
                 />
               </div>

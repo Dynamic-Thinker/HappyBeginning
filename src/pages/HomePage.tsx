@@ -322,23 +322,22 @@ export default function HomePage() {
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
+              href={SHOP_INFO.swiggyUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#F07D10] dark:bg-neutral-800 hover:bg-[#F39130] text-white font-bold text-sm shadow-xl shadow-blue-900/20 border border-white/10 active:scale-95 transition-all"
+            >
+              <MapPin size={18} />
+              <span>Order on Swiggy</span>
+            </a>
+            <a
               href={SHOP_INFO.zomatoUrl}
               target="_blank"
               rel="noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#E23744] hover:bg-[#c92834] text-white font-bold text-sm shadow-xl shadow-red-900/20 active:scale-95 transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-red-700 hover:bg-[#E23744] text-white font-bold text-sm shadow-xl shadow-red-900/20 active:scale-95 transition-all"
             >
               <ShoppingBag size={18} />
               <span>Order on Zomato</span>
-            </a>
-
-            <a
-              href={SHOP_INFO.districtUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#1C1C24] dark:bg-neutral-800 hover:bg-black text-white font-bold text-sm shadow-xl shadow-black/20 border border-white/10 active:scale-95 transition-all"
-            >
-              <Sparkles size={18} className="text-amber-400" />
-              <span>Order on District</span>
             </a>
           </div>
         </motion.div>

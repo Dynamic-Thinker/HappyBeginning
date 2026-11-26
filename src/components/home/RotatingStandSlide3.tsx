@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import { MENU_CATEGORIES } from '../../data/happyBeginningData'
 import { Decoration } from '../DecorativeElements'
+import { SkeletonImage } from '../Skeleton'
 
 interface RotatingStandSlide3Props {
   isActive?: boolean
@@ -305,10 +306,11 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
                       transform: `translate3d(${parallaxX}px, ${parallaxY}px, 0) rotate(${pos.rotate})`,
                     }}
                   >
-                    <img
+                    <SkeletonImage
                       src={item.src}
                       alt=""
                       draggable={false}
+                      containerClassName="w-full h-auto"
                       className="w-full h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.18)]"
                     />
                   </div>
@@ -405,15 +407,16 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
                   {/* Specular Rim Light Top Highlight */}
                   <div className="absolute inset-x-4 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none opacity-95" />
 
-                  {/* Category Image Cover */}
+                  {/* Category Image Cover with Skeleton Loader */}
                   <div className="relative h-32 sm:h-36 w-full rounded-2xl overflow-hidden bg-gradient-to-br from-[#FFF8ED]/80 via-[#FFFDFB]/80 to-[#E8F1FF]/75 dark:from-neutral-800 dark:to-neutral-900 shadow-inner">
-                    <img
+                    <SkeletonImage
                       src={cat.coverImage}
                       alt={cat.title}
                       draggable={false}
+                      containerClassName="w-full h-full"
                       className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-108"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = '/assets/menu/bowl-cakes/signature_bowl_cake.png'
+                        ;(e.target as HTMLImageElement).src = '/assets/menu/bowl-cakes/signature_bowl_cake.png'
                       }}
                     />
                     

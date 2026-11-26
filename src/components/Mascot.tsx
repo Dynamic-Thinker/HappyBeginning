@@ -51,11 +51,15 @@ export function setMascotReaction(
   options?: { text?: string }
 ): void {
   if (typeof window !== 'undefined') {
+    if (!reaction) {
+      window.dispatchEvent(new CustomEvent('mascot:reset'))
+      return
+    }
     window.dispatchEvent(
       new CustomEvent('mascot:react', {
         detail: {
-          reaction: reaction ?? 'blink',
-          duration: reaction ? 999999 : 0,
+          reaction,
+          duration: 999999,
           text: options?.text,
         },
       })
@@ -64,10 +68,12 @@ export function setMascotReaction(
 }
 
 /**
- * Clear any active mascot reaction and return to cursor-tracking mode.
+ * Clear any active mascot reaction and return to cursor-tracking mode immediately.
  */
 export function clearMascotReaction(): void {
-  setMascotReaction(null)
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('mascot:reset'))
+  }
 }
 
 /**
@@ -221,10 +227,10 @@ export default function MascotWidget() {
         currentY = flightStartY + (target.y - flightStartY) * ease
         currentScale = flightStartScale + (target.scale - flightStartScale) * ease
 
-        // Trigger 'hi' reaction as mascot settles on center of the turntable
+        // Brief 'hi' greeting as mascot settles on center of the turntable, then stays normal & follows mouse
         if (currentMode === 'turntable' && progress >= 0.72 && !hasTriggeredHi) {
           hasTriggeredHi = true
-          triggerMascotReaction('hi', { duration: 999999 })
+          triggerMascotReaction('hi', { duration: 1200 })
         }
 
         if (progress >= 1) {

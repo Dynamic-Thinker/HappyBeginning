@@ -22,14 +22,14 @@ export default function FindUsPage() {
 
       <div className="relative z-10">
         <PageHeader
-          badge="Dessert Shop in Mogappair East"
+          badge=""
           title="Find Us in Mogappair East"
-          subtitle="Visit Happy Beginning at Block 10, Pari Salai, Mogappair East, Chennai 600037, near 7H bus depot, opposite A2B."
-          breadcrumbs={[{ label: 'Find Us / Location' }]}
+          subtitle="Visit Happy Beginning to fulfill your dessert cravings."
+          breadcrumbs={[{ label: 'Contact Us / Location' }]}
         />
 
         <div>
-          <FindUsSection hideHeader={true} />
+          <FindUsSection />
         </div>
 
         {/* Live Instagram Showcase from @happybeginning_ */}

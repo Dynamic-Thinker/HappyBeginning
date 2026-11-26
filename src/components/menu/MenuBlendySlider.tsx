@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react'
+import { SkeletonImage } from '../Skeleton'
 
 export interface BlendyCategory {
   id: string
@@ -374,10 +375,11 @@ export default function MenuBlendySlider() {
               className="relative group cursor-pointer my-auto flex items-center justify-center"
             >
               <div className="w-[68vw] h-[68vw] sm:w-[380px] sm:h-[380px] md:w-[440px] md:h-[440px] lg:w-[490px] lg:h-[490px] flex items-center justify-center drop-shadow-[0_28px_50px_rgba(0,0,0,0.45)]">
-                <img
+                <SkeletonImage
                   src={currentCategory.productImage}
                   alt={currentCategory.name}
                   draggable={false}
+                  containerClassName="w-full h-full flex items-center justify-center"
                   className="w-full h-full object-contain pointer-events-none transition-transform duration-500 ease-out group-hover:scale-105"
                 />
               </div>

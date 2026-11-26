@@ -1,73 +1,96 @@
-import { useEffect, useState, useCallback, useRef } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   X,
   Instagram,
-  ChevronLeft,
-  ChevronRight,
   ExternalLink,
+  Volume2,
+  VolumeX,
+  Play,
+  Pause,
 } from 'lucide-react'
 import { ReelDisplayData } from '../utils/instagramReelsService'
+import { Skeleton } from './Skeleton'
 
 interface InstagramModalProps {
   reel: ReelDisplayData | null
   isOpen: boolean
   onClose: () => void
-  onPrev: () => void
-  onNext: () => void
 }
 
 export default function InstagramModal({
   reel,
   isOpen,
   onClose,
-  onPrev,
-  onNext,
 }: InstagramModalProps) {
-  const [iframeLoaded, setIframeLoaded] = useState(false)
-  const iframeRef = useRef<HTMLIFrameElement>(null)
+  const [isMuted, setIsMuted] = useState(true)
+  const [isPlaying, setIsPlaying] = useState(true)
+  const [videoError, setVideoError] = useState(false)
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
-  // Reset loading state when active reel changes
+  // Reset video and autoplay on open or reel change
   useEffect(() => {
-    setIframeLoaded(false)
-  }, [reel?.id])
+    if (!isOpen || !reel) return
 
-  // Keyboard navigation: Escape to close, Left/Right arrows for circular navigation
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (!isOpen) return
-      if (e.key === 'Escape') {
-        onClose()
-      } else if (e.key === 'ArrowLeft') {
-        onPrev()
-      } else if (e.key === 'ArrowRight') {
-        onNext()
+    setVideoError(false)
+    setIsVideoLoaded(false)
+    setIsPlaying(true)
+
+    // Attempt instant autoplay
+    const timer = setTimeout(() => {
+      if (videoRef.current) {
+        videoRef.current.currentTime = 0
+        videoRef.current.play().then(() => {
+          setIsPlaying(true)
+        }).catch(() => {
+          // If browser policy blocked unmuted, mute and play
+          if (videoRef.current) {
+            videoRef.current.muted = true
+            setIsMuted(true)
+            videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {})
+          }
+        })
       }
-    },
-    [isOpen, onClose, onPrev, onNext]
-  )
+    }, 50)
 
+    return () => clearTimeout(timer)
+  }, [isOpen, reel?.id])
+
+  // Escape key to close modal
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden'
-      window.addEventListener('keydown', handleKeyDown)
-    } else {
-      document.body.style.overflow = ''
+    if (!isOpen) return
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
     }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
+
     return () => {
       document.body.style.overflow = ''
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [isOpen, handleKeyDown])
+  }, [isOpen, onClose])
 
   if (!isOpen || !reel) return null
 
-  // Official Instagram embed URL: https://www.instagram.com/reel/{shortcode}/embed/
-  const embedIframeSrc = reel.embedUrl
+  const videoSrc = reel.videoUrl || `/assets/instagram/reel_${reel.id}.mp4`
+
+  const togglePlayPause = () => {
+    if (!videoRef.current) return
+    if (isPlaying) {
+      videoRef.current.pause()
+      setIsPlaying(false)
+    } else {
+      videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {})
+    }
+  }
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-4 overflow-hidden select-none">
+      <div className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-6 overflow-hidden select-none">
         {/* Backdrop overlay */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -78,110 +101,127 @@ export default function InstagramModal({
           aria-hidden="true"
         />
 
-        {/* Circular Prev Button (Floating to the left of the centered player) */}
-        <button
-          onClick={(e) => {
-            e.stopPropagation()
-            onPrev()
-          }}
-          aria-label="Previous reel"
-          className="hidden sm:flex absolute left-4 md:left-8 lg:left-14 top-1/2 -translate-y-1/2 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 dark:bg-neutral-900/90 text-slate-800 dark:text-white hover:bg-[#015de4] hover:text-white backdrop-blur-md border border-white/20 shadow-xl items-center justify-center transition-all duration-200 cursor-pointer hover:scale-110 active:scale-95"
-        >
-          <ChevronLeft size={22} className="-translate-x-0.5" />
-        </button>
-
-        {/* Circular Next Button (Floating to the right of the centered player) */}
-        <button
-          onClick={(e) => {
-            e.stopPropagation()
-            onNext()
-          }}
-          aria-label="Next reel"
-          className="hidden sm:flex absolute right-4 md:right-8 lg:right-14 top-1/2 -translate-y-1/2 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 dark:bg-neutral-900/90 text-slate-800 dark:text-white hover:bg-[#015de4] hover:text-white backdrop-blur-md border border-white/20 shadow-xl items-center justify-center transition-all duration-200 cursor-pointer hover:scale-110 active:scale-95"
-        >
-          <ChevronRight size={22} className="translate-x-0.5" />
-        </button>
-
-        {/* Single Centered Player Panel (Right panel completely removed, non-scrollable) */}
+        {/* Single Centered Player Panel (Strictly centered, clear of any header bar) */}
         <motion.div
           role="dialog"
           aria-modal="true"
           aria-label={`Happy Beginning Instagram Reel #${reel.id}`}
-          initial={{ opacity: 0, scale: 0.92, y: 16 }}
+          initial={{ opacity: 0, scale: 0.93, y: 14 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.92, y: 16 }}
-          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-[390px] sm:max-w-[420px] h-[78vh] sm:h-[84vh] max-h-[740px] bg-black rounded-3xl overflow-hidden shadow-2xl border border-white/20 z-10 my-auto flex flex-col justify-center items-center"
-          style={{ overflow: 'hidden' }}
+          exit={{ opacity: 0, scale: 0.93, y: 14 }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          className="relative w-full max-w-[360px] sm:max-w-[390px] h-[72vh] sm:h-[76vh] max-h-[620px] bg-black rounded-3xl overflow-hidden shadow-2xl border border-white/20 z-10 my-auto mx-auto flex flex-col justify-center items-center"
+          style={{ overflow: 'hidden', touchAction: 'none' }}
         >
-          {/* Top Bar with Author Pill & Close Button */}
-          <div className="absolute top-3 inset-x-3 z-50 flex items-center justify-between pointer-events-auto">
-            {/* Author handle pill */}
+          {/* =============================================================== */}
+          {/* TOP GLASS OVERLAY BLOCK: Hides Instagram top bar, preserves     */}
+          {/* redirect link and close button                                  */}
+          {/* =============================================================== */}
+          <div className="absolute top-0 inset-x-0 h-14 sm:h-16 z-40 bg-gradient-to-b from-black/90 via-black/80 to-transparent backdrop-blur-md px-3.5 sm:px-4 flex items-center justify-between pointer-events-auto border-b border-white/10">
+            {/* Redirect link to Instagram Reel */}
             <a
               href={reel.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/85 text-white backdrop-blur-md border border-white/20 text-xs font-semibold shadow-md transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-md border border-white/20 text-xs font-semibold shadow-md transition-all active:scale-95"
             >
               <Instagram size={13} className="text-[#FFB6C8]" />
               <span className="max-w-[170px] truncate">{reel.author || '@happybeginning_'}</span>
               <ExternalLink size={11} className="opacity-70 ml-0.5" />
             </a>
 
-            {/* Close Button on the player panel */}
+            {/* Close Button */}
             <button
               onClick={onClose}
               aria-label="Close reel player"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/65 hover:bg-black/90 text-white flex items-center justify-center backdrop-blur-md transition-all duration-200 cursor-pointer shadow-lg hover:scale-105 active:scale-95 border border-white/20"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center backdrop-blur-md transition-all duration-200 cursor-pointer shadow-md hover:scale-105 active:scale-95 border border-white/20"
             >
-              <X size={18} />
+              <X size={17} />
             </button>
           </div>
 
-          {/* Official Instagram Embed Iframe (Non-scrollable, fills the centered card) */}
-          <div className="relative w-full h-full bg-black flex items-center justify-center overflow-hidden">
-            <iframe
-              ref={iframeRef}
-              title={`Instagram Reel ${reel.id}`}
-              src={embedIframeSrc}
-              className="w-full h-full border-0 overflow-hidden"
-              style={{ overflow: 'hidden' }}
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen"
-              onLoad={() => setIframeLoaded(true)}
-            />
+          {/* =============================================================== */}
+          {/* CENTER: Reel Player (Native Video with Instant Autoplay)        */}
+          {/* =============================================================== */}
+          <div
+            onClick={togglePlayPause}
+            className="relative w-full h-full bg-black flex items-center justify-center overflow-hidden cursor-pointer"
+          >
+            {!videoError ? (
+              <>
+                {!isVideoLoaded && (
+                  <Skeleton className="absolute inset-0 w-full h-full z-10" />
+                )}
+                <video
+                  ref={videoRef}
+                  src={videoSrc}
+                  poster={reel.coverImage}
+                  autoPlay
+                  playsInline
+                  loop
+                  muted={isMuted}
+                  className={`w-full h-full object-cover pointer-events-none transition-opacity duration-300 ${
+                    isVideoLoaded ? 'opacity-100' : 'opacity-0'
+                  }`}
+                  onLoadedData={() => setIsVideoLoaded(true)}
+                  onError={() => setVideoError(true)}
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                />
+              </>
+            ) : (
+              /* Fallback to Embed if video file fails */
+              <iframe
+                title={`Instagram Reel ${reel.id}`}
+                src={reel.embedUrl}
+                className="w-full h-full border-0 overflow-hidden"
+                style={{ overflow: 'hidden' }}
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen"
+              />
+            )}
 
-            {/* Loading state indicator before Instagram player renders */}
-            {!iframeLoaded && (
-              <div className="absolute inset-0 bg-neutral-950 flex flex-col items-center justify-center gap-3 text-white pointer-events-none p-6">
-                <div className="w-11 h-11 rounded-full border-3 border-white/20 border-t-[#015de4] animate-spin" />
-                <span className="text-xs font-semibold text-slate-300">
-                  Loading Reel...
-                </span>
+            {/* Subtle Play/Pause Overlay Indicator on click */}
+            {!isPlaying && (
+              <div className="absolute inset-0 bg-black/35 flex items-center justify-center pointer-events-none z-30 transition-opacity">
+                <div className="w-14 h-14 rounded-full bg-black/60 text-white flex items-center justify-center backdrop-blur-md border border-white/25 shadow-xl">
+                  <Play size={24} className="translate-x-0.5" />
+                </div>
               </div>
             )}
           </div>
 
-          {/* Mobile Bottom Circular Prev/Next Controls */}
-          <div className="sm:hidden absolute bottom-2.5 inset-x-3 z-50 flex items-center justify-between pointer-events-auto">
-            <button
-              onClick={onPrev}
-              className="px-3.5 py-1.5 rounded-full bg-black/70 hover:bg-black text-white text-xs font-semibold backdrop-blur-md border border-white/20 flex items-center gap-1"
-            >
-              <ChevronLeft size={14} />
-              <span>Prev</span>
-            </button>
+          {/* =============================================================== */}
+          {/* BOTTOM GLASS OVERLAY BLOCK: Hides Instagram like/comment footer, */}
+          {/* provides sleek volume toggle and clean reel caption              */}
+          {/* =============================================================== */}
+          <div className="absolute bottom-0 inset-x-0 h-18 sm:h-20 z-40 bg-gradient-to-t from-black/95 via-black/85 to-transparent backdrop-blur-md px-4 py-2.5 flex flex-col justify-end pointer-events-auto border-t border-white/10">
+            <div className="flex items-center justify-between gap-3">
+              {/* Caption Preview & Location */}
+              <div className="flex-1 min-w-0 pr-2">
+                <div className="flex items-center gap-1.5 text-white/95 text-xs font-bold truncate">
+                  <span className="w-2 h-2 rounded-full bg-[#015de4] shrink-0 animate-pulse" />
+                  <span className="truncate">Happy Beginning Mogappair East</span>
+                </div>
+                <p className="text-[11px] text-slate-300 font-normal truncate mt-0.5">
+                  {reel.caption.replace(/#\S+/g, '').replace(/\n/g, ' ').trim() || 'Watch handcrafted desserts & guest celebrations.'}
+                </p>
+              </div>
 
-            <span className="text-[11px] font-bold text-white/80 px-2 py-1 rounded-full bg-black/50 backdrop-blur-xs">
-              {reel.id} / 15
-            </span>
-
-            <button
-              onClick={onNext}
-              className="px-3.5 py-1.5 rounded-full bg-black/70 hover:bg-black text-white text-xs font-semibold backdrop-blur-md border border-white/20 flex items-center gap-1"
-            >
-              <span>Next</span>
-              <ChevronRight size={14} />
-            </button>
+              {/* Sound Toggle (Mute / Unmute) */}
+              <button
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setIsMuted((prev) => !prev)
+                  if (videoRef.current) {
+                    videoRef.current.muted = !isMuted
+                  }
+                }}
+                aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/35 text-white flex items-center justify-center backdrop-blur-md transition-all duration-150 shrink-0 border border-white/25 active:scale-95 cursor-pointer shadow-md"
+              >
+                {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+              </button>
+            </div>
           </div>
         </motion.div>
       </div>

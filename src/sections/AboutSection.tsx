@@ -2,6 +2,7 @@
 import { useInView, motion } from 'framer-motion'
 import { Sparkles, Heart, ShieldCheck, Smile, Award } from 'lucide-react'
 import { SHOP_INFO } from '../data/happyBeginningData'
+import { Skeleton } from '../components/Skeleton'
 
 function AnimatedCounter({ target, suffix = '', duration = 1800 }: { target: number; suffix?: string; duration?: number }) {
   const [count, setCount] = useState(1)
@@ -47,6 +48,7 @@ function AnimatedCounter({ target, suffix = '', duration = 1800 }: { target: num
 
 export default function AboutSection({ hideHeader = false }: { hideHeader?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false)
 
   useEffect(() => {
     // Ensure video plays once on mount and freezes on the final frame
@@ -91,6 +93,9 @@ export default function AboutSection({ hideHeader = false }: { hideHeader?: bool
             className="lg:col-span-5 w-full flex justify-center sticky top-24"
           >
             <div className="w-full max-w-sm sm:max-w-md lg:max-w-full aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border-2 border-white/90 dark:border-white/10 bg-neutral-950/20 backdrop-blur-sm relative group">
+              {!isVideoLoaded && (
+                <Skeleton className="absolute inset-0 w-full h-full rounded-3xl z-10" />
+              )}
               <video
                 ref={videoRef}
                 src="/assets/about/founders_meeting.mp4"
@@ -98,10 +103,13 @@ export default function AboutSection({ hideHeader = false }: { hideHeader?: bool
                 muted
                 playsInline
                 controls={false}
+                onLoadedData={() => setIsVideoLoaded(true)}
                 onEnded={(e) => {
                   e.currentTarget.pause()
                 }}
-                className="w-full h-full object-cover rounded-3xl select-none pointer-events-none"
+                className={`w-full h-full object-cover rounded-3xl select-none pointer-events-none transition-opacity duration-300 ${
+                  isVideoLoaded ? 'opacity-100' : 'opacity-0'
+                }`}
               />
               
               {/* Subtle Ambient Video Overlay Ring */}

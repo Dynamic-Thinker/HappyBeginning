@@ -6,14 +6,10 @@ import {
   Sparkles,
   ExternalLink,
 } from 'lucide-react'
-import {
-  getAllReelDisplayData,
-  ReelDisplayData,
-  getCircularNextReel,
-  getCircularPrevReel,
-} from '../utils/instagramReelsService'
+import { getAllReelDisplayData, ReelDisplayData } from '../utils/instagramReelsService'
 import InstagramModal from './InstagramModal'
 import { Decoration } from './DecorativeElements'
+import { SkeletonImage } from './Skeleton'
 
 export default function InstagramFeed() {
   const allReels = useMemo(() => getAllReelDisplayData(), [])
@@ -39,25 +35,15 @@ export default function InstagramFeed() {
   const mobileResumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const mobileTouchStartXRef = useRef(0)
   const isMobileTouchActiveRef = useRef(false)
+  const mobileVelocityRef = useRef(0)
+  const mobileLastTouchTimeRef = useRef(0)
+  const mobileMomentumAnimIdRef = useRef<number | null>(null)
 
   // Open modal for selected Reel
   const handleOpenReel = useCallback((reel: ReelDisplayData) => {
     setActiveReel(reel)
     setIsModalOpen(true)
   }, [])
-
-  // Circular navigation in modal (Doubly Linked Circular List)
-  const handlePrevReel = useCallback(() => {
-    if (!activeReel) return
-    const prev = getCircularPrevReel(activeReel.id, allReels)
-    setActiveReel(prev)
-  }, [activeReel, allReels])
-
-  const handleNextReel = useCallback(() => {
-    if (!activeReel) return
-    const next = getCircularNextReel(activeReel.id, allReels)
-    setActiveReel(next)
-  }, [activeReel, allReels])
 
   // Measure track dimensions for seamless continuous loops
   const updateMetrics = useCallback(() => {
@@ -180,20 +166,34 @@ export default function InstagramFeed() {
     isDesktopPausedRef.current = false
   }
 
-  // Mobile Touch handlers (Horizontal Filmstrip)
+  // Mobile Touch handlers with Intensity-Based Momentum Scrolling
   const handleMobileTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     isMobileTouchActiveRef.current = true
     isMobilePausedRef.current = true
+    mobileVelocityRef.current = 0
+    if (mobileMomentumAnimIdRef.current) {
+      cancelAnimationFrame(mobileMomentumAnimIdRef.current)
+      mobileMomentumAnimIdRef.current = null
+    }
     if (mobileResumeTimerRef.current) clearTimeout(mobileResumeTimerRef.current)
-    mobileTouchStartXRef.current = e.touches[0].clientX
+    const clientX = e.touches[0].clientX
+    mobileTouchStartXRef.current = clientX
+    mobileLastTouchTimeRef.current = performance.now()
   }
 
   const handleMobileTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
     if (!isMobileTouchActiveRef.current) return
     const currentX = e.touches[0].clientX
+    const now = performance.now()
     const deltaX = mobileTouchStartXRef.current - currentX
-    mobileTouchStartXRef.current = currentX
+    const dt = Math.max(now - mobileLastTouchTimeRef.current, 1)
 
+    // Calculate instantaneous velocity scaled to frame time (16.6ms)
+    mobileVelocityRef.current = (deltaX / dt) * 16.67
+    mobileTouchStartXRef.current = currentX
+    mobileLastTouchTimeRef.current = now
+
+    // Direct responsive scroll tracking
     mobileScrollOffsetRef.current += deltaX * 1.15
     const half = mobileHalfWidthRef.current
     if (half > 0) {
@@ -210,9 +210,43 @@ export default function InstagramFeed() {
 
   const handleMobileTouchEnd = () => {
     isMobileTouchActiveRef.current = false
-    mobileResumeTimerRef.current = setTimeout(() => {
-      isMobilePausedRef.current = false
-    }, 1200)
+
+    // Smooth inertia glide loop based on the intensity of the swipe
+    const runMomentumGlide = () => {
+      // Exponential friction decay (0.94 preserves natural glide while settling smoothly)
+      mobileVelocityRef.current *= 0.94
+
+      if (Math.abs(mobileVelocityRef.current) > 0.15) {
+        mobileScrollOffsetRef.current += mobileVelocityRef.current
+        const half = mobileHalfWidthRef.current
+        if (half > 0) {
+          if (mobileScrollOffsetRef.current >= half) {
+            mobileScrollOffsetRef.current -= half
+          } else if (mobileScrollOffsetRef.current < 0) {
+            mobileScrollOffsetRef.current += half
+          }
+          if (mobileTrackRef.current) {
+            mobileTrackRef.current.style.transform = `translate3d(${-mobileScrollOffsetRef.current}px, 0, 0)`
+          }
+        }
+        mobileMomentumAnimIdRef.current = requestAnimationFrame(runMomentumGlide)
+      } else {
+        mobileMomentumAnimIdRef.current = null
+        // Settle and resume gentle auto-scroll after user interaction
+        mobileResumeTimerRef.current = setTimeout(() => {
+          isMobilePausedRef.current = false
+        }, 1200)
+      }
+    }
+
+    // If swipe was fast/intense, coast with momentum
+    if (Math.abs(mobileVelocityRef.current) > 0.6) {
+      mobileMomentumAnimIdRef.current = requestAnimationFrame(runMomentumGlide)
+    } else {
+      mobileResumeTimerRef.current = setTimeout(() => {
+        isMobilePausedRef.current = false
+      }, 1200)
+    }
   }
 
   // 5 Desktop Columns × 3 Rows = Exactly 15 Reels
@@ -243,11 +277,12 @@ export default function InstagramFeed() {
           isMobileCard ? 'w-[205px] sm:w-[230px]' : 'w-full'
         }`}
       >
-        {/* Real Instagram Cover Image */}
-        <img
+        {/* Real Instagram Cover Image with Skeleton Loader */}
+        <SkeletonImage
           src={reel.coverImage}
           alt={reel.caption.substring(0, 40)}
           loading="lazy"
+          containerClassName="w-full h-full"
           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-106"
           onError={(e) => {
             ;(e.target as HTMLImageElement).src = '/assets/menu/bowl-cakes/death_by_chocolate.png'
@@ -283,11 +318,11 @@ export default function InstagramFeed() {
   // Render Full 5-Column Grid for Desktop (Set A / Set B)
   const renderDesktopColumnGrid = (setKey: string) => {
     return (
-      <div className="grid grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4.5 w-full">
+      <div className="grid grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 w-full">
         {desktopColumns.map((colReels, colIdx) => (
           <div
             key={`col-${colIdx}-${setKey}`}
-            className={`flex flex-col gap-3.5 sm:gap-4.5 ${columnOffsets[colIdx]}`}
+            className={`flex flex-col gap-4 sm:gap-6 ${columnOffsets[colIdx]}`}
           >
             {colReels.map((reel) => renderCard(reel, setKey))}
           </div>
@@ -356,85 +391,152 @@ export default function InstagramFeed() {
         {/* ================================================================= */}
         {/* Glass Container with Floating Background SVG Accent Doodles       */}
         {/* ================================================================= */}
-        <div className="relative w-full rounded-3xl overflow-hidden bg-white/45 dark:bg-neutral-900/40 backdrop-blur-xl border border-white/70 dark:border-white/10 shadow-[0_12px_40px_0_rgba(1,93,228,0.08)] p-3 sm:p-5">
+        <div className="relative w-full rounded-3xl overflow-hidden bg-white/30 dark:bg-neutral-900/25 backdrop-blur-md border border-white/70 dark:border-white/15 shadow-[0_12px_40px_0_rgba(1,93,228,0.08)] p-3 sm:p-5">
           {/* Subtle Top Glossy Reflection */}
           <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/40 dark:from-white/5 to-transparent pointer-events-none z-10" />
 
-          {/* Continuous Moving Decorative Accent SVG Elements Behind Reel Cards */}
-          <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none">
-            {/* 1. Floating Buttercream Blob in Top-Left */}
+          {/* Layer 2: Floating Animated Brand Doodles Directly in the Gaps Between Reel Columns (z-20) */}
+          <div className="hidden sm:block absolute inset-0 pointer-events-none overflow-hidden z-0 select-none">
+            {/* Gap 1 (between Col 1 & 2 at 20%): Floating Sparkling Star near Top */}
             <motion.div
               animate={{
-                x: [0, 45, -25, 0],
-                y: [0, -35, 20, 0],
-              }}
-              transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -top-12 -left-12 opacity-35 dark:opacity-20"
-            >
-              <Decoration name="blob-powder-blue" className="w-56 h-56" />
-            </motion.div>
-
-            {/* 2. Floating Animated Heart in Center-Right */}
-            <motion.div
-              animate={{
-                x: [0, -40, 25, 0],
-                y: [0, 30, -25, 0],
-                rotate: [0, 16, -12, 0],
-              }}
-              transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute top-1/3 right-8 opacity-45 dark:opacity-30"
-            >
-              <Decoration name="doodle-heart-blue" className="w-14 h-14" />
-            </motion.div>
-
-            {/* 3. Floating Sparkling Star in Top-Right */}
-            <motion.div
-              animate={{
-                y: [0, -30, 15, 0],
+                y: [0, -18, 12, 0],
                 rotate: [0, 180, 360],
-                scale: [1, 1.25, 0.9, 1],
+                scale: [1, 1.25, 0.95, 1],
               }}
-              transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute top-12 right-1/4 opacity-60 dark:opacity-40"
+              transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute top-[18%] left-[20%] -translate-x-1/2 drop-shadow-md"
             >
-              <Decoration name="doodle-sparkle" className="w-10 h-10" />
+              <img
+                src="/assets/hb/doodle-sparkle.svg"
+                alt=""
+                className="w-10 h-10 sm:w-12 sm:h-12 object-contain"
+                loading="eager"
+              />
             </motion.div>
 
-            {/* 4. Floating Sprinkles Wave across Bottom */}
+            {/* Gap 1 (between Col 1 & 2 at 20%): Floating Pink Heart near Lower Middle */}
             <motion.div
               animate={{
-                x: [0, 35, -30, 0],
-                y: [0, -20, 25, 0],
-              }}
-              transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute bottom-16 left-1/4 opacity-40 dark:opacity-25"
-            >
-              <Decoration name="doodle-sprinkles" className="w-16 h-16" />
-            </motion.div>
-
-            {/* 5. Floating Pink Heart in Bottom-Left */}
-            <motion.div
-              animate={{
-                y: [0, 25, -20, 0],
-                scale: [1, 1.18, 1],
-                rotate: [-8, 12, -8],
+                y: [0, 20, -15, 0],
+                rotate: [-10, 15, -10],
+                scale: [1, 1.15, 1],
               }}
               transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute bottom-10 left-10 opacity-45 dark:opacity-30"
+              className="absolute top-[65%] left-[20%] -translate-x-1/2 drop-shadow-md"
             >
-              <Decoration name="doodle-heart-pink" className="w-12 h-12" />
+              <img
+                src="/assets/hb/doodle-heart-pink.svg"
+                alt=""
+                className="w-11 h-11 sm:w-13 sm:h-13 object-contain"
+                loading="eager"
+              />
             </motion.div>
 
-            {/* 6. Subtle Castle Line Art in Bottom-Right */}
+            {/* Gap 2 (between Col 2 & 3 at 40%): Floating Blue Heart near Center */}
             <motion.div
               animate={{
-                x: [0, -25, 15, 0],
-                y: [0, 15, -15, 0],
+                y: [0, -22, 18, 0],
+                rotate: [0, 16, -14, 0],
+                scale: [1, 1.2, 0.95, 1],
               }}
-              transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -bottom-8 -right-8 opacity-25 dark:opacity-15"
+              transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute top-[38%] left-[40%] -translate-x-1/2 drop-shadow-md"
             >
-              <Decoration name="castle-line-art" className="w-44 h-44" />
+              <img
+                src="/assets/hb/doodle-heart-blue.svg"
+                alt=""
+                className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
+                loading="eager"
+              />
+            </motion.div>
+
+            {/* Gap 2 (between Col 2 & 3 at 40%): Sprinkles near Bottom */}
+            <motion.div
+              animate={{
+                x: [0, 15, -15, 0],
+                y: [0, -15, 20, 0],
+              }}
+              transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute top-[78%] left-[40%] -translate-x-1/2 drop-shadow-md"
+            >
+              <img
+                src="/assets/hb/doodle-sprinkles.svg"
+                alt=""
+                className="w-14 h-14 sm:w-16 sm:h-16 object-contain"
+                loading="eager"
+              />
+            </motion.div>
+
+            {/* Gap 3 (between Col 3 & 4 at 60%): Cupcake Line Art near Upper Middle */}
+            <motion.div
+              animate={{
+                y: [0, 16, -20, 0],
+                rotate: [0, 8, -8, 0],
+                scale: [1, 1.1, 1],
+              }}
+              transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute top-[26%] left-[60%] -translate-x-1/2 drop-shadow-md"
+            >
+              <img
+                src="/assets/hb/cupcake-line-art.svg"
+                alt=""
+                className="w-14 h-14 sm:w-16 sm:h-16 object-contain"
+                loading="eager"
+              />
+            </motion.div>
+
+            {/* Gap 3 (between Col 3 & 4 at 60%): Golden Sparkle near Lower Center */}
+            <motion.div
+              animate={{
+                y: [0, -25, 15, 0],
+                rotate: [0, -180, -360],
+                scale: [1, 1.3, 1],
+              }}
+              transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute top-[68%] left-[60%] -translate-x-1/2 drop-shadow-md"
+            >
+              <img
+                src="/assets/hb/doodle-sparkle.svg"
+                alt=""
+                className="w-11 h-11 sm:w-13 sm:h-13 object-contain"
+                loading="eager"
+              />
+            </motion.div>
+
+            {/* Gap 4 (between Col 4 & 5 at 80%): Pink Heart near Middle */}
+            <motion.div
+              animate={{
+                y: [0, 22, -16, 0],
+                rotate: [-8, 12, -8],
+                scale: [1, 1.2, 0.95, 1],
+              }}
+              transition={{ duration: 17, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute top-[45%] left-[80%] -translate-x-1/2 drop-shadow-md"
+            >
+              <img
+                src="/assets/hb/doodle-heart-pink.svg"
+                alt=""
+                className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
+                loading="eager"
+              />
+            </motion.div>
+
+            {/* Gap 4 (between Col 4 & 5 at 80%): Sprinkles near Top */}
+            <motion.div
+              animate={{
+                x: [0, -14, 18, 0],
+                y: [0, 20, -15, 0],
+              }}
+              transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute top-[15%] left-[80%] -translate-x-1/2 drop-shadow-md"
+            >
+              <img
+                src="/assets/hb/doodle-sprinkles.svg"
+                alt=""
+                className="w-14 h-14 sm:w-16 sm:h-16 object-contain"
+                loading="eager"
+              />
             </motion.div>
           </div>
 
@@ -454,7 +556,7 @@ export default function InstagramFeed() {
             {/* Continuous Vertical Scrolling Track */}
             <div
               ref={desktopTrackRef}
-              className="flex flex-col gap-3.5 sm:gap-4.5 will-change-transform"
+              className="flex flex-col gap-4 sm:gap-6 will-change-transform"
             >
               {/* Set A: Initial 15 Reels */}
               {renderDesktopColumnGrid('desktop-set-a')}
@@ -466,6 +568,7 @@ export default function InstagramFeed() {
 
           {/* =============================================================== */}
           {/* MOBILE VIEW: Smooth Continuous Horizontal Film Strip             */}
+          {/* (Diffusion colors at left/right completely removed)               */}
           {/* =============================================================== */}
           <div
             ref={mobileContainerRef}
@@ -474,14 +577,10 @@ export default function InstagramFeed() {
             onTouchEnd={handleMobileTouchEnd}
             className="block sm:hidden relative w-full h-[390px] overflow-hidden rounded-2xl z-10"
           >
-            {/* Left & Right Subtle Gradient Edge Masking */}
-            <div className="absolute left-0 inset-y-0 w-8 bg-gradient-to-r from-[#FFFDF9] dark:from-[#070d1e] to-transparent z-20 pointer-events-none" />
-            <div className="absolute right-0 inset-y-0 w-8 bg-gradient-to-l from-[#FFFDF9] dark:from-[#070d1e] to-transparent z-20 pointer-events-none" />
-
-            {/* Continuous Horizontal Scrolling Filmstrip Track */}
+            {/* Continuous Horizontal Scrolling Filmstrip Track (Clean, no left/right diffusion masks) */}
             <div
               ref={mobileTrackRef}
-              className="flex flex-row items-center gap-3.5 h-full will-change-transform py-2 px-1"
+              className="flex flex-row items-center gap-4 h-full will-change-transform py-2 px-1"
             >
               {/* Set A: Initial 15 Reels */}
               {allReels.map((reel) => renderCard(reel, 'mobile-set-a', true))}
@@ -500,8 +599,6 @@ export default function InstagramFeed() {
         reel={activeReel}
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        onPrev={handlePrevReel}
-        onNext={handleNextReel}
       />
     </section>
   )

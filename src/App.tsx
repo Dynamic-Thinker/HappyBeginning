@@ -22,6 +22,7 @@ const FindUsPage = lazy(() => import('./pages/FindUsPage'))
 const OrderOnlinePage = lazy(() => import('./pages/OrderOnlinePage'))
 const FAQPage = lazy(() => import('./pages/FAQPage'))
 const PartyOrdersPage = lazy(() => import('./pages/PartyOrdersPage'))
+const OrderRedirectPage = lazy(() => import('./pages/OrderRedirectPage'))
 
 export default function App() {
   const { theme } = useTheme()
@@ -58,6 +59,7 @@ export default function App() {
                 <Route path="/locations/mogappair-east" element={<FindUsPage />} />
                 <Route path="/locations/mogappair-east/" element={<FindUsPage />} />
                 <Route path="/order-online" element={<OrderOnlinePage />} />
+                <Route path="/order-redirect" element={<OrderRedirectPage />} />
                 <Route path="/faq" element={<FAQPage />} />
                 <Route path="/party-orders" element={<PartyOrdersPage />} />
                 {/* Fallback to Home */}

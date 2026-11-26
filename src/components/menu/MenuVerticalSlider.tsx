@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Sparkles } from 'lucide-react'
+import { SkeletonImage } from '../Skeleton'
 
 export interface MenuSlideItem {
   id: string
@@ -281,13 +282,14 @@ export default function MenuVerticalSlider({ onReachEnd }: MenuVerticalSliderPro
             />
 
             <div className={`${imageSizeClasses} flex items-center justify-center drop-shadow-[0_22px_40px_rgba(36,20,17,0.18)] dark:drop-shadow-[0_22px_40px_rgba(0,0,0,0.5)]`}>
-              <img
+              <SkeletonImage
                 src={slide.image}
                 alt={slide.title}
                 draggable={false}
+                containerClassName="w-full h-full flex items-center justify-center"
                 className="w-full h-full object-contain pointer-events-none"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = '/assets/menu/bowl-cakes/signature_bowl_cake.png'
+                  ;(e.target as HTMLImageElement).src = '/assets/menu/bowl-cakes/signature_bowl_cake.png'
                 }}
               />
             </div>

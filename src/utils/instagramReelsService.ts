@@ -3,6 +3,7 @@ import { instagramData, InstagramReelRecord } from '../data/instagramData'
 export interface ReelDisplayData extends InstagramReelRecord {
   shortcode: string
   embedUrl: string
+  videoUrl: string
   coverImage: string
   thumbnailUrl: string
   caption: string
@@ -112,6 +113,7 @@ export function getAllReelDisplayData(): ReelDisplayData[] {
       ...reel,
       shortcode,
       embedUrl: getEmbedUrl(reel.url),
+      videoUrl: `/assets/instagram/reel_${reel.id}.mp4`,
       coverImage: meta.coverImage,
       thumbnailUrl: meta.coverImage, // use the default cover image from Instagram
       caption: meta.caption,

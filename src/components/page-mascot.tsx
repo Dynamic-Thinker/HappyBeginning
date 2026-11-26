@@ -178,50 +178,57 @@ export function Mascot(props: MascotProps) {
 
   // Listen for dynamic code events: window.dispatchEvent(new CustomEvent('mascot:react', { detail: { reaction: 'thinking' } }))
   useEffect(() => {
+    const handleReset = () => {
+      clearAllTimers()
+      setInternalReaction(null)
+      setBubbleText(null)
+      notifyReactionChange(null)
+    }
+
     const handleCustomReaction = (e: Event) => {
       const customEvent = e as CustomEvent<MascotReactionEventDetail>
-      if (!customEvent.detail || !customEvent.detail.reaction) return
+      if (!customEvent.detail || !customEvent.detail.reaction) {
+        handleReset()
+        return
+      }
       const { reaction, duration, text } = customEvent.detail
       triggerReaction(reaction, duration ?? defaultDuration, text)
     }
 
     window.addEventListener('mascot:react', handleCustomReaction)
     window.addEventListener('mascot:reaction', handleCustomReaction)
+    window.addEventListener('mascot:reset', handleReset)
 
     return () => {
       window.removeEventListener('mascot:react', handleCustomReaction)
       window.removeEventListener('mascot:reaction', handleCustomReaction)
+      window.removeEventListener('mascot:reset', handleReset)
     }
-  }, [triggerReaction, defaultDuration])
+  }, [triggerReaction, defaultDuration, clearAllTimers, notifyReactionChange])
 
-  // Cursor tracking
+  // Direction Tracking: Fine mouse pointer on desktop AND Touch tracking on mobile
   useEffect(() => {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      return
-    }
-
     let sector = -1
     let pointer: { x: number; y: number } | null = null
 
-    const aim = () => {
+    const aimAtPoint = (px: number, py: number, isTouch = false) => {
       const button = buttonRef.current
-      if (!button || !pointer) {
-        return
-      }
+      if (!button) return
 
       const box = button.getBoundingClientRect()
-      const dx = pointer.x - (box.left + box.width / 2)
-      const dy = pointer.y - (box.top + box.height / 2)
+      const dx = px - (box.left + box.width / 2)
+      const dy = py - (box.top + box.height / 2)
 
-      if (Math.hypot(dx, dy) < DEAD_ZONE) {
+      // On mobile touch, smaller dead zone so taps anywhere face that direction immediately
+      const deadRadius = isTouch ? 25 : DEAD_ZONE
+      if (Math.hypot(dx, dy) < deadRadius) {
         sector = -1
         setDirection('center')
         return
       }
 
-      // Hold the current sector until the pointer is well past its edge.
       const angle = Math.atan2(dy, dx)
-      if (sector !== -1 && Math.abs(wrap(angle - sector * SECTOR)) < SECTOR / 2 + HYSTERESIS) {
+      if (!isTouch && sector !== -1 && Math.abs(wrap(angle - sector * SECTOR)) < SECTOR / 2 + HYSTERESIS) {
         return
       }
 
@@ -229,17 +236,54 @@ export function Mascot(props: MascotProps) {
       setDirection(CLOCKWISE[sector])
     }
 
+    // 1. Fine mouse pointer tracking (desktop)
     const onPointerMove = (event: PointerEvent) => {
-      pointer = { x: event.clientX, y: event.clientY }
-      aim()
+      if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
+        pointer = { x: event.clientX, y: event.clientY }
+        aimAtPoint(event.clientX, event.clientY, false)
+      }
+    }
+
+    // 2. Mobile Touch tracking: follows touch/drag, and STAYS looking at touched location after release
+    const onTouchStart = (event: TouchEvent) => {
+      const touch = event.touches[0]
+      if (touch) {
+        aimAtPoint(touch.clientX, touch.clientY, true)
+      }
+    }
+
+    const onTouchMove = (event: TouchEvent) => {
+      const touch = event.touches[0]
+      if (touch) {
+        aimAtPoint(touch.clientX, touch.clientY, true)
+      }
+    }
+
+    // Also support pointerdown / pointermove for touch pointers
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') {
+        aimAtPoint(event.clientX, event.clientY, true)
+      }
+    }
+
+    const onScroll = () => {
+      if (pointer) {
+        aimAtPoint(pointer.x, pointer.y, false)
+      }
     }
 
     window.addEventListener('pointermove', onPointerMove, { passive: true })
-    window.addEventListener('scroll', aim, { passive: true })
+    window.addEventListener('pointerdown', onPointerDown, { passive: true })
+    window.addEventListener('touchstart', onTouchStart, { passive: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
 
     return () => {
       window.removeEventListener('pointermove', onPointerMove)
-      window.removeEventListener('scroll', aim)
+      window.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('touchstart', onTouchStart)
+      window.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('scroll', onScroll)
     }
   }, [])
 

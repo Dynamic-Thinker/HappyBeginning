@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import PageHeader from '../components/PageHeader'
 import PageAtmosphere from '../components/PageAtmosphere'
 import AboutSection from '../sections/AboutSection'
+import GoogleReviewsSection from '../components/GoogleReviewsSection'
 
 export default function AboutPage() {
   useEffect(() => {
@@ -16,7 +17,7 @@ export default function AboutPage() {
   }, [])
 
   return (
-    <div className="relative min-h-screen pb-20 overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] hb-decor-stage">
+    <div className="relative min-h-screen pb-20 overflow-visible bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] hb-decor-stage">
       <PageAtmosphere variant="about" />
 
       <div className="relative z-10">
@@ -30,6 +31,9 @@ export default function AboutPage() {
         <div>
           <AboutSection hideHeader={true} />
         </div>
+
+        {/* Premium Google Customer Reviews Section */}
+        <GoogleReviewsSection />
       </div>
     </div>
   )

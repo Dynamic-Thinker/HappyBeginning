@@ -77,7 +77,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--color-bg);
   color: var(--color-text-body);
   font-family: var(--font-body);
@@ -229,6 +229,16 @@ h1, h2, h3, h4, h5 {
 
 .hb-product-float {
   animation: hb-float 6s ease-in-out infinite;
+}
+
+/* Skeleton Shimmer Animation */
+@keyframes hb-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  animation: hb-shimmer 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 /* Animations */

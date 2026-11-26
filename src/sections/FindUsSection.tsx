@@ -2,30 +2,10 @@
 import { MapPin, Clock, Phone, Navigation, Sparkles, MessageCircle, CreditCard, ShieldCheck, Wifi, Car, ExternalLink } from 'lucide-react'
 import { SHOP_INFO } from '../data/happyBeginningData'
 
-export default function FindUsSection({ hideHeader = false }: { hideHeader?: boolean }) {
+export default function FindUsSection() {
   return (
-    <section id="locations" className={`${hideHeader ? 'py-4 sm:py-6' : 'py-20'} relative scroll-mt-20`}>
+    <section id="locations" className="py-4 sm:py-6 relative scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Optional Header (Hidden on dedicated Find Us page to prevent duplicate headings) */}
-        {!hideHeader && (
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md border border-blue-200/60 dark:border-blue-900/40 text-[11px] font-bold tracking-wider uppercase text-[#015de4] dark:text-[#3b82f6] shadow-xs mb-3">
-              <Sparkles size={13} className="text-[#F59E0B]" />
-              <span>Visit Us in Chennai</span>
-            </div>
-            <h2
-              className="text-3xl sm:text-5xl font-black text-[#1E100D] dark:text-white tracking-tight"
-              style={{ fontFamily: 'var(--font-heading)' }}
-            >
-              Visit Happy Beginning in Mogappair East
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#3E2F2C] dark:text-slate-300 font-light leading-relaxed">
-              Happy Beginning is at Block 10, Pari Salai, Mogappair East, Chennai 600037, near the 7H bus depot and opposite A2B. We serve dessert lovers across Mogappair, Nolambur, Padi, and Anna Nagar.
-            </p>
-          </div>
-        )}
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           
           {/* Left Column: Store Details & Sleek Action Pills (5 Cols on Desktop) */}
@@ -47,7 +27,7 @@ export default function FindUsSection({ hideHeader = false }: { hideHeader?: boo
                     Open Daily • 2:00 PM – 11:00 PM
                   </span>
                 </div>
-                <span className="text-[11px] font-semibold text-[#604E4B] dark:text-slate-400 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/50 dark:border-amber-900/40 px-2.5 py-0.5 rounded-full">
+                <span className="hidden sm:inline-block text-[11px] font-semibold text-[#604E4B] dark:text-slate-400 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/50 dark:border-amber-900/40 px-2.5 py-0.5 rounded-full">
                   Fresh Batches Live
                 </span>
               </div>
@@ -81,7 +61,7 @@ export default function FindUsSection({ hideHeader = false }: { hideHeader?: boo
                   <span className="text-xs font-bold text-[#1E100D] dark:text-white">Store Hours</span>
                 </div>
                 <p className="text-xs text-[#3E2F2C] dark:text-slate-300 font-medium">
-                  Mon – Sun: <span className="font-bold text-[#015de4] dark:text-[#3b82f6]">2 PM – 11 PM</span>
+                  Every day: <span className="font-bold text-[#015de4] dark:text-[#3b82f6]">2 PM – 11 PM</span>
                 </p>
                 <p className="text-[11px] text-[#604E4B] dark:text-slate-400 mt-0.5">Dine-in counter &amp; Takeaway</p>
               </div>
@@ -109,7 +89,7 @@ export default function FindUsSection({ hideHeader = false }: { hideHeader?: boo
               <div className="text-[11px] font-bold uppercase tracking-wider text-[#604E4B] dark:text-slate-400 mb-2 px-1">
                 Store Amenities &amp; Services
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-semibold text-[#1E100D] dark:text-slate-200">
+              <div className="grid grid-cols-2 sm:grid-cols-2 gap-2 text-xs font-semibold text-[#1E100D] dark:text-slate-200">
                 <span className="flex items-center gap-1.5 bg-white/90 dark:bg-neutral-800/80 px-2.5 py-1.5 rounded-xl border border-blue-100/50 dark:border-neutral-700/60 shadow-2xs">
                   <Car size={13} className="text-[#015de4] dark:text-[#3b82f6] shrink-0" />
                   <span className="truncate">Parking</span>
@@ -123,16 +103,8 @@ export default function FindUsSection({ hideHeader = false }: { hideHeader?: boo
                   <span className="truncate">Hygiene 100%</span>
                 </span>
                 <span className="flex items-center gap-1.5 bg-white/90 dark:bg-neutral-800/80 px-2.5 py-1.5 rounded-xl border border-blue-100/50 dark:border-neutral-700/60 shadow-2xs">
-                  <CreditCard size={13} className="text-[#015de4] dark:text-[#3b82f6] shrink-0" />
-                  <span className="truncate">UPI &amp; Cards</span>
-                </span>
-                <span className="flex items-center gap-1.5 bg-white/90 dark:bg-neutral-800/80 px-2.5 py-1.5 rounded-xl border border-blue-100/50 dark:border-neutral-700/60 shadow-2xs">
                   <span className="text-xs">🥡</span>
                   <span className="truncate">Parcel-Safe</span>
-                </span>
-                <span className="flex items-center gap-1.5 bg-white/90 dark:bg-neutral-800/80 px-2.5 py-1.5 rounded-xl border border-blue-100/50 dark:border-neutral-700/60 shadow-2xs">
-                  <span className="text-xs">🌱</span>
-                  <span className="truncate">Eggless Opt.</span>
                 </span>
               </div>
             </div>
@@ -181,28 +153,10 @@ export default function FindUsSection({ hideHeader = false }: { hideHeader?: boo
                 referrerPolicy="strict-origin-when-cross-origin"
                 className="w-full h-full min-h-[320px] sm:min-h-[400px]"
               />
-
-              {/* Map Floating Route Badge */}
-              <div className="absolute top-3 left-3 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-lg border border-slate-100 dark:border-neutral-800 flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-xl bg-[#015de4] text-white flex items-center justify-center font-bold text-xs shadow-xs">
-                  HB
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-[#1E100D] dark:text-white">
-                    Happy Beginning Mogappair
-                  </div>
-                  <div className="text-[10px] text-[#604E4B] dark:text-slate-400">
-                    Opp. A2B • Pari Salai
-                  </div>
-                </div>
-              </div>
             </div>
 
             {/* Bottom Bar inside Map Column */}
-            <div className="p-3.5 sm:p-4 bg-slate-50/90 dark:bg-neutral-900/90 border-t border-slate-200/80 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-[#3E2F2C] dark:text-slate-300">
-              <div>
-                <span className="font-bold text-[#1E100D] dark:text-white">Takeaway Tip:</span> Ask for <span className="font-bold text-[#015de4] dark:text-[#3b82f6]">Parcel-Safe Chocolate</span> for the best taste on the go.
-              </div>
+            <div className="p-3.5 sm:p-4 bg-slate-50/90 dark:bg-neutral-900/90 border-t border-slate-200/80 dark:border-neutral-800 flex flex-col sm:flex-row items-end sm:items-center justify-end gap-2.5 text-xs text-[#3E2F2C] dark:text-slate-300">
               <a
                 href={SHOP_INFO.googleMapsUrl}
                 target="_blank"

@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Sparkles, X, ArrowRight } from 'lucide-react'
 import { BESTSELLER_ITEMS, MenuItem } from '../../data/happyBeginningData'
 import { Decoration } from '../DecorativeElements'
+import { clearMascotReaction } from '../Mascot'
+import { SkeletonImage } from '../Skeleton'
 
 interface BestsellerRevolvingSlide1Props {
   isActive?: boolean
@@ -64,6 +66,7 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
     const handleNativeWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
         e.preventDefault()
+        clearMascotReaction()
         // When scrolling left to right (deltaX > 0), the circle moves left to right (angle increases)
         const directDelta = e.deltaX * 0.002
         angleRef.current += directDelta
@@ -117,6 +120,7 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
   // Pointer / Touch Drag handlers for direct spin interaction
   const handlePointerDown = (e: React.PointerEvent) => {
     if (selectedItem) return
+    clearMascotReaction()
     isDraggingRef.current = true
     setIsDragging(true)
     dragDistanceRef.current = 0
@@ -412,15 +416,17 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
                     style={{ opacity: normalizedDepth }}
                   />
 
-                  {/* Transparent High-Res Product Image */}
+                  {/* Transparent High-Res Product Image with Skeleton Loader */}
                   <div className="relative w-36 h-36 sm:w-44 sm:h-44 lg:w-52 lg:h-52 flex items-center justify-center drop-shadow-[0_12px_24px_rgba(0,0,0,0.18)] group-hover:scale-108 transition-transform duration-300">
-                    <img
+                    <SkeletonImage
                       src={imageSrc}
                       alt={item.name}
                       draggable={false}
                       className="w-full h-full object-contain pointer-events-none"
+                      skeletonClassName="rounded-full"
+                      containerClassName="w-full h-full flex items-center justify-center"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = item.image
+                        ;(e.target as HTMLImageElement).src = item.image
                       }}
                     />
                   </div>
@@ -488,12 +494,14 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
                   </span>
                 </div>
 
-                {/* Large Centered Transparent Image */}
+                {/* Large Centered Transparent Image with Skeleton Loader */}
                 <div className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto flex items-center justify-center drop-shadow-[0_16px_28px_rgba(0,0,0,0.22)]">
-                  <img
+                  <SkeletonImage
                     src={selectedItem.transparent || selectedItem.image}
                     alt={selectedItem.name}
                     className="w-full h-full object-contain"
+                    skeletonClassName="rounded-3xl"
+                    containerClassName="w-full h-full flex items-center justify-center"
                   />
                 </div>
 

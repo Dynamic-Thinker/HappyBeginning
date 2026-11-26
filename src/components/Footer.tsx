@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
-import { Instagram, Phone, ArrowUp, ShoppingBag, Sparkles } from 'lucide-react'
+import { Instagram, Phone, ArrowUp, ShoppingBag, MapPin, MessageCircle } from 'lucide-react'
 import { SHOP_INFO } from '../data/happyBeginningData'
+import { handleOrderOnline } from '../utils/orderRedirect'
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -18,24 +19,20 @@ export default function Footer() {
         {/* Main Footer Content Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-8 sm:pb-10 border-b border-white/15">
           
-          {/* Col 1 & 2: Brand with Refined Frosted Glass Badge */}
+          {/* Col 1 & 2: Brand with Refined Frosted Glass Badge & Custom Footer Logo */}
           <div className="lg:col-span-2 space-y-4 flex flex-col items-center lg:items-start text-center lg:text-left">
-            <div className="inline-flex items-center gap-3.5 sm:gap-4 p-3 sm:p-3.5 rounded-2xl bg-white/12 dark:bg-white/8 backdrop-blur-md border border-white/20 shadow-[0_4px_20px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.2)] max-w-fit">
+            <div className="inline-flex items-center gap-3.5 sm:gap-4 p-2.5 sm:p-3 rounded-2xl bg-white/12 dark:bg-white/8 backdrop-blur-md border border-white/20 shadow-[0_4px_20px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.2)] max-w-fit">
               <img
-                src="/assets/logo/logo.svg"
+                src="/assets/logo_footer.svg"
                 alt="Happy Beginning Logo"
-                className="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow shrink-0"
+                className="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow shrink-0 rounded-full"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = '/logo.svg'
+                  (e.target as HTMLImageElement).src = '/assets/logo_footer.png'
                 }}
               />
-              <div className="flex flex-col justify-center items-center">
-                <img
-                  src="/assets/logo/brand_name.svg"
-                  alt="Happy Beginning"
-                  className="h-7.5 sm:h-8.5 w-auto object-contain drop-shadow-sm"
-                />
-                <span className="text-[10px] sm:text-[10.5px] font-bold tracking-wider text-blue-100/90 block mt-1 uppercase whitespace-nowrap text-center">
+              <div className="flex flex-col justify-center items-start text-left pr-2">
+                <img src="/assets/logo/brand_name.svg" alt="Happy Beginning" className="h-8 sm:h-9 w-auto object-contain brightness-0 invert drop-shadow" />
+                <span className="text-[10px] sm:text-[10.5px] font-bold tracking-wider text-blue-100/90 block mt-0.5 uppercase whitespace-nowrap">
                   {SHOP_INFO.tagline}
                 </span>
               </div>
@@ -58,23 +55,33 @@ export default function Footer() {
               </a>
 
               <a
+                href={SHOP_INFO.swiggyUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-[#F07D10] hover:text-white flex items-center justify-center transition-all duration-200"
+                aria-label="Swiggy"
+              >
+                <MapPin size={16} />
+              </a>
+
+              <a
                 href={SHOP_INFO.zomatoUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-[#E23744] hover:text-white flex items-center justify-center transition-all duration-200 font-bold text-xs"
                 aria-label="Zomato"
               >
-                Z
+                <ShoppingBag size={16} />
               </a>
 
               <a
-                href={SHOP_INFO.districtUrl}
+                href={SHOP_INFO.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-[#1C1C24] hover:text-white flex items-center justify-center transition-all duration-200"
-                aria-label="District"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-[#25D366] hover:text-white flex items-center justify-center transition-all duration-200"
+                aria-label="WhatsApp"
               >
-                <Sparkles size={16} className="text-amber-300" />
+                <MessageCircle size={16} />
               </a>
 
               <a
@@ -138,6 +145,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/about/" className="hover:text-white hover:underline transition-colors">
+                  About Us
+                </Link>
+              </li>
+              <li>
                 <Link to="/locations/mogappair-east/" className="hover:text-white hover:underline transition-colors">
                   Contact Us
                 </Link>
@@ -150,11 +162,6 @@ export default function Footer() {
               <li>
                 <Link to="/party-orders/" className="hover:text-white hover:underline transition-colors">
                   Party &amp; Bulk Orders
-                </Link>
-              </li>
-              <li>
-                <Link to="/about/" className="hover:text-white hover:underline transition-colors">
-                  About Our Founders
                 </Link>
               </li>
             </ul>
@@ -173,13 +180,14 @@ export default function Footer() {
                 Block 10, Pari Salai, Mogappair East,<br />(Near 7H depot, Opposite A2B),<br />Chennai - 600037.
               </p>
               <div className="pt-2">
-                <Link
-                  to="/order-online/"
+                <a
+                  href="/order-online/"
+                  onClick={handleOrderOnline}
                   className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white text-[#015de4] text-xs font-bold shadow-sm hover:bg-blue-50 active:scale-98 transition-all min-h-[44px]"
                 >
                   <ShoppingBag size={14} />
-                  <span>Order on Zomato / District</span>
-                </Link>
+                  <span>Order Online</span>
+                </a>
               </div>
             </div>
 

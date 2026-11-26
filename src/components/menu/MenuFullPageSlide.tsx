@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Sparkles } from 'lucide-react'
+import { SkeletonImage } from '../Skeleton'
 
 export interface SlideFloater {
   src: string
@@ -72,15 +73,16 @@ export default function MenuFullPageSlide({ slide, index }: MenuFullPageSlidePro
           }}
         />
 
-        {/* Hero Food Imagery */}
+        {/* Hero Food Imagery with Skeleton Loader */}
         <div className={`${imageSizeClasses} flex items-center justify-center drop-shadow-[0_22px_40px_rgba(36,20,17,0.20)] dark:drop-shadow-[0_24px_44px_rgba(0,0,0,0.55)] transition-transform duration-500 ease-out hover:scale-103`}>
-          <img
+          <SkeletonImage
             src={slide.image}
             alt={slide.title}
             draggable={false}
+            containerClassName="w-full h-full flex items-center justify-center"
             className="w-full h-full object-contain pointer-events-none"
             onError={(e) => {
-              (e.target as HTMLImageElement).src = '/assets/menu/bowl-cakes/signature_bowl_cake.png'
+              ;(e.target as HTMLImageElement).src = '/assets/menu/bowl-cakes/signature_bowl_cake.png'
             }}
           />
         </div>

@@ -36,8 +36,7 @@ export function HeroDecorations() {
   return (
     <>
       <Decoration name="blob-powder-blue" className="hb-hero-blob" style={{ left: '-8%', bottom: '-18%' }} />
-      <Decoration name="doodle-sprinkles" className="hb-hero-sprinkles hb-hide-mobile" />
-      <Decoration name="doodle-heart-blue" className="hb-hero-heart hb-hide-mobile" />
+      <Decoration name="doodle-heart-blue" className="hb-hero-heart hb-hide-mobile" style={{ right: '18%', top: '16%' }}/>
       <Decoration name="chocolate-chunk" className="hb-hero-chocolate hb-product-float hb-hide-mobile" style={{ right: '34%', top: '18%' }} />
     </>
   )

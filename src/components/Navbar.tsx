@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ShoppingBag, ChevronDown } from 'lucide-react'
+import { SHOP_INFO } from '../data/happyBeginningData'
+import { handleOrderOnline } from '../utils/orderRedirect'
 
 const MENU_CATEGORIES = [
   { label: 'Layered Bowl Cakes', href: '/menu/bowl-cakes/' },
@@ -232,24 +234,25 @@ export default function Navbar() {
                 </div>
 
                 <Link
-                  to="/locations/mogappair-east/"
+                  to="/about/"
                   className={`text-sm font-semibold transition-colors ${
                     location.pathname.startsWith('/locations')
                       ? 'text-[#015de4] dark:text-[#3b82f6] font-bold'
                       : 'text-[#241411] dark:text-slate-100 hover:text-[#015de4]'
                   }`}
                 >
-                  Find Us
+                  About Us
                 </Link>
               </nav>
 
-              <Link
-                to="/order-online/"
+              <a
+                href={SHOP_INFO.swiggyUrl}
+                onClick={handleOrderOnline}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#015de4] hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 active:scale-98 transition-all min-h-[44px]"
               >
                 <ShoppingBag size={14} />
                 <span>Order Online</span>
-              </Link>
+              </a>
             </div>
 
             {/* Mobile Hamburger Toggle */}
@@ -426,28 +429,31 @@ export default function Navbar() {
                   {/* 3. Find Us Item */}
                   <motion.div variants={mobileItemVariants}>
                     <Link
-                      to="/locations/mogappair-east/"
+                      to="/about/"
                       onClick={() => setMobileOpen(false)}
                       className={`min-h-[40px] flex items-center px-3 py-2 rounded-xl text-sm font-semibold transition-all ${
-                        location.pathname.startsWith('/locations')
+                        location.pathname.startsWith('/about')
                           ? 'bg-blue-50 dark:bg-neutral-800 text-[#015de4]'
                           : 'text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-neutral-800/60'
                       }`}
                     >
-                      Find Us
+                      About Us
                     </Link>
                   </motion.div>
 
                   {/* 4. Order Online Item */}
                   <motion.div variants={mobileItemVariants} className="pt-2">
-                    <Link
-                      to="/order-online/"
-                      onClick={() => setMobileOpen(false)}
+                    <a
+                      href={SHOP_INFO.swiggyUrl}
+                      onClick={(e) => {
+                        setMobileOpen(false)
+                        handleOrderOnline(e)
+                      }}
                       className="w-full min-h-[40px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#015de4] hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 transition-all"
                     >
                       <ShoppingBag size={14} />
                       <span>Order Online</span>
-                    </Link>
+                    </a>
                   </motion.div>
                 </motion.div>
               </div>

@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Sparkles, ShoppingBag, Eye } from 'lucide-react'
+import { X, Sparkles, ShoppingBag, MapPin, ChevronRight } from 'lucide-react'
 import { MenuItem, SHOP_INFO } from '../../data/happyBeginningData'
+import { SkeletonImage } from '../Skeleton'
 
 interface ProductGridProps {
   items: MenuItem[]
@@ -58,15 +59,16 @@ export default function ProductGridWithMobileModal({
             }}
             className="group rounded-2xl sm:rounded-3xl overflow-hidden bg-white/85 dark:bg-[#0c1630]/85 backdrop-blur-md border border-[#241411]/8 dark:border-white/10 shadow-[0_4px_20px_rgb(0,0,0,0.03)] sm:shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(1,93,228,0.12)] hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between cursor-pointer focus-visible:ring-2 focus-visible:ring-[#015de4] focus-visible:outline-none p-2.5 sm:p-0 select-none touch-manipulation"
           >
-            {/* Product Image */}
+            {/* Product Image with Skeleton Shimmer */}
             <div className="relative h-32 sm:h-64 w-full rounded-xl sm:rounded-none overflow-hidden bg-slate-50 dark:bg-neutral-800 shrink-0">
-              <img
+              <SkeletonImage
                 src={item.image}
                 alt={item.name}
                 loading="lazy"
+                containerClassName="w-full h-full"
                 className="w-full h-full object-cover group-hover:scale-106 transition-transform duration-500 ease-out"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = fallbackImage
+                  ;(e.target as HTMLImageElement).src = fallbackImage
                 }}
               />
 
@@ -75,11 +77,6 @@ export default function ProductGridWithMobileModal({
                   {item.badge}
                 </div>
               )}
-
-              {/* Mobile View Icon */}
-              <div className="sm:hidden absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 backdrop-blur-xs text-white flex items-center justify-center opacity-85">
-                <Eye size={12} />
-              </div>
 
               {/* Desktop Price Badge */}
               <div className="hidden sm:block absolute bottom-3 right-3 px-3.5 py-1.5 rounded-xl bg-slate-900/90 dark:bg-black/90 backdrop-blur-md text-white font-black text-sm shadow-md">
@@ -104,7 +101,7 @@ export default function ProductGridWithMobileModal({
                   {item.priceDisplay}
                 </span>
                 <span className="text-[10px] text-[#604E4B] dark:text-slate-400 font-semibold">
-                  Tap to view
+                  <ChevronRight size={13} className="opacity-80 shrink-0" />
                 </span>
               </div>
 
@@ -144,14 +141,15 @@ export default function ProductGridWithMobileModal({
                     <X size={18} />
                   </button>
 
-                  {/* Product Image */}
+                  {/* Product Image with Skeleton Shimmer */}
                   <div className="relative h-60 sm:h-64 w-full overflow-hidden bg-slate-50 dark:bg-neutral-800 shrink-0">
-                    <img
+                    <SkeletonImage
                       src={selectedItem.image}
                       alt={selectedItem.name}
+                      containerClassName="w-full h-full"
                       className="w-full h-full object-cover"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = fallbackImage
+                        ;(e.target as HTMLImageElement).src = fallbackImage
                       }}
                     />
 
@@ -197,22 +195,22 @@ export default function ProductGridWithMobileModal({
                     {/* Order Action Buttons */}
                     <div className="pt-2 flex items-center gap-2.5">
                       <a
+                        href={SHOP_INFO.swiggyUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex-1 py-3 px-4 min-h-[44px] rounded-2xl bg-[#F07D10] dark:bg-neutral-800 hover:bg-[#F39130] active:scale-97 text-white text-xs font-bold shadow-md border border-white/10 flex items-center justify-center gap-1.5 transition-all"
+                      >
+                        <MapPin size={15} />
+                        <span>Swiggy</span>
+                      </a>
+                      <a
                         href={SHOP_INFO.zomatoUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex-1 py-3 px-4 min-h-[44px] rounded-2xl bg-[#E23744] hover:bg-red-700 active:scale-97 text-white text-xs font-bold shadow-md flex items-center justify-center gap-1.5 transition-all"
+                        className="flex-1 py-3 px-4 min-h-[44px] rounded-2xl bg-red-700 hover:bg-[#E23744] active:scale-97 text-white text-xs font-bold shadow-md flex items-center justify-center gap-1.5 transition-all"
                       >
                         <ShoppingBag size={15} />
                         <span>Zomato</span>
-                      </a>
-                      <a
-                        href={SHOP_INFO.districtUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex-1 py-3 px-4 min-h-[44px] rounded-2xl bg-[#1C1C24] dark:bg-neutral-800 hover:bg-black active:scale-97 text-white text-xs font-bold shadow-md border border-white/10 flex items-center justify-center gap-1.5 transition-all"
-                      >
-                        <Sparkles size={15} className="text-amber-400" />
-                        <span>District</span>
                       </a>
                     </div>
                   </div>

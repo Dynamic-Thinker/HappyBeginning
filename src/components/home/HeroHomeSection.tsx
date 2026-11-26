@@ -1,9 +1,10 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, ShoppingBag } from 'lucide-react'
+import { ArrowRight, ShoppingBag, Sparkles } from 'lucide-react'
 import { HeroDecorations } from '../DecorativeElements'
 import { SHOP_INFO } from '../../data/happyBeginningData'
+import { Skeleton } from '../Skeleton'
 
 function useStoreStatus() {
   const calculateStatus = () => {
@@ -42,6 +43,7 @@ export default function HeroHomeSection() {
   const videoMobileRef = useRef<HTMLVideoElement>(null)
   const heroRef = useRef<HTMLDivElement>(null)
   const storeStatus = useStoreStatus()
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false)
 
   // Play video whenever Hero enters view
   useEffect(() => {
@@ -105,35 +107,90 @@ export default function HeroHomeSection() {
             {/* Ambient soft glow diffusion behind video edges and corners */}
             <div className="absolute w-[94%] max-w-[500px] xl:max-w-[960px] aspect-[1.02/1] rounded-[2.8rem] bg-gradient-to-tr from-amber-200/40 via-[#FFF8EE]/60 to-blue-200/35 dark:from-blue-900/30 dark:via-[#0c1630]/60 dark:to-pink-900/25 blur-3xl pointer-events-none" />
 
-            {/* Video container resized to match the red rectangle from user's screenshot (1.02:1 aspect ratio) */}
-            <div className="relative w-full max-w-[480px] xl:max-w-[930px] max-h-[calc(100svh-11rem)] aspect-[1.02/1] rounded-[2.5rem] lg:rounded-[2.8rem] overflow-hidden flex items-center justify-center shadow-[0_24px_56px_rgba(1,93,228,0.14),0_12px_24px_rgba(0,0,0,0.06)]">
-              <video
-                ref={videoDesktopRef}
-                src="/assets/hero/dessert_commercial.mp4"
-                autoPlay
-                playsInline
-                muted
-                className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+            {/* Video container with sprinkle at top-left corner (outside the video) */}
+            <div className="relative w-full max-w-[480px] xl:max-w-[930px] max-h-[calc(100svh-11rem)] aspect-[1.02/1]">
+              
+              {/* Sprinkle placed at video's top-left corner, outside the video */}
+              <img
+                src="/assets/hb/doodle-sprinkles.svg"
+                alt=""
+                aria-hidden="true"
+                className="absolute -top-6 -left-6 sm:-top-7 sm:-left-7 w-12 h-12 sm:w-14 sm:h-14 z-30 pointer-events-none drop-shadow-md -rotate-60 select-none"
               />
 
-              {/* Edge and corner color diffusion overlay: seamlessly blends video periphery into website background color 
-              <div
-                className="pointer-events-none absolute inset-0 rounded-[2.5rem] lg:rounded-[2.8rem] dark:hidden"
-                style={{
-                  boxShadow: 'inset 0 0 34px 18px #FFFDF9, inset 0 0 18px 10px rgba(255,253,249,0.85)',
-                }}
-              />
-              <div
-                className="pointer-events-none absolute inset-0 rounded-[2.5rem] lg:rounded-[2.8rem] hidden dark:block"
-                style={{
-                  boxShadow: 'inset 0 0 34px 18px #070d1e, inset 0 0 18px 10px rgba(7,13,30,0.85)',
-                }}
-              />*/}
+              <div className="relative w-full h-full rounded-[2.5rem] lg:rounded-[2.8rem] overflow-hidden flex items-center justify-center shadow-[0_24px_56px_rgba(1,93,228,0.14),0_12px_24px_rgba(0,0,0,0.06)] bg-slate-200/80 dark:bg-slate-800/80">
+                {!isVideoLoaded && (
+                  <Skeleton className="absolute inset-0 w-full h-full rounded-[2.5rem] lg:rounded-[2.8rem] z-10" />
+                )}
+                <video
+                  ref={videoDesktopRef}
+                  src="/assets/hero/dessert_commercial.mp4"
+                  autoPlay
+                  playsInline
+                  muted
+                  onLoadedData={() => setIsVideoLoaded(true)}
+                  className={`w-full h-full object-cover transition-all duration-700 hover:scale-[1.02] ${
+                    isVideoLoaded ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              </div>
             </div>
           </div>
+          <motion.div
+            initial={{ scale: 0, rotate: -15, opacity: 0 }}
+            animate={{
+              scale: [1, 1.15, 1],
+              rotate:[15, 25, 15],
+              opacity: [0.85, 1, 0.85],
+            }}
+            transition={{
+              scale: { duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: 0.6 },
+              rotate: { duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: 0.6 },
+              opacity: { duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: 0.6 },
+            }}
+            className="absolute top-115 -right-3 sm:-right-12 pointer-events-none select-none z-10"
+          >
+            <Sparkles
+              className="w-7 h-7 sm:w-9 sm:h-9 text-amber-400 fill-none drop-shadow-[0_0_8px_rgba(251,191,36,0.65)]"
+            />
+          </motion.div>
 
           {/* Right Visual Region: Hero content positioned centrally within the right region */}
-          <div className="space-y-4 lg:space-y-3.5 xl:space-y-4.5 text-center lg:text-left py-2 flex flex-col justify-center lg:items-start items-center">
+          <div className="relative space-y-4 lg:space-y-3.5 xl:space-y-4.5 text-center lg:text-left py-2 flex flex-col justify-center lg:items-start items-center">
+            
+            {/* Decorative Sparkles in Right Division (different size, position, and orientation) */}
+            {/* 1. Medium Pink Sparkle - Upper Right Corner */}
+            <motion.img
+              initial={{ scale: 0, rotate: 10 }}
+              animate={{ scale: 1, rotate: -18 }}
+              transition={{ duration: 0.6, delay: 0.35 }}
+              src="/assets/hb/doodle-sparkle-pink.svg"
+              alt=""
+              aria-hidden="true"
+              className="absolute top-15 -right-3 sm:-right-8 w-7 h-7 sm:w-9 sm:h-9 pointer-events-none select-none z-10 drop-shadow-sm opacity-95"
+            />
+
+            {/* 2. Medium-Small Blue Sparkle - Middle Right near features */}
+            <motion.img
+              initial={{ scale: 0, rotate: 20 }}
+              animate={{ scale: 1, rotate: -30 }}
+              transition={{ duration: 0.6, delay: 0.45 }}
+              src="/assets/hb/cupcake-line-art.svg"
+              alt=""
+              aria-hidden="true"
+              className="absolute top-1/2 -right-3 sm:right-4 w-6 h-6 sm:w-7 sm:h-7 pointer-events-none select-none z-10 drop-shadow-xs opacity-85"
+            />
+
+            {/* 3. Small Pink Sparkle - Bottom Right near buttons */}
+            <motion.img
+              initial={{ scale: 0, rotate: -15 }}
+              animate={{ scale: 1, rotate: 25 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              src="/assets/hb/doodle-sparkle-pink.svg"
+              alt=""
+              aria-hidden="true"
+              className="absolute -bottom-4 right-3 sm:right-2 w-5.5 h-5.5 sm:w-6.5 sm:h-6.5 pointer-events-none select-none z-10 opacity-75"
+            />
             
             {/* Live Status Pill with Dynamic IST Real-Time Status */}
             <motion.div
