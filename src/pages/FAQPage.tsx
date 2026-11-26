@@ -23,7 +23,7 @@ export default function FAQPage() {
         <PageHeader
           badge="Direct Answers"
           title="Frequently Asked Questions"
-          subtitle="Answers about our bowl cakes, Choco Laban, waffles, opening hours, takeaway, allergens and party orders."
+          subtitle="Quick answers on our menu, timings, takeaway, and bulk orders."
           breadcrumbs={[{ label: 'FAQs' }]}
         />
 

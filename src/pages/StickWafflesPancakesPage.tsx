@@ -17,13 +17,26 @@ export default function StickWafflesPancakesPage() {
         'Stick waffles from ₹49 and mini pancakes from ₹99 at Happy Beginning, Mogappair East, Chennai. Easy to share and easy to carry.'
       )
     }
+    const pageUrl = window.location.href
+    if(pageUrl.includes('#stick-waffles')) {
+      const stickWafflesSection = document.getElementById('stick-waffles')
+      if (stickWafflesSection) {
+        stickWafflesSection.scrollIntoView({ behavior: 'smooth' })
+      }
+    }
+    if(pageUrl.includes('#mini-pancakes')) {
+      const miniPancakesSection = document.getElementById('mini-pancakes')
+      if (miniPancakesSection) {
+        miniPancakesSection.scrollIntoView({ behavior: 'smooth' })
+      }
+    }
   }, [])
 
   return (
     <div className="relative min-h-screen pb-24 overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] hb-decor-stage">
       <PageAtmosphere variant="product" />
 
-      <div className="relative z-10">
+      <div className="relative z-10" id ="stick-waffles">
         <PageHeader
           badge="Street-Style & Shareable"
           title="Stick Waffles & Mini Pancakes"
@@ -56,6 +69,12 @@ export default function StickWafflesPancakesPage() {
               fallbackImage="/assets/menu/pastry/stick_waffle.png"
             />
           </div>
+
+          <br id="mini-pancakes" />
+          <br />
+          <hr className="border-[#E9DCD6] dark:border-[#1A1F2B]" />
+          <br />
+          <br />
 
           {/* Section 2: Mini Pancakes */}
           <div>

@@ -14,27 +14,28 @@ export default function Footer() {
     >
       <div className="absolute top-0 left-0 right-0 h-1 bg-white/20" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/15">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 sm:pb-12">
+        {/* Main Footer Content Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-8 sm:pb-10 border-b border-white/15">
           
-          {/* Col 1 & 2: Brand with Frosted Glass Badge */}
-          <div className="lg:col-span-2 space-y-4">
-            <div className="inline-flex items-center gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-white/10 dark:bg-white/5 backdrop-blur-md border border-white/20 shadow-lg max-w-fit">
+          {/* Col 1 & 2: Brand with Refined Frosted Glass Badge */}
+          <div className="lg:col-span-2 space-y-4 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <div className="inline-flex items-center gap-3.5 sm:gap-4 p-3 sm:p-3.5 rounded-2xl bg-white/12 dark:bg-white/8 backdrop-blur-md border border-white/20 shadow-[0_4px_20px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.2)] max-w-fit">
               <img
                 src="/assets/logo/logo.svg"
                 alt="Happy Beginning Logo"
-                className="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-md shrink-0"
+                className="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow shrink-0"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/logo.svg'
                 }}
               />
-              <div className="flex flex-col justify-center">
+              <div className="flex flex-col justify-center items-center">
                 <img
                   src="/assets/logo/brand_name.svg"
                   alt="Happy Beginning"
-                  className="h-8 sm:h-9 w-auto object-contain brightness-0 invert drop-shadow"
+                  className="h-7.5 sm:h-8.5 w-auto object-contain drop-shadow-sm"
                 />
-                <span className="text-xs uppercase tracking-widest text-blue-100 font-semibold block mt-1">
+                <span className="text-[10px] sm:text-[10.5px] font-bold tracking-wider text-blue-100/90 block mt-1 uppercase whitespace-nowrap text-center">
                   {SHOP_INFO.tagline}
                 </span>
               </div>
@@ -44,7 +45,8 @@ export default function Footer() {
               Chennai’s destination for layered bowl cakes, viral Choco Laban, decadent brownie cups, and chocolate-loaded waffles. Crafted with love and dedication in Mogappair East.
             </p>
 
-            <div className="flex items-center gap-3 pt-2">
+            {/* Social media icons: Centered on mobile, Left-aligned on desktop */}
+            <div className="flex items-center justify-center lg:justify-start gap-3 pt-1">
               <a
                 href={SHOP_INFO.instagramUrl}
                 target="_blank"
@@ -86,19 +88,14 @@ export default function Footer() {
           </div>
 
           {/* Col 3: Menu Pages */}
-          <div>
+          <div className="text-left">
             <h3 className="text-sm font-bold uppercase tracking-wider text-blue-200 mb-4">
               Menu Pages
             </h3>
             <ul className="space-y-2.5 text-sm text-white/85">
               <li>
                 <Link to="/menu/" className="hover:text-white hover:underline transition-colors">
-                  All Menu Index
-                </Link>
-              </li>
-              <li>
-                <Link to="/menu/bowl-cakes/" className="hover:text-white hover:underline transition-colors">
-                  Bowl Cakes (11 flavours)
+                  All Categories
                 </Link>
               </li>
               <li>
@@ -107,13 +104,13 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/menu/truffle-delight-brownie-cups/" className="hover:text-white hover:underline transition-colors">
-                  Truffle Brownie Cups
+                <Link to="/menu/bowl-cakes/" className="hover:text-white hover:underline transition-colors">
+                  Layered Bowl Cakes
                 </Link>
               </li>
               <li>
-                <Link to="/menu/waffles/" className="hover:text-white hover:underline transition-colors">
-                  14 Waffle Flavours
+                <Link to="/menu/truffle-delight-brownie-cups/" className="hover:text-white hover:underline transition-colors">
+                  Truffle Brownie Cups
                 </Link>
               </li>
               <li>
@@ -121,33 +118,33 @@ export default function Footer() {
                   Stick Waffles &amp; Pancakes
                 </Link>
               </li>
+              <li>
+                <Link to="/menu/waffles/" className="hover:text-white hover:underline transition-colors">
+                  Chocolate Loaded Waffles
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Col 4: Quick Links */}
-          <div>
+          <div className="text-left">
             <h4 className="text-sm font-bold uppercase tracking-wider text-blue-200 mb-4">
               Quick Links
             </h4>
             <ul className="space-y-2.5 text-sm text-white/85">
               <li>
-                <Link to="/about/" className="hover:text-white hover:underline transition-colors">
-                  About Our Founders
+                <Link to="/faq/" className="hover:text-white hover:underline transition-colors">
+                  FAQs
                 </Link>
               </li>
               <li>
                 <Link to="/locations/mogappair-east/" className="hover:text-white hover:underline transition-colors">
-                  Find Us (Map &amp; Hours)
+                  Contact Us
                 </Link>
               </li>
               <li>
                 <Link to="/order-online/" className="hover:text-white hover:underline transition-colors">
-                  Order Online Delivery
-                </Link>
-              </li>
-              <li>
-                <Link to="/faq/" className="hover:text-white hover:underline transition-colors">
-                  FAQs &amp; Takeaway Info
+                  Order Online
                 </Link>
               </li>
               <li>
@@ -155,57 +152,63 @@ export default function Footer() {
                   Party &amp; Bulk Orders
                 </Link>
               </li>
+              <li>
+                <Link to="/about/" className="hover:text-white hover:underline transition-colors">
+                  About Our Founders
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Col 5: Location & Timings */}
-          <div className="space-y-3">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-blue-200 mb-4">
-              Store Hours
-            </h4>
-            <p className="text-sm text-white/90 font-medium">
-              Daily: <span className="font-bold text-white">2:00 PM – 11:00 PM</span>
-            </p>
-            <p className="text-xs text-white/75 leading-relaxed pt-1">
-              Block 10, Pari Salai, Mogappair East, Chennai 600037
-            </p>
-            <p className="text-xs text-blue-200 font-medium">
-              Near 7H depot, opposite A2B
-            </p>
-            <div className="pt-2">
-              <Link
-                to="/order-online/"
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white text-[#015de4] text-xs font-bold shadow-sm hover:bg-blue-50 active:scale-98 transition-all min-h-[44px]"
+          {/* Col 5: Location, Timings & Back to Top Button */}
+          <div className="space-y-3 flex flex-col justify-between text-left">
+            <div className="space-y-3">
+              <h4 className="text-sm font-bold uppercase tracking-wider text-blue-200 mb-4">
+                Store Hours
+              </h4>
+              <p className="text-sm text-white/90 font-medium">
+                Daily: <span className="font-bold text-white">2:00 PM – 11:00 PM</span>
+              </p>
+              <p className="text-xs text-white/75 leading-relaxed pt-1">
+                Block 10, Pari Salai, Mogappair East,<br />(Near 7H depot, Opposite A2B),<br />Chennai - 600037.
+              </p>
+              <div className="pt-2">
+                <Link
+                  to="/order-online/"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white text-[#015de4] text-xs font-bold shadow-sm hover:bg-blue-50 active:scale-98 transition-all min-h-[44px]"
+                >
+                  <ShoppingBag size={14} />
+                  <span>Order on Zomato / District</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Back to Top Button ABOVE Horizontal Divider:
+                - Desktop: Right-aligned directly beneath the Store Hours column
+                - Mobile: Centered beneath the Order Online button */}
+            <div className="pt-4 flex justify-center lg:justify-end">
+              <button
+                type="button"
+                onClick={scrollToTop}
+                className="min-h-[44px] px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white/95 hover:text-white flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold backdrop-blur-sm border border-white/15 transition-all cursor-pointer active:scale-95 shadow-sm"
               >
-                <ShoppingBag size={14} />
-                <span>Order on Zomato / District</span>
-              </Link>
+                <span>Back to top</span>
+                <ArrowUp size={14} />
+              </button>
             </div>
           </div>
 
         </div>
 
-        {/* Bottom Bar: Copyright, Developer Credits & Centered Back-to-Top */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-5 relative">
-          {/* 1. Left on desktop, Top on mobile: Copyright */}
-          <p className="order-1 text-sm sm:text-base font-semibold text-white/90 text-center md:text-left">
+        {/* Bottom Bar below divider */}
+        <div className="pt-6 sm:pt-8 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 text-xs">
+          {/* Copyright Text: Aligned left on desktop, Centered on mobile */}
+          <p className="text-sm sm:text-base font-semibold text-white/90 text-center md:text-left">
             © {new Date().getFullYear()} Happy Beginning. All Rights Reserved
           </p>
 
-          {/* 2. Horizontal Center on desktop, Bottom on mobile: Back to top */}
-          <div className="order-3 md:order-2 md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center justify-center">
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="min-h-[44px] px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white/95 hover:text-white flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold backdrop-blur-sm border border-white/15 transition-all cursor-pointer active:scale-95 shadow-sm"
-            >
-              <span>Back to top</span>
-              <ArrowUp size={14} />
-            </button>
-          </div>
-
-          {/* 3. Right on desktop (with mascot clearance), Middle on mobile (above Back to top): Developer Credits */}
-          <div className="order-2 md:order-3 text-center md:text-right md:mr-36 lg:mr-44">
+          {/* Developer Credit: Aligned right on desktop (with mascot clearance), Underneath & Centered on mobile */}
+          <div className="text-center md:text-right">
             <a
               href="https://www.ausdauergroups.in/"
               target="_blank"

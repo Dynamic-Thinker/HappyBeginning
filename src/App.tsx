@@ -56,6 +56,7 @@ export default function App() {
                 <Route path="/menu/stick-waffles-mini-pancakes" element={<StickWafflesPancakesPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/locations/mogappair-east" element={<FindUsPage />} />
+                <Route path="/locations/mogappair-east/" element={<FindUsPage />} />
                 <Route path="/order-online" element={<OrderOnlinePage />} />
                 <Route path="/faq" element={<FAQPage />} />
                 <Route path="/party-orders" element={<PartyOrdersPage />} />

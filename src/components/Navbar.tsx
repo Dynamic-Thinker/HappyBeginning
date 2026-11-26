@@ -312,7 +312,11 @@ export default function Navbar() {
                     className="w-6 h-6 object-contain"
                   />
                   <span className="text-xs font-bold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
-                    Navigation
+                    <img
+                    src="/assets/logo/brand_name.svg"
+                    alt="Happy Beginning"
+                    className="h-7.5 sm:h-8.5 md:h-9 w-auto object-contain transition-transform group-hover:scale-102 dark:brightness-[2.2] dark:saturate-[1.25] dark:drop-shadow-[0_0_10px_rgba(59,130,246,0.35)]"
+                    />
                   </span>
                 </div>
                 <button
@@ -449,8 +453,8 @@ export default function Navbar() {
               </div>
 
               {/* Subtle Bottom Accent */}
-              <div className="px-4 py-3 border-t border-slate-200/40 dark:border-neutral-800/50 text-[10px] text-slate-400 dark:text-slate-600 text-center font-medium">
-                Happy Beginning
+              <div className="px-4 py-12 border-t border-slate-200/40 dark:border-neutral-800/50 text-[10px] text-slate-400 dark:text-slate-600 text-center font-medium">
+                Unit of ARH Solutions Pvt Ltd
               </div>
             </motion.div>
           </div>

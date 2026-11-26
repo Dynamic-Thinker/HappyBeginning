@@ -631,7 +631,7 @@ export const FAQ_LIST: FAQItem[] = [
   },
   {
     question: 'Is parking available at Happy Beginning Mogappair East?',
-    answer: 'Yes! Convenient and hassle-free parking spaces for both two-wheelers and cars are readily available directly in front of and alongside our shop on Pari Salai, Mogappair East.',
+    answer: 'Yes! Convenient and hassle-free parking spaces are readily available directly in front of and alongside our shop on Pari Salai, Mogappair East.',
   },
   {
     question: 'Is free Wi-Fi available at the dessert shop?',
@@ -639,6 +639,6 @@ export const FAQ_LIST: FAQItem[] = [
   },
   {
     question: 'Does Happy Beginning have eggless and egg-based dessert options?',
-    answer: 'Yes, we cater to all preferences! We offer a wide variety of 100% vegetarian / eggless bowl cakes, waffles, and brownie cups, prepared with strict ingredient separation. We also serve select traditional egg-based cake recipes. Every menu item clearly indicates its preparation, and our staff is always happy to guide you.',
+    answer: 'Yes, we cater to all preferences! We offer a wide variety of vegetarian / eggless bowl cakes, waffles, and brownie cups, prepared with strict ingredient separation. We also serve select traditional egg-based cake recipes. Every menu item clearly indicates its preparation, and our staff is always happy to guide you.',
   },
 ]

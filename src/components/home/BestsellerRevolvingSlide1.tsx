@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Sparkles, X, ArrowRight } from 'lucide-react'
 import { BESTSELLER_ITEMS, MenuItem } from '../../data/happyBeginningData'
-import { BestSellersDecorations } from '../DecorativeElements'
+import { Decoration } from '../DecorativeElements'
 
 interface BestsellerRevolvingSlide1Props {
   isActive?: boolean
@@ -32,13 +32,18 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
   }, [])
 
   const angleRef = useRef(0)
-  const velocityRef = useRef(0.0035) // Slow cruising speed
+  const velocityRef = useRef(0.0028) // Cruising speed
   const isDraggingRef = useRef(false)
+  const lastAngleRef = useRef(0)
   const lastPointerXRef = useRef(0)
+  const lastPointerYRef = useRef(0)
   const lastTimeRef = useRef(0)
+  const dragDistanceRef = useRef(0)
+  const hasDraggedRef = useRef(false)
   const requestRef = useRef<number | null>(null)
   const isPausedRef = useRef(false)
   const sectionRef = useRef<HTMLElement>(null)
+  const carouselRef = useRef<HTMLDivElement>(null)
   const isInViewRef = useRef(true)
 
   useEffect(() => {
@@ -51,22 +56,49 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
     return () => observer.disconnect()
   }, [])
 
+  // Prevent horizontal trackpad navigation on desktop & map intensity of scroll
+  useEffect(() => {
+    const node = sectionRef.current
+    if (!node) return
+
+    const handleNativeWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
+        e.preventDefault()
+        // When scrolling left to right (deltaX > 0), the circle moves left to right (angle increases)
+        const directDelta = e.deltaX * 0.002
+        angleRef.current += directDelta
+        setRotation(angleRef.current)
+
+        // Map intensity of scroll to rotational velocity (large scroll = strong, lasting momentum)
+        const intensity = Math.sign(e.deltaX) * Math.min(Math.abs(e.deltaX) * 0.00045, 0.035)
+        velocityRef.current += intensity
+        velocityRef.current = Math.max(Math.min(velocityRef.current, 0.075), -0.075)
+      }
+    }
+
+    node.addEventListener('wheel', handleNativeWheel, { passive: false })
+    return () => node.removeEventListener('wheel', handleNativeWheel)
+  }, [])
+
   // Pause when modal is open or slide is not active
   useEffect(() => {
     isPausedRef.current = selectedItem !== null || !isActive
   }, [selectedItem, isActive])
 
-  // Continuous physics animation loop (Apple-style inertia + slow cruising rotation)
+  // Continuous physics animation loop with long, smooth momentum glide
   const animate = useCallback(() => {
     if (isInViewRef.current && !isPausedRef.current && !isDraggingRef.current) {
       angleRef.current += velocityRef.current
 
-      // Natural gradual deceleration back to cruising speed (human spinning wheel)
-      const cruiseSpeed = 0.0032
-      if (Math.abs(velocityRef.current) > cruiseSpeed) {
-        velocityRef.current = velocityRef.current * 0.948 + (Math.sign(velocityRef.current) * cruiseSpeed) * 0.052
+      const baseCruise = 0.0028
+      // Maintain the spin direction when cruising
+      const targetCruise = (Math.sign(velocityRef.current) || 1) * baseCruise
+
+      // Smooth gradual decay: 0.985 friction factor ensures spin continues and speed gradually decreases over several seconds
+      if (Math.abs(velocityRef.current) > baseCruise) {
+        velocityRef.current = velocityRef.current * 0.985 + targetCruise * 0.015
       } else {
-        velocityRef.current = cruiseSpeed
+        velocityRef.current = targetCruise
       }
 
       setRotation(angleRef.current)
@@ -87,28 +119,69 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
     if (selectedItem) return
     isDraggingRef.current = true
     setIsDragging(true)
+    dragDistanceRef.current = 0
+    hasDraggedRef.current = false
     lastPointerXRef.current = e.clientX
+    lastPointerYRef.current = e.clientY
     lastTimeRef.current = performance.now()
     velocityRef.current = 0
-    ;(e.target as HTMLElement).setPointerCapture?.(e.pointerId)
+
+    // Measure pointer angle relative to center of the turntable
+    const rect = carouselRef.current?.getBoundingClientRect()
+    const centerX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2
+    const centerY = rect ? rect.top + rect.height / 2 : window.innerHeight / 2
+    lastAngleRef.current = Math.atan2(e.clientY - centerY, e.clientX - centerX)
+
+    try {
+      ;(e.target as HTMLElement).setPointerCapture?.(e.pointerId)
+    } catch {
+      // Ignore
+    }
   }
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!isDraggingRef.current) return
     const now = performance.now()
     const deltaX = e.clientX - lastPointerXRef.current
+    const deltaY = e.clientY - lastPointerYRef.current
     const dt = Math.max(now - lastTimeRef.current, 1)
 
-    // Sensitivity factor
-    const angleDelta = deltaX * 0.0055
+    dragDistanceRef.current += Math.hypot(deltaX, deltaY)
+    if (dragDistanceRef.current > 5) {
+      hasDraggedRef.current = true
+    }
+
+    const rect = carouselRef.current?.getBoundingClientRect()
+    const centerX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2
+    const centerY = rect ? rect.top + rect.height / 2 : window.innerHeight / 2
+
+    // Calculate angular displacement around the turntable center (polar coordinates)
+    const currentAngle = Math.atan2(e.clientY - centerY, e.clientX - centerX)
+    let dTheta = currentAngle - lastAngleRef.current
+    if (dTheta > Math.PI) dTheta -= 2 * Math.PI
+    if (dTheta < -Math.PI) dTheta += 2 * Math.PI
+
+    const distFromCenter = Math.hypot(e.clientX - centerX, e.clientY - centerY)
+    let angleDelta: number
+
+    if (distFromCenter > 25) {
+      // 1:1 tangential rotation matching hand circular motion across entire 360 degrees
+      angleDelta = -dTheta
+    } else {
+      // Near-center fallback to horizontal delta
+      angleDelta = deltaX * 0.0055
+    }
+
     angleRef.current += angleDelta
     setRotation(angleRef.current)
 
-    // Calculate instantaneous velocity for inertia on release
+    // Calculate instantaneous velocity for sustained inertia on release
     const instantV = angleDelta / (dt / 16.67)
-    velocityRef.current = instantV * 0.65
+    velocityRef.current = instantV * 0.8
 
+    lastAngleRef.current = currentAngle
     lastPointerXRef.current = e.clientX
+    lastPointerYRef.current = e.clientY
     lastTimeRef.current = now
   }
 
@@ -122,8 +195,13 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
       // Ignore
     }
 
-    // Clamp maximum release velocity so it doesn't spin uncontrollably
-    velocityRef.current = Math.max(Math.min(velocityRef.current, 0.065), -0.065)
+    // Clamp maximum release velocity
+    velocityRef.current = Math.max(Math.min(velocityRef.current, 0.075), -0.075)
+
+    // Clear hasDragged flag after a short delay so click event doesn't trigger modal popup
+    setTimeout(() => {
+      hasDraggedRef.current = false
+    }, 80)
   }
 
   const numItems = BESTSELLER_ITEMS.length
@@ -141,10 +219,66 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
   })
 
   return (
-    <section ref={sectionRef} id="bestsellers" className="relative min-h-[92vh] py-16 sm:py-24 w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] select-none hb-decor-stage">
-      
-      {/* Decorative Assets from AGENT-INSTRUCTIONS.md */}
-      <BestSellersDecorations />
+    <section
+      ref={sectionRef}
+      id="bestsellers"
+      className="relative min-h-[92vh] py-16 sm:py-24 w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0d1733] select-none hb-decor-stage"
+      style={{ touchAction: 'pan-y' }}
+    >
+      {/* Decorative SVG Accents from /hb */}
+      {/* Desktop: Complementary accents on left and right edges */}
+      <Decoration
+        name="cupcake-line-art"
+        className="hb-decor pointer-events-none hidden lg:block opacity-65 dark:opacity-35"
+        style={{ left: '3%', top: '32%', width: '135px', transform: 'rotate(-10deg)' }}
+      />
+      <Decoration
+        name="chocolate-chunk"
+        className="hb-decor pointer-events-none hidden lg:block opacity-75 dark:opacity-45"
+        style={{ left: '6%', bottom: '20%', width: '64px', transform: 'rotate(18deg)' }}
+      />
+      <Decoration
+        name="doodle-heart-pink"
+        className="hb-decor pointer-events-none hidden lg:block opacity-70 dark:opacity-45"
+        style={{ right: '4%', top: '26%', width: '72px', transform: 'rotate(12deg)' }}
+      />
+      <Decoration
+        name="doodle-sparkle"
+        className="hb-decor pointer-events-none hidden lg:block opacity-75 dark:opacity-50"
+        style={{ right: '7%', bottom: '24%', width: '58px', transform: 'rotate(-8deg)' }}
+      />
+
+      {/* Mobile: Accents placed gracefully in top and bottom spaces according to mobile size */}
+      <Decoration
+        name="cupcake-line-art"
+        className="hb-decor pointer-events-none block lg:hidden opacity-55 dark:opacity-35"
+        style={{ left: '4%', top: '2%', width: '56px', transform: 'rotate(-10deg)' }}
+      />
+      <Decoration
+        name="doodle-sparkle"
+        className="hb-decor pointer-events-none block lg:hidden opacity-65"
+        style={{ right: '8%', top: '2.5%', width: '32px' }}
+      />
+      <Decoration
+        name="doodle-heart-pink"
+        className="hb-decor pointer-events-none block lg:hidden opacity-60"
+        style={{ right: '22%', top: '5%', width: '38px', transform: 'rotate(12deg)' }}
+      />
+      <Decoration
+        name="chocolate-chunk"
+        className="hb-decor pointer-events-none block lg:hidden opacity-65"
+        style={{ left: '6%', bottom: '3%', width: '46px', transform: 'rotate(20deg)' }}
+      />
+      <Decoration
+        name="doodle-sparkle"
+        className="hb-decor pointer-events-none block lg:hidden opacity-60"
+        style={{ left: '26%', bottom: '2%', width: '28px' }}
+      />
+      <Decoration
+        name="doodle-heart-pink"
+        className="hb-decor pointer-events-none block lg:hidden opacity-60"
+        style={{ right: '6%', bottom: '3.5%', width: '38px', transform: 'rotate(-8deg)' }}
+      />
 
       {/* Milky Way Galaxy Atmosphere & Sparkles */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -176,7 +310,7 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
         </div>
       </div>
 
-      {/* Top Section Header (Moved to top of spinner) */}
+      {/* Top Section Header */}
       <div className="relative z-20 pt-4 sm:pt-6 pb-2 px-4 text-center shrink-0">
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md border border-blue-200/60 dark:border-blue-900/40 text-[11px] font-bold uppercase tracking-wider text-[#015de4] dark:text-[#3b82f6] shadow-xs mb-2">
           <Sparkles size={13} className="text-[#F59E0B]" />
@@ -192,13 +326,14 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
 
       {/* Middle Interactive Revolving Galaxy Carousel */}
       <div
+        ref={carouselRef}
         className="relative z-10 flex-1 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y mt-4 sm:mt-8 mb-2"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
-        {/* 3D Platform Pedestal Ring - Centered in middle of both X and Y axes */}
+        {/* 3D Platform Pedestal Ring */}
         <div
           className="absolute w-[320px] sm:w-[480px] lg:w-[620px] h-[180px] sm:h-[240px] lg:h-[300px] rounded-[100%] border-4 border-white/70 dark:border-white/10 bg-white/35 dark:bg-white/5 backdrop-blur-md shadow-[0_24px_50px_rgba(1,93,228,0.12)] pointer-events-none"
           style={{
@@ -207,33 +342,42 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
             transform: 'translate(-50%, -50%) rotateX(-12deg)',
           }}
         >
-          {/* Inner Groove Ring */}
           <div className="absolute inset-4 rounded-[100%] border border-blue-200/40 dark:border-blue-900/40" />
         </div>
 
-        {/* 7 Orbiting Dessert Items - Centered exactly on the base plate */}
+        {/* Center Turntable Anchor for Chef Mascot Flight & Docking */}
+        <div
+          id="bestseller-turntable-center"
+          className="absolute pointer-events-none w-4 h-4 rounded-full z-[50]"
+          style={{
+            left: '50%',
+            top: '43%',
+            transform: 'translate(-50%, -50%)',
+          }}
+          aria-hidden="true"
+        >
+          {/* Subtle Pedestal Cushion Glow */}
+          <div className="absolute -inset-10 sm:-inset-14 rounded-full bg-blue-500/10 dark:bg-blue-400/15 blur-xl pointer-events-none" />
+        </div>
+
+        {/* Orbiting Dessert Items */}
         <div className="relative w-full h-full max-w-4xl flex items-center justify-center pointer-events-none">
           {BESTSELLER_ITEMS.map((item, index) => {
-            // Angle around the orbit (0 is front-center)
             const itemAngle = rotation + (index * 2 * Math.PI) / numItems
             
-            // Radii: in desktop centered exactly on x and y axes; in mobile circumference reduced, centered vertically while preserving horizontal alignment
             const radiusX = isMobile ? 125 : 230
             const radiusY = isMobile ? 65 : 95
 
-            // Position on tilted elliptical orbit (angle = 0 is front-center, positive angle moves right)
             const x = Math.sin(itemAngle) * radiusX
             const y = Math.cos(itemAngle) * radiusY
 
-            // Depth calculation: cos(itemAngle) ranges from -1 (far back) to +1 (front)
-            const depth = Math.cos(itemAngle) // -1 to 1
-            const normalizedDepth = (depth + 1) / 2 // 0 to 1
+            const depth = Math.cos(itemAngle)
+            const normalizedDepth = (depth + 1) / 2
 
-            // Scale & visual depth: Front items are large and crisp; back items are smaller and partially obscured
-            const baseScale = 0.68 + normalizedDepth * 0.46 // 0.68 to 1.14
+            const baseScale = 0.68 + normalizedDepth * 0.46
             const isWaffle = item.id.includes('wf') || item.name.toLowerCase().includes('waffle')
-            const scale = isWaffle ? baseScale * 0.75 : baseScale // Reduced waffle size to 0.75x of other items
-            const opacity = 0.65 + normalizedDepth * 0.35 // 0.65 to 1.0
+            const scale = isWaffle ? baseScale * 0.75 : baseScale
+            const opacity = 0.65 + normalizedDepth * 0.35
             const zIndex = Math.round(normalizedDepth * 100) + 10
 
             const imageSrc = item.transparent || item.image
@@ -244,13 +388,13 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
                 key={item.id}
                 onClick={(e) => {
                   e.stopPropagation()
-                  if (!isDragging) {
+                  // Open ONLY on intentional click, NEVER after dragging
+                  if (!hasDraggedRef.current && !isDraggingRef.current) {
                     setSelectedItem(item)
-                    // Move page to the bestsellers section smoothly so card is fully in view
                     document.getElementById('bestsellers')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
                   }
                 }}
-                className="absolute cursor-pointer transition-transform duration-75 active:scale-95 will-change-transform pointer-events-auto"
+                className="absolute cursor-pointer active:scale-95 will-change-transform pointer-events-auto"
                 style={{
                   left: '50%',
                   top: '50%',
@@ -302,7 +446,7 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
         </div>
       </div>
 
-      {/* Click-to-Enlarge Modal Sheet with Paused Spin (Rendered at Root Body Level via createPortal) */}
+      {/* Click-to-Enlarge Modal Sheet with Paused Spin */}
       {typeof document !== 'undefined' && createPortal(
         <AnimatePresence>
           {selectedItem && (
@@ -324,8 +468,18 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
                 className="relative w-full max-w-sm rounded-3xl bg-[#FFFDF9] dark:bg-neutral-900 border-2 border-white/90 dark:border-neutral-700 shadow-2xl overflow-hidden p-6 text-center space-y-4"
                 onClick={(e) => e.stopPropagation()}
               >
-                {/* Badge */}
-                <div className="flex items-center justify-between">
+                {/* Accessible Top-Right Close Button */}
+                <button
+                  type="button"
+                  onClick={() => setSelectedItem(null)}
+                  className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-neutral-800 text-slate-600 dark:text-slate-300 hover:text-[#015de4] flex items-center justify-center transition-colors z-20"
+                  aria-label="Close details"
+                >
+                  <X size={16} />
+                </button>
+
+                {/* Badge & Price */}
+                <div className="flex items-center justify-between pr-8">
                   <span className="px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950 text-[#015de4] dark:text-[#3b82f6] text-xs font-bold uppercase tracking-wider">
                     {selectedItem.badge || 'Bestseller'}
                   </span>
@@ -356,8 +510,8 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
                   </p>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="pt-2 flex flex-col gap-2">
+                {/* Action Button: Explore All in Category */}
+                <div className="pt-2">
                   <a
                     href={`/menu/${selectedItem.category === 'bowl-cakes' ? 'bowl-cakes' : selectedItem.category === 'choco-laban' ? 'choco-laban' : selectedItem.category === 'waffles' ? 'waffles' : 'truffle-delight-brownie-cups'}/`}
                     className="w-full py-3 rounded-2xl bg-[#015de4] hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 transition-all flex items-center justify-center gap-2"
@@ -365,16 +519,6 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
                     <span>Explore All in {selectedItem.category.replace('-', ' ').toUpperCase()}</span>
                     <ArrowRight size={14} />
                   </a>
-
-                  {/* Tiny Close Button at bottom */}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedItem(null)}
-                    className="w-full py-2 rounded-xl text-xs font-semibold text-[#604E4B] dark:text-slate-400 hover:text-[#015de4] transition-colors flex items-center justify-center gap-1"
-                  >
-                    <X size={14} />
-                    <span>Close &amp; Resume Spin</span>
-                  </button>
                 </div>
 
               </motion.div>

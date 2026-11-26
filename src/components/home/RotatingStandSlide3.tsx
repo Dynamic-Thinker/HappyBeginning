@@ -1,11 +1,106 @@
 ﻿import { useState, useRef, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Eye, ChevronRight, ChevronLeft, Sparkles } from 'lucide-react'
+import { ArrowRight, Sparkles } from 'lucide-react'
 import { MENU_CATEGORIES } from '../../data/happyBeginningData'
 import { Decoration } from '../DecorativeElements'
 
 interface RotatingStandSlide3Props {
   isActive?: boolean
+}
+
+interface ScatteredItem {
+  src: string
+  desktop: { left?: string; right?: string; top?: string; bottom?: string; width: string; rotate: string }
+  mobile: { left?: string; right?: string; top?: string; bottom?: string; width: string; rotate: string }
+}
+
+// Category-specific scattered food decorations placed OUTSIDE the 3D spinner
+const CATEGORY_SCATTERED_ELEMENTS: Record<string, ScatteredItem[]> = {
+  'bowl-cakes': [
+    {
+      src: '/assets/menu/floating/bowl_cake_item_1.png',
+      desktop: { left: '5%', top: '24%', width: '78px', rotate: '-12deg' },
+      mobile: { left: '8%', top: '21%', width: '46px', rotate: '-10deg' },
+    },
+    {
+      src: '/assets/menu/floating/bowl_cake_item_3.png',
+      desktop: { right: '6%', top: '44%', width: '84px', rotate: '15deg' },
+      mobile: { right: '10%', bottom: '6%', width: '50px', rotate: '14deg' },
+    },
+    {
+      src: '/assets/menu/floating/bowl_cake_item_14.png',
+      desktop: { left: '10%', bottom: '16%', width: '66px', rotate: '8deg' },
+      mobile: { left: '14%', bottom: '5%', width: '42px', rotate: '6deg' },
+    },
+  ],
+  'choco-laban': [
+    {
+      src: '/assets/menu/floating/choco_laban_item_1.png',
+      desktop: { left: '7%', top: '36%', width: '82px', rotate: '10deg' },
+      mobile: { right: '10%', top: '20%', width: '48px', rotate: '12deg' },
+    },
+    {
+      src: '/assets/menu/floating/choco_laban_item_4.png',
+      desktop: { right: '8%', top: '24%', width: '76px', rotate: '-14deg' },
+      mobile: { left: '10%', bottom: '7%', width: '46px', rotate: '-8deg' },
+    },
+    {
+      src: '/assets/menu/floating/choco_laban_item_14.png',
+      desktop: { right: '12%', bottom: '18%', width: '68px', rotate: '12deg' },
+      mobile: { right: '8%', bottom: '8%', width: '44px', rotate: '10deg' },
+    },
+  ],
+  'truffle-delight': [
+    {
+      src: '/assets/menu/floating/truffle_item_1.png',
+      desktop: { left: '4%', top: '28%', width: '72px', rotate: '-15deg' },
+      mobile: { left: '12%', top: '22%', width: '46px', rotate: '-12deg' },
+    },
+    {
+      src: '/assets/menu/floating/truffle_item_3.png',
+      desktop: { right: '5%', top: '38%', width: '78px', rotate: '10deg' },
+      mobile: { right: '14%', bottom: '9%', width: '50px', rotate: '15deg' },
+    },
+    {
+      src: '/assets/menu/floating/truffle_item_4.png',
+      desktop: { left: '9%', bottom: '22%', width: '64px', rotate: '-8deg' },
+      mobile: { right: '18%', top: '21%', width: '42px', rotate: '-6deg' },
+    },
+  ],
+  'waffles': [
+    {
+      src: '/assets/menu/floating/waffle_item_1.png',
+      desktop: { left: '8%', top: '18%', width: '86px', rotate: '14deg' },
+      mobile: { left: '8%', top: '21%', width: '50px', rotate: '15deg' },
+    },
+    {
+      src: '/assets/menu/floating/waffle_item_3.png',
+      desktop: { right: '7%', top: '50%', width: '82px', rotate: '-10deg' },
+      mobile: { right: '10%', bottom: '6%', width: '48px', rotate: '-10deg' },
+    },
+    {
+      src: '/assets/menu/floating/waffle_item_15.png',
+      desktop: { right: '14%', bottom: '24%', width: '70px', rotate: '18deg' },
+      mobile: { left: '12%', bottom: '6%', width: '46px', rotate: '12deg' },
+    },
+  ],
+  'stick-waffles': [
+    {
+      src: '/assets/menu/floating/pancake_item_1.png',
+      desktop: { left: '6%', top: '42%', width: '80px', rotate: '-8deg' },
+      mobile: { right: '10%', top: '21%', width: '46px', rotate: '-8deg' },
+    },
+    {
+      src: '/assets/menu/floating/stick_waffle_item_1.png',
+      desktop: { right: '9%', top: '20%', width: '82px', rotate: '16deg' },
+      mobile: { left: '14%', bottom: '8%', width: '50px', rotate: '12deg' },
+    },
+    {
+      src: '/assets/menu/floating/pancake_item_12.png',
+      desktop: { left: '11%', bottom: '18%', width: '64px', rotate: '-12deg' },
+      mobile: { right: '16%', bottom: '5%', width: '44px', rotate: '-10deg' },
+    },
+  ],
 }
 
 // Generate static stars for the milkyway galaxy backdrop
@@ -53,7 +148,8 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
     if (isInViewRef.current && !isDraggingRef.current && isActive) {
       angleRef.current += velocityRef.current
 
-      const cruiseSpeed = 0.0025
+      // Slightly faster cruising speed on mobile as requested
+      const cruiseSpeed = isMobile ? 0.0042 : 0.0025
       if (Math.abs(velocityRef.current) > cruiseSpeed) {
         velocityRef.current = velocityRef.current * 0.952 + (Math.sign(velocityRef.current) * cruiseSpeed) * 0.048
       } else {
@@ -64,7 +160,7 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
     }
 
     requestRef.current = requestAnimationFrame(animate)
-  }, [isActive])
+  }, [isActive, isMobile])
 
   useEffect(() => {
     requestRef.current = requestAnimationFrame(animate)
@@ -72,6 +168,24 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
       if (requestRef.current) cancelAnimationFrame(requestRef.current)
     }
   }, [animate])
+
+  // Native non-passive wheel listener preventing trackpad horizontal swipes from navigating browser history
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+
+    const handleNativeWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        e.preventDefault()
+        e.stopPropagation()
+        angleRef.current += e.deltaX * 0.003
+        setRotation(angleRef.current)
+      }
+    }
+
+    section.addEventListener('wheel', handleNativeWheel, { passive: false })
+    return () => section.removeEventListener('wheel', handleNativeWheel)
+  }, [])
 
   // Horizontal Pointer / Touch handlers
   const handlePointerDown = (e: React.PointerEvent) => {
@@ -115,30 +229,20 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
     velocityRef.current = Math.max(Math.min(velocityRef.current, 0.055), -0.055)
   }
 
-  // Handle horizontal trackpad scroll inside the stand division
-  const handleWheel = (e: React.WheelEvent) => {
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-      e.stopPropagation()
-      angleRef.current += e.deltaX * 0.002
-      setRotation(angleRef.current)
-    }
-  }
-
   const numCategories = MENU_CATEGORIES.length
 
   return (
     <section
       ref={sectionRef}
       id="categories-stand"
-      onWheel={handleWheel}
-      className="relative min-h-[92vh] pt-6 sm:pt-8 pb-12 sm:pb-16 w-full max-w-full flex flex-col justify-between overflow-hidden overflow-x-clip bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#0c1630] dark:to-[#070d1e] select-none hb-decor-stage"
+      className="relative min-h-[92vh] pt-6 sm:pt-8 pb-12 sm:pb-16 w-full max-w-full flex flex-col justify-between overflow-hidden overflow-x-clip bg-[radial-gradient(ellipse_at_12%_34%,rgba(255,182,200,0.30),transparent_43%),radial-gradient(ellipse_at_88%_66%,rgba(1,93,228,0.14),transparent_46%),linear-gradient(120deg,#FFF8ED_0%,#F8F5FF_52%,#E8F1FF_100%)] dark:bg-gradient-to-b dark:from-[#070d1e] dark:via-[#0c1630] dark:to-[#070d1e] select-none hb-decor-stage"
     >
       
       {/* Milky Way Galaxy Atmosphere & Sparkles (Same as Bestsellers Section) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Soft Cosmic Aurora Blurs */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-gradient-to-tr from-blue-400/12 via-pink-400/10 to-amber-300/12 dark:from-blue-600/15 dark:via-purple-600/10 dark:to-pink-600/12 blur-3xl" />
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 w-64 h-80 rounded-full bg-blue-400/8 dark:bg-blue-600/8 blur-2xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-[radial-gradient(circle,rgba(255,215,106,0.20)_0%,rgba(255,182,200,0.16)_38%,rgba(232,241,255,0.10)_68%,transparent_76%)] dark:bg-gradient-to-tr dark:from-blue-600/15 dark:via-purple-600/10 dark:to-pink-600/12 blur-3xl" />
+        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 w-64 h-80 rounded-full bg-[#015DE4]/[0.07] dark:bg-blue-600/8 blur-2xl" />
 
         {/* Twinkling Galaxy Stars */}
         {GALAXY_STARS.map((star) => (
@@ -169,11 +273,57 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
         <Decoration name="doodle-heart-blue" className="hb-doodle-small hb-hide-mobile pointer-events-none" style={{ right: '8%', bottom: '20%' }} />
       </div>
 
+      {/* Scattered Category-Specific Food Elements Placed OUTSIDE the 3D Spinner */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-15">
+        {MENU_CATEGORIES.map((cat, catIdx) => {
+          const cardAngle = rotation + (catIdx * 2 * Math.PI) / numCategories
+          const depth = Math.cos(cardAngle) // 1 at front peak, -1 at back
+          // Opacity fades smoothly as card moves away from front peak
+          const alpha = Math.max(0, (depth - 0.28) / 0.72)
+          if (alpha <= 0.001) return null
+
+          const items = CATEGORY_SCATTERED_ELEMENTS[cat.id] || []
+          // Subtle parallax drift based on rotation angle to give matching 3D atmosphere
+          const parallaxX = Math.sin(cardAngle) * (isMobile ? 10 : 20)
+          const parallaxY = -Math.cos(cardAngle) * (isMobile ? 5 : 10)
+
+          return (
+            <div key={`scattered-${cat.id}`} className="contents">
+              {items.map((item, itemIdx) => {
+                const pos = isMobile ? item.mobile : item.desktop
+                return (
+                  <div
+                    key={`${cat.id}-item-${itemIdx}`}
+                    className="absolute pointer-events-none transition-opacity duration-200 will-change-transform"
+                    style={{
+                      left: pos.left,
+                      right: pos.right,
+                      top: pos.top,
+                      bottom: pos.bottom,
+                      width: pos.width,
+                      opacity: alpha,
+                      transform: `translate3d(${parallaxX}px, ${parallaxY}px, 0) rotate(${pos.rotate})`,
+                    }}
+                  >
+                    <img
+                      src={item.src}
+                      alt=""
+                      draggable={false}
+                      className="w-full h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.18)]"
+                    />
+                  </div>
+                )
+              })}
+            </div>
+          )
+        })}
+      </div>
+
       {/* Top Section Header (Moved cleanly to top with comfortable clearance) */}
       <div className="relative z-20 pt-2 pb-2 px-4 text-center shrink-0">
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border border-blue-200/60 dark:border-blue-900/40 text-[11px] font-bold uppercase tracking-wider text-[#015de4] dark:text-[#3b82f6] shadow-xs mb-1.5">
-          <Eye size={13} className="text-[#015de4]" />
-          <span>3D Rotating Category Stand</span>
+          <Sparkles size={13} className="text-[#015de4]" />
+          <span>Handcrafted Dessert Collections</span>
         </div>
         <h2
           className="text-2xl sm:text-4xl font-black text-[#1E100D] dark:text-white tracking-tight"
@@ -204,49 +354,59 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
         </div>
 
         {/* 5 Rotating Category Cards - Perfectly concentric with the base plate */}
-        <div className="relative w-full h-full max-w-4xl flex items-center justify-center pointer-events-none">
+        <div
+          className="relative w-full h-full max-w-4xl flex items-center justify-center pointer-events-none"
+          style={{ perspective: '1100px', transformStyle: 'preserve-3d' }}
+        >
           {MENU_CATEGORIES.map((cat, index) => {
             const cardAngle = rotation + (index * 2 * Math.PI) / numCategories
 
-            // Radii: aligned both vertically and horizontally to center of base plate; on mobile circumference reduced
-            const radiusX = isMobile ? 105 : 220
-            const radiusY = isMobile ? 32 : 65
+            // Radii: slightly expanded on mobile so cards do not collide or pop
+            const radiusX = isMobile ? 124 : 225
+            const radiusY = isMobile ? 36 : 68
 
             // 3D positioning
             const x = Math.sin(cardAngle) * radiusX
-            // Raised camera perspective by ~25-30 degrees, centered on base plate
             const y = -Math.cos(cardAngle) * radiusY + (isMobile ? 8 : 18)
 
             const depth = Math.cos(cardAngle) // 1 in front, -1 in back
             const normalizedDepth = (depth + 1) / 2 // 0 to 1
 
             const scale = 0.72 + normalizedDepth * 0.38 // 0.72 to 1.10
-            const opacity = 0.60 + normalizedDepth * 0.40 // 0.60 to 1.0
-            const zIndex = Math.round(normalizedDepth * 100) + 10
+            const opacity = 0.58 + normalizedDepth * 0.42 // 0.58 to 1.0
+            const zIndex = Math.floor(normalizedDepth * 100) + 10
             
-            // Subtle card rotation so it faces the viewer naturally
-            const rotateY = -Math.sin(cardAngle) * 22
+            // True 3D Z translation and gentle Y rotation avoiding halfway occlusion glitch
+            const rotateY = -Math.sin(cardAngle) * (isMobile ? 12 : 16)
+            const rotateZ = Math.sin(cardAngle) * (isMobile ? 1.5 : 2.5)
+            const zTranslate = depth * (isMobile ? 55 : 120)
 
             return (
               <div
                 key={cat.id}
-                className="absolute will-change-transform transition-transform duration-75 pointer-events-auto"
+                className="absolute will-change-transform pointer-events-auto"
                 style={{
                   left: '50%',
                   top: '50%',
-                  transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${scale}) rotateY(${rotateY}deg)`,
+                  transform: `translate3d(calc(-50% + ${x}px), calc(-50% + ${y}px), ${zTranslate}px) scale(${scale}) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`,
                   zIndex,
                   opacity,
                 }}
               >
                 {/* Redesigned Luxury Frosted Glass Card with Specular Rim & Galaxy Depth */}
-                <div className="relative group/card w-[220px] sm:w-[256px] rounded-3xl p-3.5 sm:p-4 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-2xl border-2 border-white/85 dark:border-white/15 shadow-[0_20px_45px_-8px_rgba(1,93,228,0.2),0_4px_16px_rgba(0,0,0,0.06),inset_0_1px_2px_rgba(255,255,255,0.9)] flex flex-col justify-between space-y-3 transition-all duration-300 hover:shadow-[0_28px_60px_-10px_rgba(1,93,228,0.32),0_12px_24px_rgba(0,0,0,0.12)]">
+                <div className="relative group/card w-[208px] sm:w-[256px] rounded-3xl p-3 sm:p-4 border border-white/90 dark:border-white/15 backdrop-blur-2xl flex flex-col justify-between space-y-3 transition-all duration-300 hover:shadow-[0_28px_60px_-10px_rgba(1,93,228,0.24),0_12px_24px_rgba(84,51,33,0.10)]"
+                  style={{
+                    background: 'linear-gradient(145deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.78) 48%, rgba(255,248,237,0.84) 100%)',
+                    backdropFilter: 'blur(22px) saturate(160%)',
+                    WebkitBackdropFilter: 'blur(22px) saturate(160%)',
+                    boxShadow: '0 20px 48px -10px rgba(35,65,110,0.16), 0 6px 18px rgba(1,93,228,0.08), inset 0 1px 2px rgba(255,255,255,0.96)',
+                  }}>
                   
                   {/* Specular Rim Light Top Highlight */}
-                  <div className="absolute inset-x-4 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none opacity-80" />
+                  <div className="absolute inset-x-4 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none opacity-95" />
 
                   {/* Category Image Cover */}
-                  <div className="relative h-32 sm:h-36 w-full rounded-2xl overflow-hidden bg-gradient-to-br from-blue-50/50 to-amber-50/50 dark:from-neutral-800 dark:to-neutral-900 shadow-inner">
+                  <div className="relative h-32 sm:h-36 w-full rounded-2xl overflow-hidden bg-gradient-to-br from-[#FFF8ED]/80 via-[#FFFDFB]/80 to-[#E8F1FF]/75 dark:from-neutral-800 dark:to-neutral-900 shadow-inner">
                     <img
                       src={cat.coverImage}
                       alt={cat.title}
@@ -272,12 +432,9 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
                   </div>
 
                   {/* Title & Tagline with Dedicated Frosted Glass Blur Background */}
-                  <div className="space-y-1 text-left p-2.5 sm:p-3 rounded-2xl bg-white/95 dark:bg-neutral-900/95 backdrop-blur-xl border border-white/90 dark:border-white/15 shadow-sm">
-                    <div className="flex items-center justify-between text-[10px] font-bold text-[#015de4] dark:text-[#3b82f6] uppercase tracking-widest">
-                      <span>0{index + 1} • Happy Beginning</span>
-                    </div>
+                  <div className="space-y-1 text-left p-2.5 sm:p-3 rounded-2xl bg-[linear-gradient(145deg,rgba(255,255,255,0.90),rgba(255,248,237,0.76))] dark:bg-neutral-900/95 backdrop-blur-xl border border-white/90 dark:border-white/15 shadow-[0_5px_16px_rgba(35,65,110,0.06),inset_0_1px_0_rgba(255,255,255,0.9)]">
                     <h3
-                      className="font-black text-base sm:text-lg text-[#1E100D] dark:text-white truncate"
+                      className="font-black text-base sm:text-lg text-[#1E100D] dark:text-white"
                       style={{ fontFamily: 'var(--font-heading)' }}
                     >
                       {cat.title}
@@ -300,35 +457,6 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
               </div>
             )
           })}
-        </div>
-      </div>
-
-      {/* Manual Spin Arrows & Slide End Transition Hint */}
-      <div className="relative z-20 pb-5 px-4 flex flex-col items-center gap-1.5">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              velocityRef.current = -0.04
-            }}
-            className="w-8 h-8 rounded-full bg-white/90 dark:bg-neutral-800 text-[#015de4] dark:text-[#3b82f6] border border-blue-200 dark:border-neutral-700 flex items-center justify-center shadow-xs active:scale-95 transition-all"
-            aria-label="Spin left"
-          >
-            <ChevronLeft size={16} />
-          </button>
-          <span className="text-[11px] text-[#604E4B] dark:text-slate-300 font-bold uppercase tracking-wider px-2">
-            Swipe to Spin
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              velocityRef.current = 0.04
-            }}
-            className="w-8 h-8 rounded-full bg-white/90 dark:bg-neutral-800 text-[#015de4] dark:text-[#3b82f6] border border-blue-200 dark:border-neutral-700 flex items-center justify-center shadow-xs active:scale-95 transition-all"
-            aria-label="Spin right"
-          >
-            <ChevronRight size={16} />
-          </button>
         </div>
       </div>
 

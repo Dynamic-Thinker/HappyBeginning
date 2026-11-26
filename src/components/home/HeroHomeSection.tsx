@@ -1,8 +1,9 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, Heart } from 'lucide-react'
+import { ArrowRight, ShoppingBag } from 'lucide-react'
 import { HeroDecorations } from '../DecorativeElements'
+import { SHOP_INFO } from '../../data/happyBeginningData'
 
 function useStoreStatus() {
   const calculateStatus = () => {
@@ -42,17 +43,15 @@ export default function HeroHomeSection() {
   const heroRef = useRef<HTMLDivElement>(null)
   const storeStatus = useStoreStatus()
 
-  // Play video whenever Hero enters view and pause when exited
+  // Play video whenever Hero enters view
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           if (videoDesktopRef.current) {
-            videoDesktopRef.current.currentTime = 0
             videoDesktopRef.current.play().catch(() => {})
           }
           if (videoMobileRef.current) {
-            videoMobileRef.current.currentTime = 0
             videoMobileRef.current.play().catch(() => {})
           }
         }
@@ -71,12 +70,11 @@ export default function HeroHomeSection() {
     <section
       ref={heroRef}
       id="hero"
-      className="relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden bg-transparent lg:bg-[#FFFDF9] lg:dark:bg-[#070d1e] hb-decor-stage select-none"
+      className="relative min-h-[100svh] lg:h-[100svh] lg:max-h-[100svh] w-full flex flex-col justify-between overflow-hidden bg-[#FFFDF9] dark:bg-[#070d1e] hb-decor-stage select-none"
     >
-      {/* Background Video Layer */}
+      {/* Background Decorative Layer (Glows & SVG Accents) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        
-        {/* Mobile View: High-visibility transparent full background video */}
+        {/* Mobile View: High-visibility transparent background video */}
         <div className="block lg:hidden absolute inset-0 w-full h-full overflow-hidden">
           <video
             ref={videoMobileRef}
@@ -84,34 +82,13 @@ export default function HeroHomeSection() {
             autoPlay
             playsInline
             muted
-            className="w-full h-full object-cover opacity-80 dark:opacity-70 scale-105"
-            onEnded={(e) => {
-              e.currentTarget.pause()
-            }}
+            loop
+            className="w-full h-full object-cover opacity-75 dark:opacity-60 scale-105"
           />
-          {/* Subtle gradient overlay to ensure perfect text contrast without muting the video */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/60 via-[#FFFDF9]/30 to-[#FFFDF9]/80 dark:from-[#070d1e]/70 dark:via-[#070d1e]/40 dark:to-[#070d1e]/85 backdrop-blur-[0.5px]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/70 via-[#FFFDF9]/40 to-[#FFFDF9]/90 dark:from-[#070d1e]/80 dark:via-[#070d1e]/50 dark:to-[#070d1e]/90 backdrop-blur-[0.5px]" />
         </div>
 
-        {/* Desktop View: Seamless left ambient background video, no border, no shadow, no badge */}
-        <div className="hidden lg:block absolute left-0 top-0 bottom-0 w-1/2 h-full overflow-hidden">
-          <video
-            ref={videoDesktopRef}
-            src="/assets/hero/dessert_commercial.mp4"
-            autoPlay
-            playsInline
-            muted
-            className="w-full h-full object-cover"
-            onEnded={(e) => {
-              e.currentTarget.pause()
-            }}
-          />
-          {/* Smooth gradient blend transitioning seamlessly into the right page background */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#FFFDF9]/30 to-[#FFFDF9] dark:via-[#070d1e]/40 dark:to-[#070d1e]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#FFFDF9] via-transparent to-[#FFFDF9]/40 dark:from-[#070d1e] dark:to-[#070d1e]/40" />
-        </div>
-
-        {/* Decorative Assets from AGENT-INSTRUCTIONS.md */}
+        {/* Decorative Assets */}
         <HeroDecorations />
 
         {/* Soft Ambient Pastel Glows */}
@@ -119,14 +96,46 @@ export default function HeroHomeSection() {
         <div className="absolute bottom-1/4 -right-20 w-80 h-80 rounded-full bg-pink-300/15 dark:bg-pink-600/10 blur-3xl pointer-events-none" />
       </div>
 
-      {/* Main Hero Content Container (Middle vertically) */}
-      <div className="relative z-10 flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full pt-20 pb-6 hb-content">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto">
+      {/* Main Hero Content Container: Divided into two equal visual regions on desktop */}
+      <div className="relative z-10 flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full pt-20 lg:pt-20 pb-6 lg:pb-3 hb-content">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 xl:gap-14 items-center my-auto w-full">
           
-          {/* Mobile: Centered Vertically & Horizontally; Desktop: Clean layout next to ambient video */}
-          <div className="lg:col-span-7 lg:col-start-6 space-y-5 text-center lg:text-left py-4">
+          {/* Left Visual Region: Video occupying the left division matching user's red box dimensions on desktop */}
+          <div className="hidden lg:flex items-center justify-center w-full py-1 relative">
+            {/* Ambient soft glow diffusion behind video edges and corners */}
+            <div className="absolute w-[94%] max-w-[500px] xl:max-w-[960px] aspect-[1.02/1] rounded-[2.8rem] bg-gradient-to-tr from-amber-200/40 via-[#FFF8EE]/60 to-blue-200/35 dark:from-blue-900/30 dark:via-[#0c1630]/60 dark:to-pink-900/25 blur-3xl pointer-events-none" />
+
+            {/* Video container resized to match the red rectangle from user's screenshot (1.02:1 aspect ratio) */}
+            <div className="relative w-full max-w-[480px] xl:max-w-[930px] max-h-[calc(100svh-11rem)] aspect-[1.02/1] rounded-[2.5rem] lg:rounded-[2.8rem] overflow-hidden flex items-center justify-center shadow-[0_24px_56px_rgba(1,93,228,0.14),0_12px_24px_rgba(0,0,0,0.06)]">
+              <video
+                ref={videoDesktopRef}
+                src="/assets/hero/dessert_commercial.mp4"
+                autoPlay
+                playsInline
+                muted
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+              />
+
+              {/* Edge and corner color diffusion overlay: seamlessly blends video periphery into website background color 
+              <div
+                className="pointer-events-none absolute inset-0 rounded-[2.5rem] lg:rounded-[2.8rem] dark:hidden"
+                style={{
+                  boxShadow: 'inset 0 0 34px 18px #FFFDF9, inset 0 0 18px 10px rgba(255,253,249,0.85)',
+                }}
+              />
+              <div
+                className="pointer-events-none absolute inset-0 rounded-[2.5rem] lg:rounded-[2.8rem] hidden dark:block"
+                style={{
+                  boxShadow: 'inset 0 0 34px 18px #070d1e, inset 0 0 18px 10px rgba(7,13,30,0.85)',
+                }}
+              />*/}
+            </div>
+          </div>
+
+          {/* Right Visual Region: Hero content positioned centrally within the right region */}
+          <div className="space-y-4 lg:space-y-3.5 xl:space-y-4.5 text-center lg:text-left py-2 flex flex-col justify-center lg:items-start items-center">
             
-            {/* Live Status Pill with Dynamic IST Real-Time Status & Original Green Pulsing Dot */}
+            {/* Live Status Pill with Dynamic IST Real-Time Status */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
@@ -150,11 +159,11 @@ export default function HeroHomeSection() {
               transition={{ duration: 0.5, delay: 0.1 }}
             >
               <h1
-                className="text-4xl sm:text-6xl lg:text-6xl font-black text-[#1E100D] dark:text-white leading-[1.08] tracking-tight drop-shadow-xs"
+                className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-black text-[#1E100D] dark:text-white leading-[1.08] tracking-tight drop-shadow-xs"
                 style={{ fontFamily: 'var(--font-heading)' }}
               >
                 A Sweet Start to{' '}
-                <span className="font-calligraphy block sm:inline-block text-[#015de4] dark:text-[#3b82f6] text-5xl sm:text-6xl lg:text-7xl font-bold not-italic hover:scale-105 transition-transform origin-left drop-shadow-xs">
+                <span className="font-calligraphy block sm:inline-block text-[#015de4] dark:text-[#3b82f6] text-5xl sm:text-6xl lg:text-6xl xl:text-7xl font-bold not-italic hover:scale-105 transition-transform origin-left drop-shadow-xs">
                   Every Moment
                 </span>
               </h1>
@@ -165,7 +174,7 @@ export default function HeroHomeSection() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-sm sm:text-base lg:text-lg text-[#2E201D] dark:text-slate-100 font-bold leading-relaxed max-w-xl mx-auto lg:mx-0 drop-shadow-xs"
+              className="text-sm sm:text-base lg:text-base xl:text-lg text-[#2E201D] dark:text-slate-100 font-bold leading-relaxed max-w-xl mx-auto lg:mx-0 drop-shadow-xs"
             >
               Layered 500 ml bowl cakes, crisp chocolate-loaded Belgian waffles and viral Choco Laban bowls, handcrafted with love in Mogappair East.
             </motion.p>
@@ -188,12 +197,12 @@ export default function HeroHomeSection() {
               </span>
             </motion.div>
 
-            {/* Primary Action Buttons */}
+            {/* Primary Action Buttons: Explore Full Menu & Order on Zomato */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.35 }}
-              className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4"
+              className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 w-full sm:w-auto"
             >
               <Link
                 to="/menu/"
@@ -203,31 +212,40 @@ export default function HeroHomeSection() {
                 <ArrowRight size={16} />
               </Link>
               
-              <Link
-                to="/about/"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white/90 dark:bg-neutral-900/90 hover:bg-white text-[#241411] dark:text-white font-bold text-sm border border-slate-200 dark:border-neutral-700 shadow-sm active:scale-95 transition-all backdrop-blur-sm"
+              <a
+                href={SHOP_INFO.zomatoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#E23744] hover:bg-[#c92834] text-white font-bold text-sm shadow-md shadow-red-500/20 active:scale-95 transition-all"
               >
-                <Heart size={15} className="text-[#FF4D6D] fill-[#FF4D6D]" />
-                <span>Our Story</span>
-              </Link>
+                <ShoppingBag size={16} />
+                <span>Order on Zomato</span>
+              </a>
             </motion.div>
 
           </div>
         </div>
       </div>
 
-      {/* Fixed Scrolling Brand Word Strip at Bottom */}
+      {/* Continuous Scrolling Brand Word Ribbon at Bottom */}
       <div className="shrink-0 w-full overflow-hidden border-y border-blue-200/50 dark:border-neutral-800 bg-blue-50/90 dark:bg-neutral-950/80 py-2.5 backdrop-blur-md">
-        <div className="flex w-max animate-marquee space-x-8 text-xs sm:text-sm font-black uppercase tracking-widest text-[#015de4] dark:text-[#3b82f6]">
-          <span>bowl cakes • waffles • choco laban • brownie cups • happy beginning</span>
-          <span className="text-[#FF4D6D]">★</span>
-          <span>a sweet start to every moment • mogappair east • pure indulgence</span>
-          <span className="text-[#F59E0B]">★</span>
-          <span>freshly pressed • live dessert kitchen • 2 pm – 11 pm daily</span>
-          <span className="text-[#FF4D6D]">★</span>
-          <span>bowl cakes • waffles • choco laban • brownie cups • happy beginning</span>
-          <span className="text-[#015de4]">★</span>
-          <span>a sweet start to every moment • mogappair east • pure indulgence</span>
+        <div className="animate-marquee flex items-center space-x-8 text-xs sm:text-sm font-black uppercase tracking-widest text-[#015de4] dark:text-[#3b82f6]">
+          <div className="flex items-center space-x-8 shrink-0">
+            <span>bowl cakes • waffles • choco laban • brownie cups • happy beginning</span>
+            <span className="text-[#FF4D6D]">★</span>
+            <span>a sweet start to every moment • mogappair east • pure indulgence</span>
+            <span className="text-[#F59E0B]">★</span>
+            <span>freshly pressed • live dessert kitchen • 2 pm – 11 pm daily</span>
+            <span className="text-[#FF4D6D]">★</span>
+          </div>
+          <div className="flex items-center space-x-8 shrink-0" aria-hidden="true">
+            <span>bowl cakes • waffles • choco laban • brownie cups • happy beginning</span>
+            <span className="text-[#FF4D6D]">★</span>
+            <span>a sweet start to every moment • mogappair east • pure indulgence</span>
+            <span className="text-[#F59E0B]">★</span>
+            <span>freshly pressed • live dessert kitchen • 2 pm – 11 pm daily</span>
+            <span className="text-[#FF4D6D]">★</span>
+          </div>
         </div>
       </div>
     </section>

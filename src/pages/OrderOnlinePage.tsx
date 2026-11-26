@@ -24,8 +24,8 @@ export default function OrderOnlinePage() {
       <div className="relative z-10">
         <PageHeader
           badge="Instant Delivery & Takeaway"
-          title="Order Online in Mogappair"
-          subtitle="Order our layered bowl cakes, chocolate waffles, and viral Choco Laban bowls on Zomato or District, or message us on WhatsApp."
+          title="Order Online"
+          subtitle="Now delivering on Swiggy and Zomato."
           breadcrumbs={[{ label: 'Order Online' }]}
         />
 

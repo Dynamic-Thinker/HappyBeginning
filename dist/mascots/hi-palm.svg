@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="hiPalmSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE8D8" />
+      <stop offset="60%" stop-color="#F5C5A3" />
+      <stop offset="100%" stop-color="#E8AF8A" />
+    </linearGradient>
+  </defs>
+  <!-- 4-Fingered Cartoon Palm matching reference emoji -->
+  <g>
+    <!-- Palm Body & Spread Fingers -->
+    <path
+      d="M 44 80 
+         C 28 80 18 70 17 56 
+         C 16 44 11 30 18 24 
+         C 24 18 31 23 33 34 
+         C 34 23 41 8 50 8 
+         C 58 8 62 16 60 27 
+         C 66 18 77 21 84 27 
+         C 90 32 89 42 77 49 
+         C 87 53 89 64 85 71 
+         C 80 80 67 82 54 79 
+         Z"
+      fill="url(#hiPalmSkin)"
+      stroke="#1A1A1A"
+      stroke-width="4.5"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <!-- Thumb fold / palm crease -->
+    <path
+      d="M 33 38 C 37 48 38 60 46 68"
+      fill="none"
+      stroke="#DEA27D"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+    <!-- Subtle finger joint accents -->
+    <path d="M 47 24 C 51 23 54 25 55 26" fill="none" stroke="#DEA27D" stroke-width="2" stroke-linecap="round" />
+    <path d="M 68 36 C 72 37 75 39 77 41" fill="none" stroke="#DEA27D" stroke-width="2" stroke-linecap="round" />
+  </g>
+</svg>

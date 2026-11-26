@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import PageHeader from '../components/PageHeader'
 import PageAtmosphere from '../components/PageAtmosphere'
 import FindUsSection from '../sections/FindUsSection'
+import InstagramFeed from '../components/InstagramFeed'
 
 export default function FindUsPage() {
   useEffect(() => {
@@ -29,6 +30,11 @@ export default function FindUsPage() {
 
         <div>
           <FindUsSection hideHeader={true} />
+        </div>
+
+        {/* Live Instagram Showcase from @happybeginning_ */}
+        <div className="mt-2 sm:mt-6">
+          <InstagramFeed />
         </div>
       </div>
     </div>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="thinkPalmSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE8D8" />
+      <stop offset="60%" stop-color="#F5C5A3" />
+      <stop offset="100%" stop-color="#E8AF8A" />
+    </linearGradient>
+  </defs>
+  <!-- Noto Thinking Hand Pose: Thumb up on jaw, Index finger resting under chin, other fingers curled -->
+  <g>
+    <!-- Thumb (pointing up on left) -->
+    <path
+      d="M 28 66 
+         C 20 62 14 50 16 34 
+         C 17 22 26 18 32 24 
+         C 37 29 36 40 37 50
+         Z"
+      fill="url(#thinkPalmSkin)"
+      stroke="#1A1A1A"
+      stroke-width="4.5"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <!-- Main Hand: Index finger extended right under chin + curled fist below -->
+    <path
+      d="M 34 46 
+         C 42 42 56 36 74 34 
+         C 84 33 90 40 86 48 
+         C 81 54 70 56 60 56 
+         C 68 57 74 62 72 68 
+         C 70 74 62 76 54 75 
+         C 60 76 64 82 60 88 
+         C 55 93 45 93 38 88 
+         C 30 83 26 74 28 64 
+         Z"
+      fill="url(#thinkPalmSkin)"
+      stroke="#1A1A1A"
+      stroke-width="4.5"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <!-- Finger separation creases -->
+    <!-- Middle finger crease -->
+    <path d="M 52 56 C 58 64 68 64 72 67" fill="none" stroke="#DEA27D" stroke-width="2.5" stroke-linecap="round" />
+    <!-- Ring finger crease -->
+    <path d="M 46 74 C 52 80 60 81 60 87" fill="none" stroke="#DEA27D" stroke-width="2.5" stroke-linecap="round" />
+    <!-- Index knuckle highlight -->
+    <path d="M 40 44 C 50 40 65 37 78 37" fill="none" stroke="#FDE8D8" stroke-width="2" stroke-linecap="round" />
+  </g>
+</svg>
