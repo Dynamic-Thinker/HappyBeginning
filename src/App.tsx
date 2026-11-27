@@ -7,6 +7,7 @@ import StructuredData from './components/StructuredData'
 import ScrollToTop from './components/ScrollToTop'
 import MascotWidget from './components/Mascot'
 import PageLoader from './components/PageLoader'
+import RouteTransitionLoader from './components/RouteTransitionLoader'
 import ErrorBoundary from './components/ErrorBoundary'
 
 // Route-level code-splitting
@@ -35,6 +36,9 @@ export default function App() {
           className="min-h-screen relative selection:bg-[#015de4] selection:text-white"
           style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}
         >
+          {/* Route Transition Wireframe Loader for all internal navigation */}
+          <RouteTransitionLoader />
+
           {/* Scroll To Top on route transition */}
           <ScrollToTop />
 

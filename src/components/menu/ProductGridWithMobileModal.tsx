@@ -198,7 +198,7 @@ export default function ProductGridWithMobileModal({
                         href={SHOP_INFO.swiggyUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex-1 py-3 px-4 min-h-[44px] rounded-2xl bg-[#F07D10] dark:bg-neutral-800 hover:bg-[#F39130] active:scale-97 text-white text-xs font-bold shadow-md border border-white/10 flex items-center justify-center gap-1.5 transition-all"
+                        className="flex-1 py-3 px-4 min-h-[44px] rounded-2xl bg-[#F39130] dark:bg-neutral-800 hover:bg-[#F07D10] active:scale-97 text-white text-xs font-bold shadow-md border border-white/10 flex items-center justify-center gap-1.5 transition-all"
                       >
                         <MapPin size={15} />
                         <span>Swiggy</span>
@@ -207,7 +207,7 @@ export default function ProductGridWithMobileModal({
                         href={SHOP_INFO.zomatoUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex-1 py-3 px-4 min-h-[44px] rounded-2xl bg-red-700 hover:bg-[#E23744] active:scale-97 text-white text-xs font-bold shadow-md flex items-center justify-center gap-1.5 transition-all"
+                        className="flex-1 py-3 px-4 min-h-[44px] rounded-2xl bg-[#E23744] hover:bg-red-700 active:scale-97 text-white text-xs font-bold shadow-md flex items-center justify-center gap-1.5 transition-all"
                       >
                         <ShoppingBag size={15} />
                         <span>Zomato</span>

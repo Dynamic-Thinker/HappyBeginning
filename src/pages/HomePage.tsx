@@ -317,7 +317,7 @@ export default function HomePage() {
           </h2>
 
           <p className="text-xs sm:text-sm text-[#604E4B] dark:text-slate-300 max-w-xl mx-auto font-light leading-relaxed">
-            Visit our shop at Pari Salai, Mogappair East for warm takeaway, or order fresh layered bowl cakes and waffles directly to your doorstep via Zomato and District.
+            Visit our shop at Pari Salai, Mogappair East for warm takeaway, or order fresh layered bowl cakes and waffles directly to your doorstep via Swiggy and Zomato.
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -325,7 +325,7 @@ export default function HomePage() {
               href={SHOP_INFO.swiggyUrl}
               target="_blank"
               rel="noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#F07D10] dark:bg-neutral-800 hover:bg-[#F39130] text-white font-bold text-sm shadow-xl shadow-blue-900/20 border border-white/10 active:scale-95 transition-all"
+              className="sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#F39130] dark:bg-neutral-800 hover:bg-[#F07D10] text-white font-bold text-sm shadow-xl shadow-blue-900/20 border border-white/10 active:scale-95 transition-all"
             >
               <MapPin size={18} />
               <span>Order on Swiggy</span>
@@ -334,7 +334,7 @@ export default function HomePage() {
               href={SHOP_INFO.zomatoUrl}
               target="_blank"
               rel="noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-red-700 hover:bg-[#E23744] text-white font-bold text-sm shadow-xl shadow-red-900/20 active:scale-95 transition-all"
+              className="sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#E23744] hover:bg-red-700 text-white font-bold text-sm shadow-xl shadow-red-900/20 active:scale-95 transition-all"
             >
               <ShoppingBag size={18} />
               <span>Order on Zomato</span>

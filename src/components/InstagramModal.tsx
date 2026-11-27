@@ -16,18 +16,55 @@ interface InstagramModalProps {
   reel: ReelDisplayData | null
   isOpen: boolean
   onClose: () => void
+  onNext?: () => void
+  onPrev?: () => void
 }
 
 export default function InstagramModal({
   reel,
   isOpen,
   onClose,
+  onNext,
+  onPrev,
 }: InstagramModalProps) {
   const [isMuted, setIsMuted] = useState(true)
   const [isPlaying, setIsPlaying] = useState(true)
   const [videoError, setVideoError] = useState(false)
   const [isVideoLoaded, setIsVideoLoaded] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
+
+  // Touch swipe gesture refs for mobile view
+  const touchStartXRef = useRef(0)
+  const touchStartYRef = useRef(0)
+  const touchStartTimeRef = useRef(0)
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length !== 1) return
+    touchStartXRef.current = e.touches[0].clientX
+    touchStartYRef.current = e.touches[0].clientY
+    touchStartTimeRef.current = Date.now()
+  }
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (!touchStartXRef.current) return
+    const deltaX = e.changedTouches[0].clientX - touchStartXRef.current
+    const deltaY = e.changedTouches[0].clientY - touchStartYRef.current
+    const deltaTime = Date.now() - touchStartTimeRef.current
+
+    // Horizontal swipe gesture detection: >40px horizontal distance, mostly horizontal ratio, within 750ms
+    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2 && deltaTime < 750) {
+      if (deltaX < 0) {
+        // Swiped Left -> Advance to next reel
+        onNext?.()
+      } else {
+        // Swiped Right -> Go to previous reel
+        onPrev?.()
+      }
+    }
+
+    touchStartXRef.current = 0
+    touchStartYRef.current = 0
+  }
 
   // Reset video and autoplay on open or reel change
   useEffect(() => {
@@ -110,8 +147,10 @@ export default function InstagramModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.93, y: 14 }}
           transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           className="relative w-full max-w-[360px] sm:max-w-[390px] h-[72vh] sm:h-[76vh] max-h-[620px] bg-black rounded-3xl overflow-hidden shadow-2xl border border-white/20 z-10 my-auto mx-auto flex flex-col justify-center items-center"
-          style={{ overflow: 'hidden', touchAction: 'none' }}
+          style={{ overflow: 'hidden', touchAction: 'pan-y' }}
         >
           {/* =============================================================== */}
           {/* TOP GLASS OVERLAY BLOCK: Hides Instagram top bar, preserves     */}

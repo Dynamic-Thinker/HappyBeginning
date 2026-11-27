@@ -117,7 +117,7 @@ export default function Navbar() {
         className={`fixed top-0 left-0 right-0 z-[1000] transition-all duration-300 ${
           isScrolled
             ? 'py-2 bg-[#FFFDF9]/95 dark:bg-[#070d1e]/95 backdrop-blur-md shadow-md border-b border-blue-100/60 dark:border-neutral-800'
-            : 'py-3 sm:py-3.5 bg-[#FFFDF9]/90 dark:bg-[#070d1e]/90 backdrop-blur-sm border-b border-blue-100/30'
+            : 'py-2 sm:py-3.5 bg-[#FFFDF9]/90 dark:bg-[#070d1e]/90 backdrop-blur-sm border-b border-blue-100/30'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -250,8 +250,8 @@ export default function Navbar() {
                 onClick={handleOrderOnline}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#015de4] hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 active:scale-98 transition-all min-h-[44px]"
               >
-                <ShoppingBag size={14} />
                 <span>Order Online</span>
+                <ShoppingBag size={14} />
               </a>
             </div>
 
@@ -416,7 +416,11 @@ export default function Navbar() {
                               key={cat.href}
                               to={cat.href}
                               onClick={() => setMobileOpen(false)}
-                              className="min-h-[30px] flex items-center px-2.5 py-1 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-[#015de4] hover:bg-blue-50/60 dark:hover:bg-neutral-800/60 transition-colors truncate"
+                              className={`min-h-[30px] flex items-center px-2.5 py-1 rounded-lg text-xs font-medium transition-colors truncate ${
+                                location.pathname.includes(cat.href)
+                                  ? "bg-blue-50 dark:bg-neutral-800 text-[#015de4]"
+                                  : "text-slate-700 dark:text-slate-300 hover:text-[#015de4] hover:bg-blue-50/60 dark:hover:bg-neutral-800/60"
+                              }`}
                             >
                               {cat.label}
                             </Link>
@@ -441,7 +445,22 @@ export default function Navbar() {
                     </Link>
                   </motion.div>
 
-                  {/* 4. Order Online Item */}
+                  {/* 4. Contact Us Item */}
+                  <motion.div variants={mobileItemVariants}>
+                    <Link
+                      to="/locations/mogappair-east/"
+                      onClick={() => setMobileOpen(false)}
+                      className={`min-h-[40px] flex items-center px-3 py-2 rounded-xl text-sm font-semibold transition-all ${
+                        location.pathname.startsWith('/locations/mogappair-east/')
+                          ? 'bg-blue-50 dark:bg-neutral-800 text-[#015de4]'
+                          : 'text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-neutral-800/60'
+                      }`}
+                    >
+                      Contact Us
+                    </Link>
+                  </motion.div>
+
+                  {/* 5. Order Online Item */}
                   <motion.div variants={mobileItemVariants} className="pt-2">
                     <a
                       href={SHOP_INFO.swiggyUrl}
@@ -451,8 +470,8 @@ export default function Navbar() {
                       }}
                       className="w-full min-h-[40px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#015de4] hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 transition-all"
                     >
-                      <ShoppingBag size={14} />
                       <span>Order Online</span>
+                      <ShoppingBag size={14} />
                     </a>
                   </motion.div>
                 </motion.div>
@@ -460,7 +479,14 @@ export default function Navbar() {
 
               {/* Subtle Bottom Accent */}
               <div className="px-4 py-12 border-t border-slate-200/40 dark:border-neutral-800/50 text-[10px] text-slate-400 dark:text-slate-600 text-center font-medium">
-                Unit of ARH Solutions Pvt Ltd
+                <a
+                  href="https://www.arhtraininginstitute.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[9px] sm:text-[10px] md:text-[10.5px] font-bold tracking-wider text-slate-500 dark:text-blue-300 hover:text-[#015de4] dark:hover:text-blue-200 transition-colors uppercase leading-none mt-0.5 sm:mt-1 hover:underline"
+                >
+                  UNIT OF ARH SOLUTIONS PVT LTD
+                </a>
               </div>
             </motion.div>
           </div>

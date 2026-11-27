@@ -43,6 +43,22 @@ export default function InstagramFeed() {
     setIsModalOpen(true)
   }, [])
 
+  // Transition to next reel (for swipe left on mobile)
+  const handleNextReel = useCallback(() => {
+    if (!activeReel || allReels.length === 0) return
+    const currentIndex = allReels.findIndex((r) => r.id === activeReel.id)
+    const nextIndex = (currentIndex + 1) % allReels.length
+    setActiveReel(allReels[nextIndex])
+  }, [activeReel, allReels])
+
+  // Transition to previous reel (for swipe right on mobile)
+  const handlePrevReel = useCallback(() => {
+    if (!activeReel || allReels.length === 0) return
+    const currentIndex = allReels.findIndex((r) => r.id === activeReel.id)
+    const prevIndex = (currentIndex - 1 + allReels.length) % allReels.length
+    setActiveReel(allReels[prevIndex])
+  }, [activeReel, allReels])
+
   // Measure track dimensions for seamless continuous loops
   const updateMetrics = useCallback(() => {
     if (desktopTrackRef.current) {
@@ -597,6 +613,8 @@ export default function InstagramFeed() {
         reel={activeReel}
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
+        onNext={handleNextReel}
+        onPrev={handlePrevReel}
       />
     </section>
   )

@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, ShoppingBag, Sparkles } from 'lucide-react'
@@ -45,6 +45,37 @@ export default function HeroHomeSection() {
   const storeStatus = useStoreStatus()
   const [isVideoLoaded, setIsVideoLoaded] = useState(false)
 
+  // Direct Zomato app launch on mobile, web page redirect on desktop
+  const handleZomatoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const userAgent = typeof navigator !== 'undefined' ? navigator.userAgent : ''
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(userAgent)
+
+    if (isMobile) {
+      e.preventDefault()
+      const isAndroid = /Android/i.test(userAgent)
+      const isIOS = /iPhone|iPad|iPod/i.test(userAgent)
+
+      if (isAndroid) {
+        // Direct intent scheme launches the native Zomato Android app or falls back to web
+        const intentUrl =
+          'intent://www.zomato.com/chennai/happy-beginning-mogappair#Intent;package=com.application.zomato;scheme=https;S.browser_fallback_url=https%3A%2F%2Fwww.zomato.com%2Fchennai%2Fhappy-beginning-mogappair;end;'
+        window.location.href = intentUrl
+      } else if (isIOS) {
+        // iOS custom URL scheme with web fallback
+        const appUrl = 'zomato://www.zomato.com/chennai/happy-beginning-mogappair'
+        const start = Date.now()
+        window.location.href = appUrl
+        setTimeout(() => {
+          if (Date.now() - start < 1500) {
+            window.location.href = SHOP_INFO.zomatoUrl
+          }
+        }, 700)
+      } else {
+        window.location.href = SHOP_INFO.zomatoUrl
+      }
+    }
+  }
+
   // Play video whenever Hero enters view
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -76,30 +107,29 @@ export default function HeroHomeSection() {
     >
       {/* Background Decorative Layer (Glows & SVG Accents) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Mobile View: High-visibility transparent background video */}
-        <div className="block lg:hidden absolute inset-0 w-full h-full overflow-hidden">
+        {/* Mobile View: High-visibility transparent background video with restored original mild tint & blur */}
+        <div className="block lg:hidden absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
+          {/* User's customized video position preserved */}
           <video
             ref={videoMobileRef}
-            src="/assets/hero/dessert_commercial.mp4"
+            src="/assets/hero/dessert_commercial-nobg.webm"
             autoPlay
             playsInline
             muted
-            loop
-            className="w-full h-full object-cover opacity-75 dark:opacity-60 scale-105"
+            className="absolute left-14 top-25 h-full w-[100vw] sm:w-[85vw] max-w-none object-cover object-[5%_center] opacity-100 dark:opacity-95 scale-105"
           />
+
+          {/* Restored original background blur & mild tint from latest commit 
           <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/70 via-[#FFFDF9]/40 to-[#FFFDF9]/90 dark:from-[#070d1e]/80 dark:via-[#070d1e]/50 dark:to-[#070d1e]/90 backdrop-blur-[0.5px]" />
+        */}
         </div>
 
         {/* Decorative Assets */}
         <HeroDecorations />
-
-        {/* Soft Ambient Pastel Glows */}
-        <div className="absolute top-1/4 -left-20 w-80 h-80 rounded-full bg-blue-300/15 dark:bg-blue-600/10 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-1/4 -right-20 w-80 h-80 rounded-full bg-pink-300/15 dark:bg-pink-600/10 blur-3xl pointer-events-none" />
       </div>
 
       {/* Main Hero Content Container: Divided into two equal visual regions on desktop */}
-      <div className="relative z-10 flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full pt-20 lg:pt-20 pb-6 lg:pb-3 hb-content">
+      <div className="relative z-10 flex-1 flex flex-col justify-between px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full pt-18 sm:pt-20 lg:pt-20 pb-2 sm:pb-6 lg:pb-3 hb-content">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 xl:gap-14 items-center my-auto w-full">
           
           {/* Left Visual Region: Video occupying the left division matching user's red box dimensions on desktop */}
@@ -136,6 +166,7 @@ export default function HeroHomeSection() {
               </div>
             </div>
           </div>
+
           <motion.div
             initial={{ scale: 0, rotate: -15, opacity: 0 }}
             animate={{
@@ -148,18 +179,18 @@ export default function HeroHomeSection() {
               rotate: { duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: 0.6 },
               opacity: { duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: 0.6 },
             }}
-            className="absolute top-115 -right-3 sm:-right-12 pointer-events-none select-none z-10"
+            className="hidden lg:block absolute top-115 -right-3 sm:-right-12 pointer-events-none select-none z-10"
           >
             <Sparkles
               className="w-7 h-7 sm:w-9 sm:h-9 text-amber-400 fill-none drop-shadow-[0_0_8px_rgba(251,191,36,0.65)]"
             />
           </motion.div>
 
-          {/* Right Visual Region: Hero content positioned centrally within the right region */}
-          <div className="relative space-y-4 lg:space-y-3.5 xl:space-y-4.5 text-center lg:text-left py-2 flex flex-col justify-center lg:items-start items-center">
+          {/* Right Visual Region: Hero content (user's position changes preserved) */}
+          <div className="relative -mt-29 sm:mt-0 rounded-xl p-4 sm:p-0 space-y-3.5 sm:space-y-4 lg:space-y-3.5 xl:space-y-4.5 text-left py-2 flex flex-col justify-center items-start pl-[1vw] xs:pl-[28vw] sm:pl-[34vw] lg:pl-0 w-full">
             
-            {/* Decorative Sparkles in Right Division (different size, position, and orientation) */}
-            {/* 1. Medium Pink Sparkle - Upper Right Corner */}
+            {/* Decorative Elements on the Left Side of Texts for Mobile (and right on desktop) */}
+            {/* 1. Pink Sparkle Doodle - Mobile: Left of Heading; Desktop: Upper Right Corner */}
             <motion.img
               initial={{ scale: 0, rotate: 10 }}
               animate={{ scale: 1, rotate: -18 }}
@@ -167,104 +198,104 @@ export default function HeroHomeSection() {
               src="/assets/hb/doodle-sparkle-pink.svg"
               alt=""
               aria-hidden="true"
-              className="absolute top-15 -right-3 sm:-right-8 w-7 h-7 sm:w-9 sm:h-9 pointer-events-none select-none z-10 drop-shadow-sm opacity-95"
+              className="absolute -left-6 xs:-left-8 top-1 lg:left-auto lg:top-15 lg:-right-8 w-6 h-6 xs:w-7 xs:h-7 sm:w-9 sm:h-9 pointer-events-none select-none z-10 drop-shadow-sm opacity-90"
             />
 
-            {/* 2. Medium-Small Blue Sparkle - Middle Right near features */}
+            {/* 2. Sprinkles / Cupcake Doodle - Mobile: Left of Content; Desktop: Middle Right */}
             <motion.img
               initial={{ scale: 0, rotate: 20 }}
-              animate={{ scale: 1, rotate: -30 }}
+              animate={{ scale: 1, rotate: -25 }}
               transition={{ duration: 0.6, delay: 0.45 }}
-              src="/assets/hb/cupcake-line-art.svg"
+              src="/assets/hb/doodle-sprinkles.svg"
               alt=""
               aria-hidden="true"
-              className="absolute top-1/2 -right-3 sm:right-4 w-6 h-6 sm:w-7 sm:h-7 pointer-events-none select-none z-10 drop-shadow-xs opacity-85"
+              className="absolute -left-5 xs:-left-7 top-[52%] lg:left-auto lg:top-1/2 lg:-right-3 sm:right-4 w-6 h-6 xs:w-7 xs:h-7 pointer-events-none select-none z-10 drop-shadow-xs opacity-80"
             />
 
-            {/* 3. Small Pink Sparkle - Bottom Right near buttons */}
+            {/* 3. Chocolate Chunk - Mobile: Left of CTA Buttons; Desktop: Bottom Right */}
             <motion.img
               initial={{ scale: 0, rotate: -15 }}
-              animate={{ scale: 1, rotate: 25 }}
+              animate={{ scale: 1, rotate: 20 }}
               transition={{ duration: 0.6, delay: 0.5 }}
-              src="/assets/hb/doodle-sparkle-pink.svg"
+              src="/assets/hb/chocolate-chunk.svg"
               alt=""
               aria-hidden="true"
-              className="absolute -bottom-4 right-3 sm:right-2 w-5.5 h-5.5 sm:w-6.5 sm:h-6.5 pointer-events-none select-none z-10 opacity-75"
+              className="absolute -left-5 xs:-left-7 bottom-3 lg:left-auto lg:-bottom-4 lg:right-3 sm:right-2 w-5 h-5 xs:w-6 xs:h-6 sm:w-6.5 sm:h-6.5 pointer-events-none select-none z-10 opacity-75"
             />
             
-            {/* Live Status Pill with Dynamic IST Real-Time Status */}
+            {/* Live Status Pill with Dynamic IST Real-Time Status (Size strictly preserved) */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 dark:bg-neutral-900/90 backdrop-blur-md border border-blue-200/80 dark:border-neutral-700 text-xs font-semibold shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-white/90 dark:bg-neutral-900/90 backdrop-blur-md border border-blue-200/80 dark:border-neutral-700 text-[11px] sm:text-xs font-semibold shadow-xs"
             >
               {storeStatus.isOpen ? (
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 animate-pulse" />
               ) : (
-                <span className="w-2 h-2 rounded-full bg-rose-500" />
+                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-rose-500" />
               )}
               <span className={storeStatus.isOpen ? 'text-[#015de4] dark:text-[#3b82f6] font-bold' : 'text-rose-600 dark:text-rose-400 font-bold'}>
                 {storeStatus.text}
               </span>
             </motion.div>
 
-            {/* Main H1 Headline with Calligraphy Flourish */}
+            {/* Main H1 Headline with Increased Text Size on Mobile */}
             <motion.div
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
               <h1
-                className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-black text-[#1E100D] dark:text-white leading-[1.08] tracking-tight drop-shadow-xs"
+                className="text-[38px] xs:text-[32px] sm:text-4xl lg:text-5xl xl:text-6xl font-black text-[#1E100D] dark:text-white leading-[1.08] tracking-tight drop-shadow-xs"
                 style={{ fontFamily: 'var(--font-heading)' }}
               >
                 A Sweet Start to{' '}
-                <span className="font-calligraphy block sm:inline-block text-[#015de4] dark:text-[#3b82f6] text-5xl sm:text-6xl lg:text-6xl xl:text-7xl font-bold not-italic hover:scale-105 transition-transform origin-left drop-shadow-xs">
+                <span className="font-calligraphy block sm:inline-block text-[#015de4] dark:text-[#3b82f6] text-[48px] xs:text-[44px] sm:text-5xl lg:text-6xl xl:text-7xl font-bold not-italic hover:scale-105 transition-transform origin-left drop-shadow-xs">
                   Every Moment
                 </span>
               </h1>
             </motion.div>
 
-            {/* Tagline */}
+            {/* Tagline with Increased Text Size on Mobile */}
             <motion.p
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-sm sm:text-base lg:text-base xl:text-lg text-[#2E201D] dark:text-slate-100 font-bold leading-relaxed max-w-xl mx-auto lg:mx-0 drop-shadow-xs"
+              className="text-base xs:text-[17px] sm:text-base lg:text-base xl:text-lg text-[#2E201D] dark:text-slate-100 font-bold leading-relaxed max-w-[280px] xs:max-w-[320px] sm:max-w-md lg:max-w-xl mx-0 drop-shadow-xs"
             >
-              Layered 500 ml bowl cakes, crisp chocolate-loaded Belgian waffles and viral Choco Laban bowls, handcrafted with love in Mogappair East.
+              Layered 500 ml bowl cakes, crisp chocolate-loaded Belgian waffles and viral Choco Laban bowls, handcrafted with love in<br/>Mogappair East.
             </motion.p>
 
-            {/* Quick Micro Features Pills */}
+            {/* Quick Micro Features Pills: Placed below text content on mobile and desktop (maintained same size) */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.28 }}
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1 text-xs font-semibold text-[#241411] dark:text-slate-200"
+              className="flex flex-col sm:flex-row sm:flex-wrap items-start lg:justify-start gap-1.5 sm:gap-2 pt-0.5 text-[11px] sm:text-xs font-semibold text-[#241411] dark:text-slate-200"
             >
-              <span className="px-3 py-1 rounded-full bg-blue-50/90 dark:bg-blue-950/70 border border-blue-200/70 text-[#015de4] dark:text-[#3b82f6] shadow-xs backdrop-blur-xs">
-                ✓ 500 ml Bowl Cakes
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-amber-50/90 dark:bg-amber-950/70 border border-amber-200/70 text-amber-800 dark:text-amber-300 shadow-xs backdrop-blur-xs w-fit">
+                <span className="text-[10px] font-bold">✓</span> Belgian Waffles
               </span>
-              <span className="px-3 py-1 rounded-full bg-pink-50/90 dark:bg-pink-950/70 border border-pink-200/70 text-[#FF4D6D] dark:text-pink-300 shadow-xs backdrop-blur-xs">
-                ✓ Authentic Choco Laban
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-pink-50/90 dark:bg-pink-950/70 border border-pink-200/70 text-[#FF4D6D] dark:text-pink-300 shadow-xs backdrop-blur-xs w-fit">
+                <span className="text-[10px] font-bold">✓</span> Viral Choco Laban
               </span>
-              <span className="px-3 py-1 rounded-full bg-amber-50/90 dark:bg-amber-950/70 border border-amber-200/70 text-amber-800 dark:text-amber-300 shadow-xs backdrop-blur-xs">
-                ✓ Fresh Belgian Waffles
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-blue-50/90 dark:bg-blue-950/70 border border-blue-200/70 text-[#015de4] dark:text-[#3b82f6] shadow-xs backdrop-blur-xs w-fit">
+                <span className="text-[10px] font-bold">✓</span> 500 ml Bowl Cakes
               </span>
             </motion.div>
 
-            {/* Primary Action Buttons: Explore Full Menu & Order on Zomato */}
+            {/* Desktop Action Buttons in content flow (Desktop-only; on mobile placed at bottom-right above ribbon) */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.35 }}
-              className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 w-full sm:w-auto"
+              className="hidden lg:flex flex-row items-center justify-start gap-4 pt-2 w-auto"
             >
               <Link
                 to="/menu/"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-[#015de4] hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-500/25 active:scale-95 transition-all"
-              >
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white hover:bg-[#015de4] hover:text-[#ffffff] border border-[#015de4] text-[#015de4] font-bold text-sm shadow-lg shadow-blue-500/25 active:scale-95 transition-all w-fit"
+              >{/*bg-white hover:bg-blue-50 border border-[#015de4] text-[#015de4]*/}
                 <span>Explore Full Menu</span>
                 <ArrowRight size={16} />
               </Link>
@@ -273,15 +304,45 @@ export default function HeroHomeSection() {
                 href={SHOP_INFO.zomatoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#E23744] hover:bg-[#c92834] text-white font-bold text-sm shadow-md shadow-red-500/20 active:scale-95 transition-all"
+                onClick={handleZomatoClick}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-[#015de4] hover:text-[#ffffff] border border-[#015de4] text-[#015de4] font-bold text-sm shadow-md shadow-blue-500/20 active:scale-95 transition-all w-fit"
               >
-                <ShoppingBag size={16} />
                 <span>Order on Zomato</span>
+                <ShoppingBag size={16} />
               </a>
             </motion.div>
 
           </div>
         </div>
+
+        {/* Mobile View: Redirect buttons placed at the bottom right (above the ribbon), both exact same size with matching section colors */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.35 }}
+          className="flex lg:hidden flex-col items-start gap-1.5 pt-1 pb-1 pr-2 z-20 w-full"
+        >
+          <div className="flex flex-col items-end gap-1.5">
+            <Link
+              to="/menu/"
+              className="w-[152px] h-[36px] inline-flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-blue-50 border border-[#015de4] text-[#015de4] font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 transition-all"
+            >
+              <span>Explore Full Menu</span>
+              <ArrowRight size={14} />
+            </Link>
+            
+            <a
+              href={SHOP_INFO.zomatoUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={handleZomatoClick}
+              className="w-[152px] h-[36px] inline-flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-blue-50 border border-[#015de4] text-[#015de4] font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 transition-all"
+            >
+              <span>Order on Zomato</span>
+              <ShoppingBag size={14} className="text-[#FF4D6D]" />
+            </a>
+          </div>
+        </motion.div>
       </div>
 
       {/* Continuous Scrolling Brand Word Ribbon at Bottom */}

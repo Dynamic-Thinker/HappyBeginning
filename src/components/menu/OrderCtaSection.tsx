@@ -38,7 +38,7 @@ export default function OrderCtaSection({
           href={SHOP_INFO.swiggyUrl}
           target="_blank"
           rel="noreferrer"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 min-h-[44px] rounded-2xl bg-[#F07D10] dark:bg-neutral-800 hover:bg-[#F39130] text-white text-xs font-bold shadow-md border border-white/10 active:scale-95 transition-all"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 min-h-[44px] rounded-2xl bg-[#F39130] dark:bg-neutral-800 hover:bg-[#F07D10] text-white text-xs font-bold shadow-md border border-white/10 active:scale-95 transition-all"
         >
           <MapPin size={16} />
           <span>Order on Swiggy</span>
@@ -47,7 +47,7 @@ export default function OrderCtaSection({
           href={SHOP_INFO.zomatoUrl}
           target="_blank"
           rel="noreferrer"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 min-h-[44px] rounded-2xl bg-red-700 hover:bg-[#E23744] text-white text-xs font-bold shadow-md active:scale-95 transition-all"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 min-h-[44px] rounded-2xl bg-[#E23744] hover:bg-red-700 text-white text-xs font-bold shadow-md active:scale-95 transition-all"
         >
           <ShoppingBag size={16} />
           <span>Order on Zomato</span>

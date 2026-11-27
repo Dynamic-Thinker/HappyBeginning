@@ -10,7 +10,7 @@ export default function StructuredData() {
       name: 'Happy Beginning',
       slogan: 'A Sweet Start to Every Moment',
       description: 'Dessert shop in Mogappair East, Chennai, serving bowl cakes, waffles, Truffle Delight brownie cups, Choco Laban bowls, mini pancakes, shakes and mojitos.',
-      url: 'https://[DOMAIN]/',
+      url: 'https://happybeginningdesserts.in/',
       telephone: '+91 90804 88727',
       servesCuisine: ['Desserts', 'Waffles', 'Cakes'],
       priceRange: '₹49 - ₹299',
@@ -43,7 +43,7 @@ export default function StructuredData() {
           closes: '23:00',
         },
       ],
-      hasMenu: 'https://[DOMAIN]/menu/',
+      hasMenu: 'https://happybeginningdesserts.in/menu/',
       founder: [
         { '@type': 'Person', name: 'Ambika' },
         { '@type': 'Person', name: 'Hari Haran' },
@@ -75,7 +75,7 @@ export default function StructuredData() {
       '@context': 'https://schema.org',
       '@type': 'Menu',
       name: 'Happy Beginning Menu',
-      url: 'https://[DOMAIN]/menu/',
+      url: 'https://happybeginningdesserts.in/menu/',
       inLanguage: 'en',
       hasMenuSection: [
         {
@@ -189,7 +189,7 @@ export default function StructuredData() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://[DOMAIN]/',
+        item: 'https://happybeginningdesserts.in/',
       },
     ]
 
@@ -202,7 +202,7 @@ export default function StructuredData() {
         '@type': 'ListItem',
         position: index + 2,
         name: formattedName,
-        item: `https://[DOMAIN]/${pathParts.slice(0, index + 1).join('/')}`,
+        item: `https://happybeginningdesserts.in/${pathParts.slice(0, index + 1).join('/')}`,
       })
     })
 

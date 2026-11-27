@@ -1,5 +1,5 @@
 # robots.txt for Happy Beginning (Dessert Shop in Mogappair East, Chennai)
-# https://[DOMAIN]/
+# https://happybeginningdesserts.in/
 # Optimized for Search Engine (SEO), Answer Engine (AEO), and Generative AI (GEO) discovery
 
 User-agent: *
@@ -58,4 +58,4 @@ User-agent: Meta-ExternalAgent
 Allow: /
 
 # XML Sitemap
-Sitemap: https://[DOMAIN]/sitemap.xml
+Sitemap: https://happybeginningdesserts.in/sitemap.xml

@@ -25,7 +25,7 @@ export default function Footer() {
               <img
                 src="/assets/logo_footer.svg"
                 alt="Happy Beginning Logo"
-                className="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow shrink-0 rounded-full"
+                className="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow shrink-0 rounded-full scale-[1.2]"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/assets/logo_footer.png'
                 }}
@@ -216,7 +216,12 @@ export default function Footer() {
           </p>
 
           {/* Developer Credit: Aligned right on desktop (with mascot clearance), Underneath & Centered on mobile */}
-          <div className="text-center md:text-right">
+          <div className="flex items-center justify-center md:justify-end gap-2">
+            <img
+              src="/assets/logo/ausdauerLogo.webp"
+              alt="Ausdauer Groups Logo"
+              className="w-8 h-8 object-contain drop-shadow shrink-0 rounded-full"
+            />
             <a
               href="https://www.ausdauergroups.in/"
               target="_blank"
