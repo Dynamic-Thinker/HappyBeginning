@@ -112,7 +112,7 @@ export default function HeroHomeSection() {
           {/* User's customized video position preserved */}
           <video
             ref={videoMobileRef}
-            src="/assets/hero/dessert_commercial-nobg.webm"
+            src="/assets/hero/dessert_commercial_mobile.webm"
             autoPlay
             playsInline
             muted
