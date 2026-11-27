@@ -32,7 +32,7 @@ interface OrbitalItem {
 const CATEGORY_ORBITAL_ELEMENTS: Record<string, OrbitalItem[]> = {
   'bowl-cakes': [
     {
-      src: '/assets/menu/floating/bowl_cake_item_1.png',
+      src: '/assets/menu/floating/bowl_cake_item_9.png',
       deltaTheta: -0.42,
       desktop: { radiusX: 560, radiusY: 110, yOffset: -145, size: 82, baseRotate: -14 },
       mobile: { radiusX: 125, radiusY: 40, yOffset: -185, size: 42, baseRotate: -10 },
@@ -44,7 +44,7 @@ const CATEGORY_ORBITAL_ELEMENTS: Record<string, OrbitalItem[]> = {
       mobile: { radiusX: 135, radiusY: 45, yOffset: -165, size: 44, baseRotate: 14 },
     },
     {
-      src: '/assets/menu/floating/bowl_cake_item_14.png',
+      src: '/assets/menu/floating/bowl_cake_item_13.png',
       deltaTheta: 0.48,
       desktop: { radiusX: 550, radiusY: 110, yOffset: 145, size: 74, baseRotate: 8 },
       mobile: { radiusX: 130, radiusY: 45, yOffset: 195, size: 44, baseRotate: 6 },
@@ -52,19 +52,19 @@ const CATEGORY_ORBITAL_ELEMENTS: Record<string, OrbitalItem[]> = {
   ],
   'choco-laban': [
     {
-      src: '/assets/menu/floating/choco_laban_item_1.png',
+      src: '/assets/menu/floating/choco_laban_item_3.png',
       deltaTheta: -0.40,
       desktop: { radiusX: 570, radiusY: 115, yOffset: -140, size: 84, baseRotate: 10 },
       mobile: { radiusX: 128, radiusY: 42, yOffset: -188, size: 44, baseRotate: 12 },
     },
     {
-      src: '/assets/menu/floating/choco_laban_item_4.png',
+      src: '/assets/menu/floating/choco_item_4.png',
       deltaTheta: 0.08,
       desktop: { radiusX: 620, radiusY: 135, yOffset: 10, size: 86, baseRotate: -14 },
       mobile: { radiusX: 138, radiusY: 46, yOffset: -160, size: 46, baseRotate: -8 },
     },
     {
-      src: '/assets/menu/floating/choco_laban_item_14.png',
+      src: '/assets/menu/floating/choco_laban_item_13.png',
       deltaTheta: 0.46,
       desktop: { radiusX: 555, radiusY: 115, yOffset: 140, size: 72, baseRotate: 12 },
       mobile: { radiusX: 132, radiusY: 44, yOffset: 198, size: 44, baseRotate: 10 },
@@ -72,7 +72,7 @@ const CATEGORY_ORBITAL_ELEMENTS: Record<string, OrbitalItem[]> = {
   ],
   'truffle-delight': [
     {
-      src: '/assets/menu/floating/truffle_item_1.png',
+      src: '/assets/menu/floating/choco_laban_item_31.png',
       deltaTheta: -0.44,
       desktop: { radiusX: 565, radiusY: 110, yOffset: -150, size: 80, baseRotate: -15 },
       mobile: { radiusX: 126, radiusY: 40, yOffset: -182, size: 42, baseRotate: -12 },
@@ -92,7 +92,7 @@ const CATEGORY_ORBITAL_ELEMENTS: Record<string, OrbitalItem[]> = {
   ],
   'waffles': [
     {
-      src: '/assets/menu/floating/waffle_item_1.png',
+      src: '/assets/menu/floating/choco_item_18.png',
       deltaTheta: -0.38,
       desktop: { radiusX: 575, radiusY: 120, yOffset: -140, size: 90, baseRotate: 14 },
       mobile: { radiusX: 130, radiusY: 44, yOffset: -186, size: 46, baseRotate: 14 },
@@ -104,7 +104,7 @@ const CATEGORY_ORBITAL_ELEMENTS: Record<string, OrbitalItem[]> = {
       mobile: { radiusX: 140, radiusY: 48, yOffset: -162, size: 44, baseRotate: -10 },
     },
     {
-      src: '/assets/menu/floating/waffle_item_15.png',
+      src: '/assets/menu/floating/waffle_item_8.png',
       deltaTheta: 0.44,
       desktop: { radiusX: 560, radiusY: 115, yOffset: 145, size: 76, baseRotate: 18 },
       mobile: { radiusX: 134, radiusY: 45, yOffset: 200, size: 44, baseRotate: 12 },
@@ -112,19 +112,19 @@ const CATEGORY_ORBITAL_ELEMENTS: Record<string, OrbitalItem[]> = {
   ],
   'stick-waffles': [
     {
-      src: '/assets/menu/floating/pancake_item_1.png',
+      src: '/assets/menu/floating/pancake_item_20.png',
       deltaTheta: -0.42,
       desktop: { radiusX: 555, radiusY: 110, yOffset: -145, size: 84, baseRotate: -8 },
       mobile: { radiusX: 125, radiusY: 40, yOffset: -184, size: 44, baseRotate: -8 },
     },
     {
-      src: '/assets/menu/floating/stick_waffle_item_1.png',
+      src: '/assets/menu/floating/stick_waffle_item_14.png',
       deltaTheta: 0.05,
       desktop: { radiusX: 610, radiusY: 135, yOffset: -10, size: 88, baseRotate: 16 },
       mobile: { radiusX: 136, radiusY: 46, yOffset: -166, size: 48, baseRotate: 12 },
     },
     {
-      src: '/assets/menu/floating/pancake_item_12.png',
+      src: '/assets/menu/floating/choco_tr.png',
       deltaTheta: 0.46,
       desktop: { radiusX: 550, radiusY: 110, yOffset: 140, size: 70, baseRotate: -12 },
       mobile: { radiusX: 130, radiusY: 42, yOffset: 194, size: 42, baseRotate: -10 },
