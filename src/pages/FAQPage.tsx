@@ -5,12 +5,12 @@ import FAQSection from '../sections/FAQSection'
 
 export default function FAQPage() {
   useEffect(() => {
-    document.title = 'Frequently Asked Questions | Happy Beginning Mogappair East'
+    document.title = 'FAQ | Questions About Happy Beginning | Mogappair East'
     const metaDesc = document.querySelector('meta[name="description"]')
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
-        'Find answers about Happy Beginning bowl cakes, Choco Laban, waffles, opening hours, takeaway, allergens and party orders in Mogappair East.'
+        'Questions about Happy Beginning dessert shop in Mogappair East, Chennai. Direct answers on opening hours, bowl cakes, waffles, allergens and takeaway.'
       )
     }
   }, [])

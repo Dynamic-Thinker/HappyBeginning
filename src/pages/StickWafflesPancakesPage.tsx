@@ -1,11 +1,9 @@
 ﻿import { useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { ShoppingBag, Sparkles } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import OrderCtaSection from '../components/menu/OrderCtaSection'
 import PageAtmosphere from '../components/PageAtmosphere'
 import ProductGridWithMobileModal from '../components/menu/ProductGridWithMobileModal'
-import { STICK_WAFFLE_ITEMS, MINI_PANCAKE_ITEMS, SHOP_INFO } from '../data/happyBeginningData'
+import { STICK_WAFFLE_ITEMS, MINI_PANCAKE_ITEMS } from '../data/happyBeginningData'
 
 export default function StickWafflesPancakesPage() {
   useEffect(() => {

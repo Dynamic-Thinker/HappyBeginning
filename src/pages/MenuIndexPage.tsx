@@ -1,6 +1,5 @@
 ﻿import { useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Sparkles, ShoppingBag } from 'lucide-react'
 import OrderCtaSection from '../components/menu/OrderCtaSection'
 import PageAtmosphere from '../components/PageAtmosphere'
 import MenuFullPageContainer from '../components/menu/MenuFullPageContainer'
@@ -13,7 +12,7 @@ export default function MenuIndexPage() {
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
-        'Explore the Happy Beginning dessert menu in Mogappair East: 500ml bowl cakes, viral Choco Laban, Belgian waffles, Truffle Delight cups, and mini pancakes.'
+        'See the Happy Beginning menu in Mogappair East: bowl cakes, Truffle Delight cups, waffles, Choco Laban, mini pancakes, shakes and mojitos.'
       )
     }
   }, [])

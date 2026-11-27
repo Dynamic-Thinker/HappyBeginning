@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Sparkles, ShoppingBag, MapPin, ChevronRight } from 'lucide-react'
+import { X, ShoppingBag, MapPin, ChevronRight } from 'lucide-react'
 import { MenuItem, SHOP_INFO } from '../../data/happyBeginningData'
 import { SkeletonImage } from '../Skeleton'
 

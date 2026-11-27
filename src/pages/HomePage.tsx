@@ -50,12 +50,12 @@ export default function HomePage() {
   }, [])
 
   useEffect(() => {
-    document.title = 'Happy Beginning | Bowl Cakes, Waffles & Choco Laban | Mogappair East'
+    document.title = 'Happy Beginning | Bowl Cakes & Waffles in Mogappair East'
     const metaDesc = document.querySelector('meta[name="description"]')
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
-        'Layered bowl cakes, loaded Belgian waffles, brownie cups and viral Choco Laban in Mogappair East, Chennai. Open 2 PM to 11 PM. Take away or order online.'
+        'Layered bowl cakes, loaded waffles, brownie cups and laban desserts in Mogappair East, Chennai. Open 2 PM to 11 PM. Take away or order online.'
       )
     }
   }, [])

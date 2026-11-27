@@ -1,0 +1,61 @@
+# robots.txt for Happy Beginning (Dessert Shop in Mogappair East, Chennai)
+# https://[DOMAIN]/
+# Optimized for Search Engine (SEO), Answer Engine (AEO), and Generative AI (GEO) discovery
+
+User-agent: *
+Allow: /
+
+# Google Search & Google AI (Gemini, Google Lens, Googlebot)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Microsoft Bing & Copilot
+User-agent: Bingbot
+Allow: /
+
+# OpenAI / ChatGPT / SearchGPT
+User-agent: OAISearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+
+# Anthropic / Claude
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+# Apple Intelligence & Siri
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Amazon & Meta AI
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# XML Sitemap
+Sitemap: https://[DOMAIN]/sitemap.xml

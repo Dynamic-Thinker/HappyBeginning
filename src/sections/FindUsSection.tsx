@@ -1,5 +1,5 @@
 ﻿import { motion } from 'framer-motion'
-import { MapPin, Clock, Phone, Navigation, Sparkles, MessageCircle, CreditCard, ShieldCheck, Wifi, Car, ExternalLink } from 'lucide-react'
+import { MapPin, Clock, Phone, Navigation, MessageCircle, ShieldCheck, Wifi, Car, ExternalLink } from 'lucide-react'
 import { SHOP_INFO } from '../data/happyBeginningData'
 
 export default function FindUsSection() {

@@ -7,6 +7,7 @@ export default function OrderRedirectPage() {
   const step = searchParams.get('step')
 
   useEffect(() => {
+    document.title = 'Redirecting to Order | Happy Beginning'
     const swiggyWebUrl = SHOP_INFO.swiggyUrl
 
     if (step === 'zomato') {

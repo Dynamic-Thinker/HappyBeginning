@@ -1,19 +1,18 @@
 import { useEffect } from 'react'
-import { SHOP_INFO, FAQ_LIST, ALL_MENU_ITEMS } from '../data/happyBeginningData'
+import { FAQ_LIST, ALL_MENU_ITEMS, BOWL_CAKE_ITEMS, TRUFFLE_DELIGHT_ITEMS, WAFFLE_ITEMS, CHOCO_LABAN_ITEMS, STICK_WAFFLE_ITEMS, MINI_PANCAKE_ITEMS } from '../data/happyBeginningData'
 
 export default function StructuredData() {
   useEffect(() => {
-    // 1. Cafe / LocalBusiness Schema
+    // 1. CafeOrCoffeeShop / LocalBusiness Schema (Exact Schema from PDF Section 5)
     const cafeSchema = {
       '@context': 'https://schema.org',
       '@type': 'CafeOrCoffeeShop',
-      name: SHOP_INFO.name,
-      legalName: SHOP_INFO.legalName,
-      slogan: SHOP_INFO.tagline,
-      description: SHOP_INFO.description,
-      url: window.location.origin,
-      telephone: SHOP_INFO.phonePrimary,
-      servesCuisine: ['Desserts', 'Waffles', 'Cakes', 'Kunafa', 'Laban'],
+      name: 'Happy Beginning',
+      slogan: 'A Sweet Start to Every Moment',
+      description: 'Dessert shop in Mogappair East, Chennai, serving bowl cakes, waffles, Truffle Delight brownie cups, Choco Laban bowls, mini pancakes, shakes and mojitos.',
+      url: 'https://[DOMAIN]/',
+      telephone: '+91 90804 88727',
+      servesCuisine: ['Desserts', 'Waffles', 'Cakes'],
       priceRange: '₹49 - ₹299',
       address: {
         '@type': 'PostalAddress',
@@ -25,8 +24,8 @@ export default function StructuredData() {
       },
       geo: {
         '@type': 'GeoCoordinates',
-        latitude: '13.0847',
-        longitude: '80.1772',
+        latitude: '13.080783923981228',
+        longitude: '80.18118416739897',
       },
       openingHoursSpecification: [
         {
@@ -44,20 +43,20 @@ export default function StructuredData() {
           closes: '23:00',
         },
       ],
-      hasMenu: `${window.location.origin}/#menu`,
+      hasMenu: 'https://[DOMAIN]/menu/',
       founder: [
         { '@type': 'Person', name: 'Ambika' },
         { '@type': 'Person', name: 'Hari Haran' },
       ],
       sameAs: [
-        SHOP_INFO.instagramUrl,
-        SHOP_INFO.zomatoUrl,
-        SHOP_INFO.districtUrl,
-        SHOP_INFO.googleMapsUrl,
+        'https://www.instagram.com/happybeginning_',
+        'https://www.zomato.com/chennai/happy-beginning-mogappair',
+        'https://www.swiggy.com/restaurants/chennai/mogappair/happy-beggining-1365735/dineout',
+        '[GOOGLE BUSINESS PROFILE URL]',
       ],
     }
 
-    // 2. FAQPage Schema
+    // 2. FAQPage Schema (AEO direct answers)
     const faqSchema = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -71,11 +70,105 @@ export default function StructuredData() {
       })),
     }
 
-    // 3. Menu Schema
+    // 3. Granular Menu Schema (Categorized with in-store pricing)
     const menuSchema = {
       '@context': 'https://schema.org',
       '@type': 'Menu',
       name: 'Happy Beginning Menu',
+      url: 'https://[DOMAIN]/menu/',
+      inLanguage: 'en',
+      hasMenuSection: [
+        {
+          '@type': 'MenuSection',
+          name: 'Layered Bowl Cakes',
+          description: 'Generous 500ml layered dessert of soft cake, fresh cream, and premium chocolate toppings eaten with a spoon.',
+          hasMenuItem: BOWL_CAKE_ITEMS.map((item) => ({
+            '@type': 'MenuItem',
+            name: item.name,
+            description: item.description,
+            offers: {
+              '@type': 'Offer',
+              price: item.price,
+              priceCurrency: 'INR',
+            },
+          })),
+        },
+        {
+          '@type': 'MenuSection',
+          name: 'Truffle Delight Brownie Cups',
+          description: 'Rich, chocolatey brownie dessert cups layered with Belgian chocolate, Nutella, Biscoff and toppings.',
+          hasMenuItem: TRUFFLE_DELIGHT_ITEMS.map((item) => ({
+            '@type': 'MenuItem',
+            name: item.name,
+            description: item.description,
+            offers: {
+              '@type': 'Offer',
+              price: item.price,
+              priceCurrency: 'INR',
+            },
+          })),
+        },
+        {
+          '@type': 'MenuSection',
+          name: 'Loaded Belgian Waffles',
+          description: 'Freshly baked golden Belgian waffles loaded with premium chocolate, Nutella, Biscoff, and pistachio.',
+          hasMenuItem: WAFFLE_ITEMS.map((item) => ({
+            '@type': 'MenuItem',
+            name: item.name,
+            description: item.description,
+            offers: {
+              '@type': 'Offer',
+              price: item.price,
+              priceCurrency: 'INR',
+            },
+          })),
+        },
+        {
+          '@type': 'MenuSection',
+          name: 'Choco Laban Dessert Bowls',
+          description: 'Signature creamy dessert bowls layering cake, silky cream, melted chocolate, and golden crunchy kunafa.',
+          hasMenuItem: CHOCO_LABAN_ITEMS.map((item) => ({
+            '@type': 'MenuItem',
+            name: item.name,
+            description: item.description,
+            offers: {
+              '@type': 'Offer',
+              price: item.price,
+              priceCurrency: 'INR',
+            },
+          })),
+        },
+        {
+          '@type': 'MenuSection',
+          name: 'Stick Waffles',
+          description: 'Easy-to-carry single waffles on a stick with luscious chocolate drizzles.',
+          hasMenuItem: STICK_WAFFLE_ITEMS.map((item) => ({
+            '@type': 'MenuItem',
+            name: item.name,
+            description: item.description,
+            offers: {
+              '@type': 'Offer',
+              price: item.price,
+              priceCurrency: 'INR',
+            },
+          })),
+        },
+        {
+          '@type': 'MenuSection',
+          name: 'Mini Dutch Pancakes',
+          description: 'Fluffy bite-sized Dutch mini pancakes in boxes of 8 or 12 with decadent chocolate drizzles.',
+          hasMenuItem: MINI_PANCAKE_ITEMS.map((item) => ({
+            '@type': 'MenuItem',
+            name: item.name,
+            description: item.description,
+            offers: {
+              '@type': 'Offer',
+              price: item.price,
+              priceCurrency: 'INR',
+            },
+          })),
+        },
+      ],
       hasMenuItem: ALL_MENU_ITEMS.map((item) => ({
         '@type': 'MenuItem',
         name: item.name,
@@ -86,6 +179,37 @@ export default function StructuredData() {
           priceCurrency: 'INR',
         },
       })),
+    }
+
+    // 4. BreadcrumbList Schema based on current route
+    const path = window.location.pathname
+    const pathParts = path.split('/').filter(Boolean)
+    const breadcrumbItems = [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://[DOMAIN]/',
+      },
+    ]
+
+    pathParts.forEach((part, index) => {
+      const formattedName = part
+        .split('-')
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' ')
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: index + 2,
+        name: formattedName,
+        item: `https://[DOMAIN]/${pathParts.slice(0, index + 1).join('/')}`,
+      })
+    })
+
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbItems,
     }
 
     // Inject scripts into document head
@@ -103,11 +227,13 @@ export default function StructuredData() {
     injectJsonLd('schema-cafe', cafeSchema)
     injectJsonLd('schema-faq', faqSchema)
     injectJsonLd('schema-menu', menuSchema)
+    injectJsonLd('schema-breadcrumb', breadcrumbSchema)
 
     return () => {
       document.getElementById('schema-cafe')?.remove()
       document.getElementById('schema-faq')?.remove()
       document.getElementById('schema-menu')?.remove()
+      document.getElementById('schema-breadcrumb')?.remove()
     }
   }, [])
 

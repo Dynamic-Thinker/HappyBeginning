@@ -3,12 +3,10 @@ import { motion } from 'framer-motion'
 import {
   Instagram,
   Play,
-  Sparkles,
   ExternalLink,
 } from 'lucide-react'
 import { getAllReelDisplayData, ReelDisplayData } from '../utils/instagramReelsService'
 import InstagramModal from './InstagramModal'
-import { Decoration } from './DecorativeElements'
 import { SkeletonImage } from './Skeleton'
 
 export default function InstagramFeed() {

@@ -26,7 +26,6 @@ export function handleOrderOnline(e?: React.MouseEvent | React.TouchEvent) {
   }
 
   const swiggyWebUrl = SHOP_INFO.swiggyUrl
-  const zomatoWebUrl = SHOP_INFO.zomatoUrl
 
   // 1. Desktop: Directly redirect to Swiggy in new tab
   if (!isMobileDevice()) {

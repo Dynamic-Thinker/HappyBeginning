@@ -1,11 +1,10 @@
 ﻿import { useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { ShoppingBag, Sparkles, Info } from 'lucide-react'
+import { Info } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import OrderCtaSection from '../components/menu/OrderCtaSection'
 import PageAtmosphere from '../components/PageAtmosphere'
 import ProductGridWithMobileModal from '../components/menu/ProductGridWithMobileModal'
-import { TRUFFLE_DELIGHT_ITEMS, SHOP_INFO } from '../data/happyBeginningData'
+import { TRUFFLE_DELIGHT_ITEMS } from '../data/happyBeginningData'
 
 export default function TruffleDelightPage() {
   useEffect(() => {

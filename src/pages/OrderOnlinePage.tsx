@@ -8,12 +8,12 @@ import { SkeletonImage } from '../components/Skeleton'
 
 export default function OrderOnlinePage() {
   useEffect(() => {
-    document.title = 'Order Happy Beginning Desserts Online | Swiggy, Zomato & District | Mogappair'
+    document.title = 'Order Happy Beginning Desserts Online | Zomato & Swiggy | Mogappair'
     const metaDesc = document.querySelector('meta[name="description"]')
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
-        'Order bowl cakes, waffles and laban bowls from Happy Beginning, Mogappair East, on Swiggy, Zomato, or District, or take away from the shop.'
+        'Order bowl cakes, waffles and laban bowls from Happy Beginning, Mogappair East, on Zomato or Swiggy, or take away from the shop.'
       )
     }
   }, [])

@@ -52,12 +52,15 @@ export default function App() {
                 <Route path="/menu" element={<MenuIndexPage />} />
                 <Route path="/menu/bowl-cakes" element={<BowlCakesPage />} />
                 <Route path="/menu/truffle-delight-brownie-cups" element={<TruffleDelightPage />} />
+                <Route path="/menu/truffle-delight" element={<TruffleDelightPage />} />
                 <Route path="/menu/waffles" element={<WafflesPage />} />
                 <Route path="/menu/choco-laban" element={<ChocoLabanPage />} />
                 <Route path="/menu/stick-waffles-mini-pancakes" element={<StickWafflesPancakesPage />} />
+                <Route path="/menu/stick-waffles-pancakes" element={<StickWafflesPancakesPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/locations/mogappair-east" element={<FindUsPage />} />
                 <Route path="/locations/mogappair-east/" element={<FindUsPage />} />
+                <Route path="/find-us" element={<FindUsPage />} />
                 <Route path="/order-online" element={<OrderOnlinePage />} />
                 <Route path="/order-redirect" element={<OrderRedirectPage />} />
                 <Route path="/faq" element={<FAQPage />} />
