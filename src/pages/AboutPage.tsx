@@ -28,12 +28,16 @@ export default function AboutPage() {
           breadcrumbs={[{ label: 'About Our Brand' }]}
         />
 
-        <div>
+        <div id="story">
           <AboutSection hideHeader={true} />
         </div>
 
         {/* Premium Google Customer Reviews Section */}
-        <GoogleReviewsSection />
+        <div id="customer-reviews">
+          <div id="reviews">
+            <GoogleReviewsSection />
+          </div>
+        </div>
       </div>
     </div>
   )

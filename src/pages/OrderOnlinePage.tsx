@@ -30,7 +30,7 @@ export default function OrderOnlinePage() {
           breadcrumbs={[{ label: 'Order Online' }]}
         />
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-8">
+        <div id="delivery-partners" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-8">
           {/* 3 Food Delivery Partners: Swiggy (#1), Zomato (#2), District (#3) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* 1. Swiggy Card (First) */}
@@ -147,6 +147,7 @@ export default function OrderOnlinePage() {
 
           {/* In-Store Takeaway & WhatsApp Option */}
           <motion.div
+            id="takeaway-whatsapp"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

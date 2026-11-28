@@ -27,7 +27,7 @@ export default function FAQPage() {
           breadcrumbs={[{ label: 'FAQs' }]}
         />
 
-        <div>
+        <div id="faq-list">
           <FAQSection hideHeader={true} />
         </div>
       </div>

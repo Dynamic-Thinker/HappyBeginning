@@ -28,12 +28,12 @@ export default function FindUsPage() {
           breadcrumbs={[{ label: 'Contact Us / Location' }]}
         />
 
-        <div>
+        <div id="location-details">
           <FindUsSection />
         </div>
 
         {/* Live Instagram Showcase from @happybeginning_ */}
-        <div className="mt-2 sm:mt-6">
+        <div id="instagram" className="mt-2 sm:mt-6">
           <InstagramFeed />
         </div>
       </div>

@@ -33,7 +33,7 @@ export default function TruffleDelightPage() {
           ]}
         />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div id="truffle-delight-list" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
           {/* Quick Compact Note Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-6 text-xs text-[#604E4B] dark:text-slate-400 font-medium">
             <div className="flex items-center gap-2">

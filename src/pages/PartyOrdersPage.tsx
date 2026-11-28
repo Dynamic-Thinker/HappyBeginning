@@ -29,7 +29,7 @@ export default function PartyOrdersPage() {
           breadcrumbs={[{ label: 'Party Orders' }]}
         />
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-8">
+        <div id="party-packages" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-8">
           {/* Coming Soon / In Progress Alert Banner */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -99,7 +99,7 @@ export default function PartyOrdersPage() {
           </motion.div>
 
           {/* 3 Easy Steps Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div id="how-to-order" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

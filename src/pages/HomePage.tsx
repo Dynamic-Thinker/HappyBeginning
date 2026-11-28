@@ -85,7 +85,7 @@ export default function HomePage() {
       <RotatingStandSlide3 />
 
       {/* 5. Why People Choose Us (Frosted Glass Cards + Warm Palette Accents) */}
-      <section className="py-24 relative bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0c1630] border-t border-blue-100/60 dark:border-neutral-800 overflow-hidden hb-decor-stage">
+      <section id="why-choose-us" className="py-24 relative bg-gradient-to-b from-[#FFFDF9] via-[#FFF8EE] to-[#EBF3FF] dark:from-[#070d1e] dark:via-[#091126] dark:to-[#0c1630] border-t border-blue-100/60 dark:border-neutral-800 overflow-hidden hb-decor-stage">
         {/* Desktop Left Decorative Accents */}
         <div className="hidden lg:block absolute left-4 xl:left-10 top-1/2 -translate-y-1/2 pointer-events-none select-none">
           <Decoration name="blob-powder-blue" className="w-32 h-32 opacity-35" />
@@ -145,7 +145,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. Find Us & Location Summary Banner (with Parking & Wi-Fi) */}
-      <section className="py-20 relative bg-[#FFFDF9] dark:bg-[#070d1e] overflow-hidden hb-decor-stage">
+      <section id="location" className="py-20 relative bg-[#FFFDF9] dark:bg-[#070d1e] overflow-hidden hb-decor-stage">
         {/* Desktop Left Decorative Accents */}
         <div className="hidden lg:block absolute left-4 xl:left-12 top-1/2 -translate-y-1/2 pointer-events-none select-none">
           <Decoration name="blob-powder-blue" className="w-36 h-36 opacity-35" />
@@ -220,7 +220,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. Quick FAQ Link Section */}
-      <section className="py-16 relative border-t border-slate-200/60 dark:border-neutral-800 bg-[#FFFDF9] dark:bg-[#070d1e] overflow-hidden hb-decor-stage">
+      <section id="faq" className="py-16 relative border-t border-slate-200/60 dark:border-neutral-800 bg-[#FFFDF9] dark:bg-[#070d1e] overflow-hidden hb-decor-stage">
         {/* Desktop Left Decorative Accent */}
         <div className="hidden lg:block absolute left-8 xl:left-20 top-1/2 -translate-y-1/2 pointer-events-none select-none">
           <Decoration name="chocolate-chunk" className="w-12 h-12 opacity-50 hb-product-float" />
@@ -272,7 +272,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. Order Online Redirection Portals (Placed at Very Bottom of Page) */}
-      <section className="py-20 relative bg-gradient-to-b from-[#EBF3FF] via-[#FFFDF9] to-[#FFFDF9] dark:from-[#091126] dark:via-[#070d1e] dark:to-[#070d1e] border-t border-blue-100/60 dark:border-neutral-800 overflow-hidden hb-decor-stage">
+      <section id="order-online-portals" className="py-20 relative bg-gradient-to-b from-[#EBF3FF] via-[#FFFDF9] to-[#FFFDF9] dark:from-[#091126] dark:via-[#070d1e] dark:to-[#070d1e] border-t border-blue-100/60 dark:border-neutral-800 overflow-hidden hb-decor-stage">
         {/* Desktop Left Decorative Accents */}
         <div className="hidden lg:block absolute left-6 xl:left-16 top-1/2 -translate-y-1/2 pointer-events-none select-none">
           <Decoration name="blob-buttercream" className="w-36 h-36 opacity-40" />

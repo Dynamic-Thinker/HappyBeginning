@@ -315,3 +315,120 @@ h1, h2, h3, h4, h5 {
   animation-play-state: paused;
 }
 
+/* ── WebsiteBot (Choco Mascot & Chatbot) ─────────────────────────────────── */
+.happy-beginning-bot .wb-trigger-anchor {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  pointer-events: auto !important;
+  will-change: transform !important;
+  transform: translate3d(-9999px, -9999px, 0);
+}
+
+.happy-beginning-bot {
+  --wb-primary: var(--color-primary, #015de4);
+  --wb-primary-text: #ffffff;
+  --wb-bg: var(--color-surface, #FFFDF9);
+  --wb-text: var(--color-text-body, #3E2F2C);
+  --wb-header-bg: linear-gradient(135deg, #015de4 0%, #0047ba 100%);
+  --wb-header-text: #ffffff;
+  --wb-user-bubble-bg: #015de4;
+  --wb-user-bubble-text: #ffffff;
+  --wb-bot-bubble-bg: #FFF8EE;
+  --wb-bot-bubble-text: #241411;
+  --wb-input-bg: #ffffff;
+  --wb-input-text: #241411;
+  --wb-input-border: rgba(1, 93, 228, 0.25);
+  --wb-font: "DM Sans", system-ui, -apple-system, sans-serif;
+  --wb-radius: 20px;
+}
+
+[data-theme="dark"] .happy-beginning-bot {
+  --wb-primary: #3b82f6;
+  --wb-primary-text: #ffffff;
+  --wb-bg: #0c1630;
+  --wb-text: #e2e8f0;
+  --wb-header-bg: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  --wb-header-text: #ffffff;
+  --wb-user-bubble-bg: #2563eb;
+  --wb-user-bubble-text: #ffffff;
+  --wb-bot-bubble-bg: #15264f;
+  --wb-bot-bubble-text: #f8fafc;
+  --wb-input-bg: #132247;
+  --wb-input-text: #f8fafc;
+  --wb-input-border: rgba(59, 130, 246, 0.3);
+}
+
+/* Floating Top-Left Controls Overlay with Background Blur */
+.happy-beginning-bot .wb-controls-overlay {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  background: rgba(255, 253, 249, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(30, 16, 13, 0.08);
+}
+
+[data-theme="dark"] .happy-beginning-bot .wb-controls-overlay {
+  background: rgba(12, 22, 48, 0.82);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.happy-beginning-bot .wb-controls-overlay .wb-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: #3E2F2C;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.15s ease;
+  padding: 0;
+}
+
+[data-theme="dark"] .happy-beginning-bot .wb-controls-overlay .wb-icon-btn {
+  color: #f8fafc;
+}
+
+.happy-beginning-bot .wb-controls-overlay .wb-icon-btn:hover {
+  background: rgba(1, 93, 228, 0.1);
+  transform: scale(1.08);
+}
+
+[data-theme="dark"] .happy-beginning-bot .wb-controls-overlay .wb-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.happy-beginning-bot .wb-chat-header {
+  display: none !important;
+}
+
+.happy-beginning-bot .wb-chat-panel {
+  width: var(--wb-desktop-width, 320px);
+  height: var(--wb-desktop-height, 440px);
+}
+
+@media (max-width: 639px) {
+  .happy-beginning-bot .wb-chat-panel {
+    right: 8px !important;
+    bottom: var(--wb-chat-bottom-mobile, 98px) !important;
+    width: min(310px, calc(100vw - 16px)) !important;
+    height: min(360px, 48vh) !important;
+    max-height: 48vh !important;
+  }
+}
+
+
+

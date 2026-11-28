@@ -23,7 +23,9 @@ export default function MenuIndexPage() {
       <PageAtmosphere variant="menu-index" />
 
       {/* Discrete Full-Page Category Slides with Single-Scroll Transitions */}
-      <MenuFullPageContainer />
+      <div id="menu-categories">
+        <MenuFullPageContainer />
+      </div>
 
       {/* Bottom Information, Allergens & Online Ordering (Seamlessly reached when scrolling past slide 5) */}
       <div

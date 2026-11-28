@@ -1,0 +1,63 @@
+import type { BotThemeConfig } from './types'
+
+export const DEFAULT_THEME = {
+  primaryColor: '#015de4',
+  primaryTextColor: '#ffffff',
+  backgroundColor: '#ffffff',
+  textColor: '#1a202c',
+  headerBackground: '#015de4',
+  headerTextColor: '#ffffff',
+  userBubbleBackground: '#015de4',
+  userBubbleTextColor: '#ffffff',
+  botBubbleBackground: '#f1f5f9',
+  botBubbleTextColor: '#0f172a',
+  inputBackground: '#ffffff',
+  inputTextColor: '#0f172a',
+  inputBorderColor: '#e2e8f0',
+  inputPlaceholderColor: '#94a3b8',
+  sendButtonBackground: '#015de4',
+  sendButtonTextColor: '#ffffff',
+  borderRadius: '20px',
+  fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+  boxShadow: '0 20px 45px -10px rgba(15, 23, 42, 0.25), 0 8px 16px -4px rgba(15, 23, 42, 0.1)',
+  desktopWidth: '320px',
+  desktopHeight: '440px',
+  mobileWidth: 'min(310px, calc(100vw - 16px))',
+  mobileHeight: 'min(360px, 48vh)',
+  desktopBottom: 24,
+  mobileBottom: 8,
+  zIndex: 9999,
+}
+
+export function buildThemeVariables(theme?: BotThemeConfig): Record<string, string | number> {
+  const t = { ...DEFAULT_THEME, ...theme }
+  const toPx = (val?: string | number) => (typeof val === 'number' ? `${val}px` : (val ?? ''))
+  return {
+    '--wb-primary': t.primaryColor ?? '#015de4',
+    '--wb-primary-text': t.primaryTextColor ?? '#ffffff',
+    '--wb-bg': t.backgroundColor ?? '#ffffff',
+    '--wb-text': t.textColor ?? '#1a202c',
+    '--wb-header-bg': t.headerBackground ?? '#015de4',
+    '--wb-header-text': t.headerTextColor ?? '#ffffff',
+    '--wb-user-bubble-bg': t.userBubbleBackground ?? '#015de4',
+    '--wb-user-bubble-text': t.userBubbleTextColor ?? '#ffffff',
+    '--wb-bot-bubble-bg': t.botBubbleBackground ?? '#f1f5f9',
+    '--wb-bot-bubble-text': t.botBubbleTextColor ?? '#0f172a',
+    '--wb-input-bg': t.inputBackground ?? '#ffffff',
+    '--wb-input-text': t.inputTextColor ?? '#0f172a',
+    '--wb-input-border': t.inputBorderColor ?? '#e2e8f0',
+    '--wb-input-placeholder': t.inputPlaceholderColor ?? '#94a3b8',
+    '--wb-send-btn-bg': t.sendButtonBackground ?? '#015de4',
+    '--wb-send-btn-text': t.sendButtonTextColor ?? '#ffffff',
+    '--wb-radius': toPx(t.borderRadius),
+    '--wb-font': t.fontFamily ?? 'sans-serif',
+    '--wb-shadow': t.boxShadow ?? '',
+    '--wb-desktop-width': toPx(t.desktopWidth),
+    '--wb-desktop-height': toPx(t.desktopHeight),
+    '--wb-mobile-width': toPx(t.mobileWidth),
+    '--wb-mobile-height': toPx(t.mobileHeight),
+    '--wb-desktop-bottom': toPx(t.desktopBottom),
+    '--wb-mobile-bottom': toPx(t.mobileBottom),
+    '--wb-z-index': t.zIndex ?? 9999,
+  }
+}
