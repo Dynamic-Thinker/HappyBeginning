@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { useTheme } from './hooks/useTheme'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -9,6 +9,7 @@ import MascotWidget from './components/Mascot'
 import PageLoader from './components/PageLoader'
 import RouteTransitionLoader from './components/RouteTransitionLoader'
 import ErrorBoundary from './components/ErrorBoundary'
+import { useLenis } from './hooks/useLenis'
 
 // Route-level code-splitting
 const HomePage = lazy(() => import('./pages/HomePage'))
@@ -25,6 +26,17 @@ const FAQPage = lazy(() => import('./pages/FAQPage'))
 const PartyOrdersPage = lazy(() => import('./pages/PartyOrdersPage'))
 const OrderRedirectPage = lazy(() => import('./pages/OrderRedirectPage'))
 
+/**
+ * Enables Lenis globally except on the full-page /menu slider.
+ * Product category routes such as /menu/waffles still use Lenis.
+ */
+function SmoothScrollController() {
+  const { pathname } = useLocation()
+  const normalizedPath = pathname.replace(/\/+$/, '') || '/'
+  useLenis(normalizedPath !== '/menu')
+  return null
+}
+
 export default function App() {
   const { theme } = useTheme()
 
@@ -36,6 +48,9 @@ export default function App() {
           className="min-h-screen relative selection:bg-[#015de4] selection:text-white"
           style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}
         >
+          {/* Smooth scrolling on every route except the full-page /menu slider */}
+          <SmoothScrollController />
+
           {/* Route Transition Wireframe Loader for all internal navigation */}
           <RouteTransitionLoader />
 
