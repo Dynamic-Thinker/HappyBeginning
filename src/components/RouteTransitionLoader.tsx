@@ -1,97 +1,115 @@
-import { useEffect, useState, useRef } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigationType } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import PageWireframe from './PageWireframe'
 
-/**
- * RouteTransitionLoader
- * Intercepts internal link clicks and location changes across the whole website,
- * displaying a full-page architectural wireframe with brand spinner & progress bar
- * during navigation, while preserving all actual page contents and animations.
- */
+/** Branded transition for forward internal navigation; history POPs restore instantly. */
 export default function RouteTransitionLoader() {
   const location = useLocation()
+  const navigationType = useNavigationType()
   const [isLoading, setIsLoading] = useState(false)
   const [progress, setProgress] = useState(0)
-  const prevPathRef = useRef(location.pathname)
+  const previousKeyRef = useRef(location.key)
+  const startedForKeyRef = useRef<string | null>(null)
+  const pendingNavigationRef = useRef(false)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const progressTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const finishTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const triggerLoading = () => {
-    setIsLoading(true)
-    setProgress(15)
-
-    // Clear existing timers
+  const clearTimers = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current)
     if (progressTimerRef.current) clearInterval(progressTimerRef.current)
+    if (finishTimerRef.current) clearTimeout(finishTimerRef.current)
+    timerRef.current = null
+    progressTimerRef.current = null
+    finishTimerRef.current = null
+  }, [])
 
-    // Animate progress smoothly across top bar
+  const stopLoading = useCallback(() => {
+    clearTimers()
+    setIsLoading(false)
+    setProgress(0)
+    startedForKeyRef.current = null
+    pendingNavigationRef.current = false
+  }, [clearTimers])
+
+  const triggerLoading = useCallback(() => {
+    clearTimers()
+    setIsLoading(true)
+    setProgress(15)
     progressTimerRef.current = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 85) {
+      setProgress((value) => {
+        if (value >= 85) {
           if (progressTimerRef.current) clearInterval(progressTimerRef.current)
+          progressTimerRef.current = null
           return 85
         }
-        return prev + 15
+        return value + 15
       })
     }, 60)
-
-    // Complete loading after ~420ms
     timerRef.current = setTimeout(() => {
       setProgress(100)
-      setTimeout(() => {
-        setIsLoading(false)
-        setProgress(0)
-      }, 160)
+      finishTimerRef.current = setTimeout(stopLoading, 160)
     }, 400)
-  }
+  }, [clearTimers, stopLoading])
 
-  // Trigger loading when location.pathname changes
+  // Dismiss loader on actual history traversal; do not cover the restored view.
   useEffect(() => {
-    if (prevPathRef.current !== location.pathname) {
-      prevPathRef.current = location.pathname
+    if (previousKeyRef.current === location.key) return
+    previousKeyRef.current = location.key
+    if (navigationType === 'POP') {
+      stopLoading()
+      return
+    }
+    // If the URL changed before click interception fired (keyboard navigation etc.),
+    // only start a loader for PUSH/REPLACE once for this history entry.
+    if (pendingNavigationRef.current) {
+      startedForKeyRef.current = location.key
+      pendingNavigationRef.current = false
+      // The click handler already started the visual transition. Do not restart it.
+      return
+    }
+    if (startedForKeyRef.current !== location.key) {
+      startedForKeyRef.current = location.key
       triggerLoading()
     }
-  }, [location.pathname])
+  }, [location.key, navigationType, stopLoading, triggerLoading])
 
-  // Also intercept internal link clicks immediately for snappy feedback
+  // Immediate feedback for standard internal links. Exclude hashes within the same page,
+  // downloads, external links, modified clicks, and links that target a new window.
   useEffect(() => {
-    const handleDocumentClick = (e: MouseEvent) => {
-      // Find closest anchor tag
-      const anchor = (e.target as HTMLElement).closest('a')
-      if (!anchor) return
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      if (!(event.target instanceof Element)) return
+
+      const anchor = event.target.closest('a')
+      if (!anchor || anchor.hasAttribute('download')) return
+      const target = anchor.getAttribute('target')
+      if (target && target !== '_self') return
 
       const href = anchor.getAttribute('href')
-      const target = anchor.getAttribute('target')
-      const isModified = e.metaKey || e.altKey || e.ctrlKey || e.shiftKey
+      if (!href || /^(mailto:|tel:|javascript:)/i.test(href)) return
 
-      // Only handle internal router links (not new tabs, anchors, tel/mail, or externals)
-      if (
-        !isModified &&
-        target !== '_blank' &&
-        href &&
-        !href.startsWith('#') &&
-        !href.startsWith('mailto:') &&
-        !href.startsWith('tel:') &&
-        !href.startsWith('http://') &&
-        !href.startsWith('https://')
-      ) {
-        // Only trigger if navigating to a different destination
-        const currentPath = window.location.pathname
-        const targetPath = href.split('?')[0].split('#')[0]
-        if (targetPath && targetPath !== currentPath) {
-          triggerLoading()
-        }
+      let destination: URL
+      try {
+        destination = new URL(href, window.location.href)
+      } catch {
+        return
       }
+      if (destination.origin !== window.location.origin) return
+      if (destination.pathname === window.location.pathname && destination.search === window.location.search) return
+
+      // Do not start a transition for links the router will handle as POP (back/forward).
+      pendingNavigationRef.current = true
+      triggerLoading()
     }
 
-    document.addEventListener('click', handleDocumentClick, { capture: true })
-    return () => {
-      document.removeEventListener('click', handleDocumentClick, { capture: true })
-      if (timerRef.current) clearTimeout(timerRef.current)
-      if (progressTimerRef.current) clearInterval(progressTimerRef.current)
-    }
-  }, [])
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [triggerLoading])
+
+  useEffect(() => () => clearTimers(), [clearTimers])
 
   return (
     <AnimatePresence>
@@ -106,18 +124,13 @@ export default function RouteTransitionLoader() {
           style={{ backgroundColor: 'var(--color-bg)' }}
           aria-hidden="true"
         >
-          {/* Top Progress Bar */}
           <div className="fixed top-0 inset-x-0 h-1 z-[1000000] bg-blue-100/40 dark:bg-neutral-800/60 overflow-hidden">
             <motion.div
               className="h-full bg-gradient-to-r from-[#015de4] via-[#FF4D6D] to-[#F59E0B] shadow-[0_0_12px_rgba(1,93,228,0.7)]"
-              style={{
-                width: `${progress}%`,
-                transition: 'width 0.15s ease-out',
-              }}
+              style={{ width: `${progress}%`, transition: 'width 0.15s ease-out' }}
             />
           </div>
 
-          {/* Centered Floating Brand Glass Badge */}
           <motion.div
             initial={{ scale: 0.88, opacity: 0, y: 10 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -128,30 +141,15 @@ export default function RouteTransitionLoader() {
             <div className="relative w-14 h-14 mb-3 flex items-center justify-center">
               <div className="absolute inset-0 rounded-full border-3 border-blue-100 dark:border-neutral-800" />
               <div className="absolute inset-0 rounded-full border-3 border-transparent border-t-[#015de4] dark:border-t-[#3b82f6] animate-spin" />
-              <img
-                src="/assets/logo/logo.svg"
-                alt="Happy Beginning"
-                className="w-8 h-8 object-contain drop-shadow"
-                onError={(e) => {
-                  ;(e.target as HTMLImageElement).src = '/logo.svg'
-                }}
-              />
+              <img src="/assets/logo/logo.svg" alt="Happy Beginning" className="w-8 h-8 object-contain drop-shadow" onError={(event) => { (event.target as HTMLImageElement).src = '/logo.svg' }} />
             </div>
-            <p
-              className="text-xs font-black tracking-wider uppercase text-[#015de4] dark:text-[#3b82f6]"
-              style={{ fontFamily: 'var(--font-heading)' }}
-            >
+            <p className="text-xs font-black tracking-wider uppercase text-[#015de4] dark:text-[#3b82f6]" style={{ fontFamily: 'var(--font-heading)' }}>
               Happy Beginning
             </p>
-            <p className="text-[11px] font-medium text-[#604E4B] dark:text-slate-300 mt-1">
-              Loading sweet beginnings...
-            </p>
+            <p className="text-[11px] font-medium text-[#604E4B] dark:text-slate-300 mt-1">Loading sweet beginnings...</p>
           </motion.div>
 
-          {/* Full-Page Architectural Wireframe Layout */}
-          <div className="w-full h-full overflow-hidden opacity-85 dark:opacity-75">
-            <PageWireframe />
-          </div>
+          <div className="w-full h-full overflow-hidden opacity-85 dark:opacity-75"><PageWireframe /></div>
         </motion.div>
       )}
     </AnimatePresence>

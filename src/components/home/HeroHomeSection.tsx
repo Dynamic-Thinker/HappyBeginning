@@ -46,7 +46,9 @@ export default function HeroHomeSection() {
   const storeStatus = useStoreStatus()
   const [isPageLoaded, setIsPageLoaded] = useState(false)
   const [isDesktopVideoLoaded, setIsDesktopVideoLoaded] = useState(false)
+  const [showDesktopFallback, setShowDesktopFallback] = useState(false)
   const [isMobileVideoLoaded, setIsMobileVideoLoaded] = useState(false)
+  const [showMobileFallback, setShowMobileFallback] = useState(false)
 
   useEffect(() => {
     if (document.readyState === 'complete') {
@@ -58,6 +60,20 @@ export default function HeroHomeSection() {
     window.addEventListener('load', handlePageLoad, { once: true })
     return () => window.removeEventListener('load', handlePageLoad)
   }, [])
+
+  useEffect(() => {
+    if (!isPageLoaded || isDesktopVideoLoaded) return
+
+    const timer = window.setTimeout(() => setShowDesktopFallback(true), 1500)
+    return () => window.clearTimeout(timer)
+  }, [isPageLoaded, isDesktopVideoLoaded])
+
+  useEffect(() => {
+    if (!isPageLoaded || isMobileVideoLoaded) return
+
+    const timer = window.setTimeout(() => setShowMobileFallback(true), 1500)
+    return () => window.clearTimeout(timer)
+  }, [isPageLoaded, isMobileVideoLoaded])
 
   // Direct Zomato app launch on mobile, web page redirect on desktop
   const handleZomatoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -136,12 +152,12 @@ export default function HeroHomeSection() {
           {!isMobileVideoLoaded && !isPageLoaded && (
             <Skeleton className="absolute inset-0 z-10 h-full w-full rounded-none" />
           )}
-          {!isMobileVideoLoaded && isPageLoaded && (
+          {!isMobileVideoLoaded && isPageLoaded && showMobileFallback && (
             <img
               src="/assets/hero/dessert_commercial.png"
               alt=""
               aria-hidden="true"
-              className="absolute inset-0 z-10 h-full w-full object-cover"
+              className="absolute left-14 top-25 h-full w-[100vw] sm:w-[85vw] max-w-none object-cover object-[5%_center] scale-105 opacity-100 dark:opacity-95"
             />
           )}
 
@@ -175,7 +191,7 @@ export default function HeroHomeSection() {
               />
 
               <div className="relative w-full h-full rounded-[2.5rem] lg:rounded-[2.8rem] overflow-hidden flex items-center justify-center shadow-[0_24px_56px_rgba(1,93,228,0.14),0_12px_24px_rgba(0,0,0,0.06)] bg-slate-200/80 dark:bg-slate-800/80">
-                {isPageLoaded && !isDesktopVideoLoaded && (
+                {isPageLoaded && !isDesktopVideoLoaded && showDesktopFallback && (
                   <img
                     src="/assets/hero/dessert_commercial.png"
                     alt=""
