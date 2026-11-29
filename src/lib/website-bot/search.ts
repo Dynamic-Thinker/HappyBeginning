@@ -85,6 +85,49 @@ function safeInternalPath(path: string): boolean {
   return path.startsWith('/') && !path.startsWith('//') && !/^[a-z][a-z\d+.-]*:/i.test(path)
 }
 
+/**
+ * External chatbot destinations are deliberately restricted to HTTPS URLs.
+ * Reject protocol-relative URLs, credentials, and non-web schemes.
+ */
+function safeExternalUrl(target: string): boolean {
+  try {
+    const url = new URL(target)
+    return (
+      url.protocol === 'https:' &&
+      Boolean(url.hostname) &&
+      !url.username &&
+      !url.password
+    )
+  } catch {
+    return false
+  }
+}
+
+function isSafeNavigationTarget(target: string): boolean {
+  return safeInternalPath(target) || safeExternalUrl(target)
+}
+
+function getNavigationAction(target: string, doc: SearchDocument): ChatAction | undefined {
+  if (safeInternalPath(target)) {
+    const label =
+      doc.quickSuggestion?.find((suggestion) => /^open\s+/i.test(suggestion)) ??
+      `Open ${doc.question.replace(/[?.!]$/, '')}`
+    return { type: 'navigate', target, label }
+  }
+
+  if (!safeExternalUrl(target)) return undefined
+
+  const hostname = new URL(target).hostname.toLowerCase()
+  let label = 'Open external link'
+  if (hostname.includes('swiggy')) label = 'Open Swiggy'
+  else if (hostname.includes('zomato')) label = 'Open Zomato'
+  else if (hostname.includes('district')) label = 'Open District'
+  else if (hostname === 'wa.me' || hostname.includes('whatsapp')) label = 'Chat on WhatsApp'
+  else if (hostname.includes('ausdauergroups')) label = 'Visit Ausdauer Groups'
+
+  return { type: 'external_link', url: target, label }
+}
+
 function isNavigationTemplate(doc: SearchDocument): boolean {
   return (
     doc.id.startsWith('navigation-') ||
@@ -335,7 +378,7 @@ export function createKnowledgeSearch(knowledge: WebsiteBotKnowledge) {
     const navigationDocs = ranked.filter(
       (candidate) =>
         candidate.item.navigation &&
-        safeInternalPath(candidate.item.navigation) &&
+        isSafeNavigationTarget(candidate.item.navigation) &&
         isNavigationTemplate(candidate.item)
     )
 
@@ -353,16 +396,15 @@ export function createKnowledgeSearch(knowledge: WebsiteBotKnowledge) {
       (isNavigationRequest(q) ? navigationDocs[0] : undefined)
 
     if (navigationCandidate) {
-      const targetPath = navigationCandidate.item.navigation
-      const label =
-        navigationCandidate.item.quickSuggestion?.[0]?.replace(/^Open\s+/i, '') ||
-        navigationCandidate.item.question.replace(/^(take me to|open( the)?|go to|show me)\s+/i, '').replace(/[?.!]$/, '')
+      const target = navigationCandidate.item.navigation
+      const action = getNavigationAction(target, navigationCandidate.item)
+      const label = action?.label ?? 'Open link'
       return {
-        text: navigationCandidate.item.answer || `Opening ${label}.`,
-        actions: [{ type: 'navigate', target: targetPath, label: `Open ${label}` }],
+        text: navigationCandidate.item.answer || `Opening ${label.replace(/^Open /, '')}.`,
+        actions: action ? [action] : undefined,
         suggestions: navigationCandidate.item.quickSuggestion,
         isNavigation: true,
-        targetPath,
+        targetPath: safeInternalPath(target) ? target : undefined,
       }
     }
 
@@ -412,13 +454,11 @@ export function createKnowledgeSearch(knowledge: WebsiteBotKnowledge) {
     const actions: ChatAction[] = []
     for (const candidate of selected) {
       if (candidate.item.legacyAction) actions.push(candidate.item.legacyAction)
-      if (candidate.item.navigation && safeInternalPath(candidate.item.navigation)) {
-        // Offer navigation as a button for a factual result, but do not auto-navigate.
-        actions.push({
-          type: 'navigate',
-          target: candidate.item.navigation,
-          label: `Open ${candidate.item.question}`,
-        })
+      if (candidate.item.navigation && isSafeNavigationTarget(candidate.item.navigation)) {
+        // Offer internal or external navigation as a button for factual results.
+        // Never redirect automatically for an ordinary information question.
+        const navigationAction = getNavigationAction(candidate.item.navigation, candidate.item)
+        if (navigationAction) actions.push(navigationAction)
       }
     }
 

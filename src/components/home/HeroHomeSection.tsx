@@ -42,8 +42,22 @@ export default function HeroHomeSection() {
   const videoDesktopRef = useRef<HTMLVideoElement>(null)
   const videoMobileRef = useRef<HTMLVideoElement>(null)
   const heroRef = useRef<HTMLDivElement>(null)
+  const hasStartedVideoRef = useRef(false)
   const storeStatus = useStoreStatus()
-  const [isVideoLoaded, setIsVideoLoaded] = useState(false)
+  const [isPageLoaded, setIsPageLoaded] = useState(false)
+  const [isDesktopVideoLoaded, setIsDesktopVideoLoaded] = useState(false)
+  const [isMobileVideoLoaded, setIsMobileVideoLoaded] = useState(false)
+
+  useEffect(() => {
+    if (document.readyState === 'complete') {
+      setIsPageLoaded(true)
+      return
+    }
+
+    const handlePageLoad = () => setIsPageLoaded(true)
+    window.addEventListener('load', handlePageLoad, { once: true })
+    return () => window.removeEventListener('load', handlePageLoad)
+  }, [])
 
   // Direct Zomato app launch on mobile, web page redirect on desktop
   const handleZomatoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -76,17 +90,16 @@ export default function HeroHomeSection() {
     }
   }
 
-  // Play video whenever Hero enters view
+  // Start only the responsive video once per page visit.
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          if (videoDesktopRef.current) {
-            videoDesktopRef.current.play().catch(() => {})
-          }
-          if (videoMobileRef.current) {
-            videoMobileRef.current.play().catch(() => {})
-          }
+        if (entry.isIntersecting && !hasStartedVideoRef.current) {
+          hasStartedVideoRef.current = true
+          const video = window.matchMedia('(min-width: 1024px)').matches
+            ? videoDesktopRef.current
+            : videoMobileRef.current
+          video?.play().catch(() => {})
         }
       },
       { threshold: 0.25 }
@@ -109,15 +122,28 @@ export default function HeroHomeSection() {
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Mobile View: High-visibility transparent background video with restored original mild tint & blur */}
         <div className="block lg:hidden absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
-          {/* User's customized video position preserved */}
-          <video
+          <motion.video
             ref={videoMobileRef}
+            poster="/assets/hero/dessert_commercial.png"
             src="/assets/hero/dessert_commercial_mobile.webm"
-            autoPlay
+            preload="auto"
             playsInline
             muted
-            className="absolute left-14 top-25 h-full w-[100vw] sm:w-[85vw] max-w-none object-cover object-[5%_center] opacity-100 dark:opacity-95 scale-105"
+            onLoadedData={() => setIsMobileVideoLoaded(true)}
+            onLoadedMetadata={() => setIsMobileVideoLoaded(true)}
+            className="absolute left-14 top-25 h-full w-[100vw] sm:w-[85vw] max-w-none object-cover object-[5%_center] scale-105 opacity-100 dark:opacity-95"
           />
+          {!isMobileVideoLoaded && !isPageLoaded && (
+            <Skeleton className="absolute inset-0 z-10 h-full w-full rounded-none" />
+          )}
+          {!isMobileVideoLoaded && isPageLoaded && (
+            <img
+              src="/assets/hero/dessert_commercial.png"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 z-10 h-full w-full object-cover"
+            />
+          )}
 
           {/* Restored original background blur & mild tint from latest commit 
           <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/70 via-[#FFFDF9]/40 to-[#FFFDF9]/90 dark:from-[#070d1e]/80 dark:via-[#070d1e]/50 dark:to-[#070d1e]/90 backdrop-blur-[0.5px]" />
@@ -149,18 +175,28 @@ export default function HeroHomeSection() {
               />
 
               <div className="relative w-full h-full rounded-[2.5rem] lg:rounded-[2.8rem] overflow-hidden flex items-center justify-center shadow-[0_24px_56px_rgba(1,93,228,0.14),0_12px_24px_rgba(0,0,0,0.06)] bg-slate-200/80 dark:bg-slate-800/80">
-                {!isVideoLoaded && (
+                {isPageLoaded && !isDesktopVideoLoaded && (
+                  <img
+                    src="/assets/hero/dessert_commercial.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 z-10 h-full w-full object-cover"
+                  />
+                )}
+                {!isPageLoaded && (
                   <Skeleton className="absolute inset-0 w-full h-full rounded-[2.5rem] lg:rounded-[2.8rem] z-10" />
                 )}
                 <video
                   ref={videoDesktopRef}
+                  poster="/assets/hero/dessert_commercial.png"
                   src="/assets/hero/dessert_commercial.mp4"
-                  autoPlay
+                  preload="auto"
                   playsInline
                   muted
-                  onLoadedData={() => setIsVideoLoaded(true)}
-                  className={`w-full h-full object-cover transition-all duration-700 hover:scale-[1.02] ${
-                    isVideoLoaded ? 'opacity-100' : 'opacity-0'
+                  onLoadedData={() => setIsDesktopVideoLoaded(true)}
+                  onLoadedMetadata={() => setIsDesktopVideoLoaded(true)}
+                  className={`w-full h-full object-cover transition-all duration-700 hover:scale-[1.02] relative z-0 ${
+                    isDesktopVideoLoaded ? 'opacity-100' : 'opacity-0'
                   }`}
                 />
               </div>

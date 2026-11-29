@@ -15,7 +15,7 @@ interface PageHeaderProps {
 
 export default function PageHeader({ badge, title, subtitle, breadcrumbs }: PageHeaderProps) {
   return (
-    <div className="pt-24 pb-4 sm:pt-28 sm:pb-6 bg-transparent">
+    <div className="pt-20 pb-4 sm:pt-28 sm:pb-6 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumbs with generous tap area */}
         {breadcrumbs && breadcrumbs.length > 0 && (

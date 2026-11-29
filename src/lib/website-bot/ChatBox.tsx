@@ -68,6 +68,98 @@ export function ChatBox({
     })
   }
 
+  /**
+   * Render plain paragraphs and Markdown-style ordered/unordered lists.
+   * Consecutive list lines are grouped into one semantic HTML list.
+   */
+  const renderMessageContent = (content: string) => {
+    type Block = {
+      type: 'paragraph' | 'unordered' | 'ordered'
+      lines: string[]
+    }
+
+    const blocks: Block[] = []
+    let current: Block | null = null
+
+    const flush = () => {
+      if (current?.lines.length) blocks.push(current)
+      current = null
+    }
+
+    for (const rawLine of content.split(/\r?\n/)) {
+      const line = rawLine.trim()
+
+      if (!line) {
+        flush()
+        continue
+      }
+
+      const orderedMatch = line.match(/^\d+[.)]\s+(.+)$/)
+      const unorderedMatch = line.match(/^[-*•]\s+(.+)$/)
+      const listType: Block['type'] | null = orderedMatch
+        ? 'ordered'
+        : unorderedMatch
+          ? 'unordered'
+          : null
+      const itemText = orderedMatch?.[1] ?? unorderedMatch?.[1]
+
+      if (listType && itemText) {
+        if (!current || current.type !== listType) {
+          flush()
+          current = { type: listType, lines: [] }
+        }
+        current.lines.push(itemText)
+        continue
+      }
+
+      if (!current || current.type !== 'paragraph') {
+        flush()
+        current = { type: 'paragraph', lines: [] }
+      }
+      current.lines.push(rawLine.trimEnd())
+    }
+
+    flush()
+
+    return blocks.map((block, blockIndex) => {
+      if (block.type === 'unordered' || block.type === 'ordered') {
+        const ListTag = block.type === 'ordered' ? 'ol' : 'ul'
+        return (
+          <ListTag
+            key={`list-${blockIndex}`}
+            className="wb-msg-list"
+            style={{
+              margin: '0.45em 0 0.65em',
+              paddingLeft: '1.4em',
+              listStylePosition: 'outside',
+            }}
+          >
+            {block.lines.map((line, lineIndex) => (
+              <li key={lineIndex} style={{ paddingLeft: '0.15em', margin: '0.2em 0' }}>
+                {formatInline(line)}
+              </li>
+            ))}
+          </ListTag>
+        )
+      }
+
+      return (
+        <p
+          key={`paragraph-${blockIndex}`}
+          className="wb-msg-paragraph"
+          style={{ margin: '0 0 0.55em', whiteSpace: 'pre-wrap' }}
+        >
+          {block.lines.map((line, lineIndex) => (
+            <React.Fragment key={lineIndex}>
+              {lineIndex > 0 && <br />}
+              {formatInline(line)}
+            </React.Fragment>
+          ))}
+        </p>
+      )
+    })
+  }
+
   const getActionLabel = (a: ChatAction) => {
     if (a.label) return a.label
     switch (a.type) {
@@ -119,12 +211,7 @@ export function ChatBox({
           return (
             <div key={m.id} className={`wb-msg-wrapper wb-${m.role}`}>
               <div className="wb-msg-bubble">
-                {m.content.split('\n').map((line, i) => (
-                  <React.Fragment key={i}>
-                    {i > 0 && <br />}
-                    {formatInline(line)}
-                  </React.Fragment>
-                ))}
+                {renderMessageContent(m.content)}
               </div>
 
               {/* Product cards */}

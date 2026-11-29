@@ -236,7 +236,7 @@ export default function Navbar() {
                 <Link
                   to="/about/"
                   className={`text-sm font-semibold transition-colors ${
-                    location.pathname.startsWith('/locations')
+                    location.pathname.startsWith('/about')
                       ? 'text-[#015de4] dark:text-[#3b82f6] font-bold'
                       : 'text-[#241411] dark:text-slate-100 hover:text-[#015de4]'
                   }`}
@@ -246,7 +246,7 @@ export default function Navbar() {
               </nav>
 
               <a
-                href={SHOP_INFO.swiggyUrl}
+                href={SHOP_INFO.zomatoUrl}
                 onClick={handleOrderOnline}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#015de4] hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 active:scale-98 transition-all min-h-[44px]"
               >
@@ -451,7 +451,7 @@ export default function Navbar() {
                       to="/locations/mogappair-east/"
                       onClick={() => setMobileOpen(false)}
                       className={`min-h-[40px] flex items-center px-3 py-2 rounded-xl text-sm font-semibold transition-all ${
-                        location.pathname.startsWith('/locations/mogappair-east/')
+                        location.pathname.startsWith('/locations')
                           ? 'bg-blue-50 dark:bg-neutral-800 text-[#015de4]'
                           : 'text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-neutral-800/60'
                       }`}
@@ -463,7 +463,7 @@ export default function Navbar() {
                   {/* 5. Order Online Item */}
                   <motion.div variants={mobileItemVariants} className="pt-2">
                     <a
-                      href={SHOP_INFO.swiggyUrl}
+                      href={SHOP_INFO.zomatoUrl}
                       onClick={(e) => {
                         setMobileOpen(false)
                         handleOrderOnline(e)

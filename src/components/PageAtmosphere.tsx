@@ -136,8 +136,18 @@ export default function PageAtmosphere({ variant = 'general', className = '' }: 
       {variant === 'about' && (
         <>
           <Decoration
+            name="castle-line-art"
+            className="hidden sm:block opacity-55 dark:opacity-15 pointer-events-none !bottom-auto !top-55 sm:!top-34"
+            style={{ width: 'clamp(220px, 32vw, 420px)', right: '8%' }}
+          />
+          <Decoration
+            name="blob-buttercream"
+            className="hb-decor opacity-20 dark:opacity-15 pointer-events-none !bottom-auto !top-40 sm:!top-74"
+            style={{ width: 'clamp(220px, 32vw, 420px)', right: '-10%' }}
+          />
+          <Decoration
             name="blob-powder-blue"
-            className="hb-decor opacity-70 dark:opacity-25"
+            className="hb-decor opacity-70 dark:opacity-25 !top-130 sm:!top-100 pointer-events-none"
             style={{ width: 'clamp(200px, 30vw, 450px)', left: '-8%', top: '10%' }}
           />
           <Decoration
@@ -151,15 +161,25 @@ export default function PageAtmosphere({ variant = 'general', className = '' }: 
             style={{ width: 'clamp(220px, 32vw, 420px)', right: '4%', bottom: '5%' }}
           />
           <Decoration
+            name="doodle-heart-pink"
+            className="hb-doodle-small opacity-80 dark:opacity-25 hb-hide-mobile !bottom-auto !top-20 sm:!top-75 -rotate-35"
+            style={{ left: '20%', top: '12%' }}
+          />
+          <Decoration
             name="doodle-sparkle"
             className="hb-doodle-medium hb-hide-mobile"
-            style={{ left: '4%', top: '16%' }}
+            style={{ left: '6%', top: '17%' }}
           />
           <Decoration
             name="doodle-heart-blue"
-            className="hb-doodle-small hb-hide-mobile"
-            style={{ right: '8%', top: '12%' }}
+            className="hb-doodle-small opacity-70 dark:opacity-25 hb-hide-mobile !bottom-auto !top-20 sm:!top-100 -rotate-320"
+            style={{ right: '10%', top: '12%' }}
           />
+          <Sparkles
+            size={13}
+            className="text-[#F59E0B] hb-doodle-small opacity-70 dark:opacity-25 hb-hide-mobile !bottom-auto !top-20 sm:!top-150 -rotate-320"
+            style={{ right: '20%', top: '12%' }}
+           />
         </>
       )}
 

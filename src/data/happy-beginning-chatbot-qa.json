@@ -222,6 +222,158 @@
     ]
   },
   {
+    "id": "developer-ausdauer-01",
+    "keywords": ["developer", "website developer", "developed by", "created by", "website design", "website development", "agency", "ausdauer groups"],
+    "question": "Who developed this website?",
+    "answer": "The Happy Beginning website was developed by Ausdauer Groups, a Chennai-based digital and web development agency. Ausdauer Groups works on website development, branding, digital marketing and UI/UX design.",
+    "navigation": "https://www.ausdauergroups.in/",
+    "quickSuggestion": ["Visit Ausdauer Groups", "Explore Menu"]
+  },
+  {
+    "id": "developer-ausdauer-02",
+    "keywords": ["website creator", "website developer", "website", "happy beginning website", "visit ausdauer groups"],
+    "question": "Who created the Happy Beginning website?",
+    "answer": "The Happy Beginning website was developed by Ausdauer Groups. You can visit their official website to learn more about their digital and web development services.",
+    "navigation": "https://www.ausdauergroups.in/",
+    "quickSuggestion": ["Visit Ausdauer Groups", "Explore Menu"]
+  },
+  {
+    "id": "developer-ausdauer-03",
+    "keywords": ["website design company", "website development company", "developer company", "created website", "ausdauer groups"],
+    "question": "Which company designed and developed this website?",
+    "answer": "Ausdauer Groups is the development agency behind the Happy Beginning website. They provide website development, branding, digital marketing and UI/UX design services.",
+    "navigation": "https://www.ausdauergroups.in/",
+    "quickSuggestion": ["Visit Ausdauer Groups", "Explore Menu"]
+  },
+  {
+    "id": "developer-ausdauer-04",
+    "keywords": ["website credits", "developer details", "website agency"],
+    "question": "Where can I find the website developer details?",
+    "answer": "The website developer is Ausdauer Groups. Visit their official website for information about their services and projects.",
+    "navigation": "https://www.ausdauergroups.in/",
+    "quickSuggestion": ["Visit Ausdauer Groups", "Explore Menu"]
+  },
+  {
+    "id": "developer-ausdauer-05",
+    "keywords": ["about ausdauer", "ausdauer groups", "developer information"],
+    "question": "Tell me about Ausdauer Groups.",
+    "answer": "Ausdauer Groups is a Chennai-based digital agency specialising in website development, branding, digital marketing, SEO, content creation and UI/UX design. Website: https://www.ausdauergroups.in/ Email: ausdauergroups@gmail.com Phone: +91 94984 04138.",
+    "navigation": "https://www.ausdauergroups.in/",
+    "quickSuggestion": ["Visit Ausdauer Groups", "Explore Menu"]
+  },
+  {
+    "id": "developer-ausdauer-06",
+    "keywords": ["ausdauer linkedin", "developer linkedin", "agency linkedin"],
+    "question": "Can I visit Ausdauer Groups on LinkedIn?",
+    "answer": "You can find Ausdauer Groups on LinkedIn to learn more about the company and its professional updates.",
+    "navigation": "https://www.linkedin.com/company/ausdauer-groups/",
+    "quickSuggestion": ["Visit Ausdauer Groups", "Explore Menu"]
+  },
+  {
+    "id": "external-zomato-01",
+    "keywords": ["zomato", "order on zomato", "zomato link", "online order"],
+    "question": "Can I order Happy Beginning on Zomato?",
+    "answer": "Yes! Visit our Zomato restaurant listing to explore the restaurant details, menu and available ordering options.",
+    "navigation": "https://www.zomato.com/chennai/happy-beginning-mogappair",
+    "quickSuggestion": ["Open Swiggy", "Open District"]
+  },
+  {
+    "id": "external-zomato-02",
+    "keywords": ["zomato", "open zomato", "redirect zomato", "go to zomato"],
+    "question": "Take me to Zomato.",
+    "answer": "Opening Happy Beginning on Zomato.",
+    "navigation": "https://www.zomato.com/chennai/happy-beginning-mogappair",
+    "quickSuggestion": ["Open Swiggy", "Open District"]
+  },
+  {
+    "id": "external-zomato-03",
+    "keywords": ["zomato", "zomato restaurant page", "zomato restaurant link"],
+    "question": "Show me your Zomato page.",
+    "answer": "You can find Happy Beginning's restaurant listing on Zomato here.",
+    "navigation": "https://www.zomato.com/chennai/happy-beginning-mogappair",
+    "quickSuggestion": ["Open Swiggy", "Open District"]
+  },
+  {
+    "id": "external-swiggy-01",
+    "keywords": ["swiggy", "order on swiggy", "swiggy link", "online delivery", "food delivery"],
+    "question": "Can I order Happy Beginning on Swiggy?",
+    "answer": "Yes! You can visit Happy Beginning's Swiggy listing to check the available menu and ordering options.",
+    "navigation": "https://www.swiggy.com/city/chennai/happy-beginning-mogappair-rest1475353",
+    "quickSuggestion": ["Open Zomato", "Open District"]
+  },
+  {
+    "id": "external-swiggy-02",
+    "keywords": ["swiggy", "open swiggy", "redirect swiggy", "go to swiggy"],
+    "question": "Take me to Swiggy.",
+    "answer": "Opening Happy Beginning on Swiggy.",
+    "navigation": "https://www.swiggy.com/city/chennai/happy-beginning-mogappair-rest1475353",
+    "quickSuggestion": ["Open Zomato", "Open District"]
+  },
+  {
+    "id": "external-swiggy-03",
+    "keywords": ["swiggy", "swiggy restaurant page", "swiggy restaurant link"],
+    "question": "Show me your Swiggy restaurant page.",
+    "answer": "You can find Happy Beginning's restaurant listing on Swiggy here.",
+    "navigation": "https://www.swiggy.com/city/chennai/happy-beginning-mogappair-rest1475353",
+    "quickSuggestion": ["Open Zomato", "Open District"]
+  },
+  {
+    "id": "external-district-01",
+    "keywords": ["district", "district app", "district dining", "restaurant booking", "dining"],
+    "question": "Can I find Happy Beginning on District?",
+    "answer": "Yes! Happy Beginning has a listing on District. Visit it to check restaurant information, dining offers and available options.",
+    "navigation": "https://www.district.in/dining/chennai/happy-beginning-mogappair",
+    "quickSuggestion": ["Open Swiggy", "Open Zomato"]
+  },
+  {
+    "id": "external-district-02",
+    "keywords": ["district", "open district", "redirect district", "go to district"],
+    "question": "Take me to District.",
+    "answer": "Opening Happy Beginning on District.",
+    "navigation": "https://www.district.in/dining/chennai/happy-beginning-mogappair",
+    "quickSuggestion": ["Open Swiggy", "Open Zomato"]
+  },
+  {
+    "id": "external-district-03",
+    "keywords": ["district", "district link", "district restaurant page"],
+    "question": "Show me your District listing.",
+    "answer": "You can find Happy Beginning's restaurant listing on District here.",
+    "navigation": "https://www.district.in/dining/chennai/happy-beginning-mogappair",
+    "quickSuggestion": ["Open Swiggy", "Open Zomato"]
+  },
+  {
+    "id": "external-whatsapp-01",
+    "keywords": ["whatsapp", "message", "chat", "contact", "whatsapp order"],
+    "question": "Can I contact Happy Beginning on WhatsApp?",
+    "answer": "Of course! You can message Happy Beginning on WhatsApp at +91 90804 88727.",
+    "navigation": "https://wa.me/919080488727?text=Hi%20Happy%20Beginning,%20I%20would%20like%20to%20order%20desserts!",
+    "quickSuggestion": ["Explore Menu", "Find Us"]
+  },
+  {
+    "id": "external-whatsapp-02",
+    "keywords": ["whatsapp", "open whatsapp", "chat with shop", "message shop"],
+    "question": "Take me to WhatsApp.",
+    "answer": "Opening a WhatsApp conversation with Happy Beginning.",
+    "navigation": "https://wa.me/919080488727?text=Hi%20Happy%20Beginning,%20I%20would%20like%20to%20order%20desserts!",
+    "quickSuggestion": ["Explore Menu", "Find Us"]
+  },
+  {
+    "id": "external-whatsapp-03",
+    "keywords": ["whatsapp", "place order whatsapp", "whatsapp contact", "send message"],
+    "question": "How can I message you directly?",
+    "answer": "You can contact Happy Beginning directly through WhatsApp at +91 90804 88727.",
+    "navigation": "https://wa.me/919080488727?text=Hi%20Happy%20Beginning,%20I%20would%20like%20to%20order%20desserts!",
+    "quickSuggestion": ["Explore Menu", "Find Us"]
+  },
+  {
+    "id": "external-order-all-01",
+    "keywords": ["order online", "delivery apps", "online platforms", "swiggy", "zomato", "district", "order food"],
+    "question": "Where can I order Happy Beginning online?",
+    "answer": "You can find Happy Beginning on these platforms:\n- Swiggy\n- Zomato\n- District\n\nChoose a platform below to open its listing.",
+    "navigation": "/order-online",
+    "quickSuggestion": ["Open Swiggy", "Open Zomato", "Open District"]
+  },
+  {
     "id": "assistant-fallback-01",
     "keywords": [
       "help",

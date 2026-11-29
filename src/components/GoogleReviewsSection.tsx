@@ -496,6 +496,7 @@ function MobileInstantSwipeStack({ items }: { items: typeof REVIEW_ITEMS }) {
 // =========================================================================
 const DESKTOP_RADIUS_X = 380
 const DESKTOP_RADIUS_Y = 130
+const DESKTOP_ROTATION_SPEED = 0.13
 const RETURN_DURATION_MS = 550
 
 function easeOutCubic(t: number): number {
@@ -577,16 +578,14 @@ export default function GoogleReviewsSection() {
   frozenPosRef.current = frozenPos
   returningCardRef.current = returningCard
 
-  // Desktop Revolving Physics (Identical physics model to BestsellerRevolvingSlide1)
+  // Desktop revolving rotation
   const [rotation, setRotation] = useState(0)
   const angleRef = useRef(0)
-  const BASE_CRUISE_VELOCITY = 0.0055 // Increased steady cruising speed (approx 18-19s per full 360° turn)
-  const velocityRef = useRef(BASE_CRUISE_VELOCITY)
+  const lastFrameTimeRef = useRef<number | null>(null)
   const isDraggingRef = useRef(false)
   const lastAngleRef = useRef(0)
   const lastPointerXRef = useRef(0)
   const lastPointerYRef = useRef(0)
-  const lastTimeRef = useRef(0)
   const dragDistanceRef = useRef(0)
   const hasDraggedRef = useRef(false)
   const requestRef = useRef<number | null>(null)
@@ -608,7 +607,7 @@ export default function GoogleReviewsSection() {
     return () => observer.disconnect()
   }, [])
 
-  // Wheel interaction (horizontal trackpad scroll increases velocity)
+  // Horizontal trackpad scroll rotates the carousel without changing its speed.
   useEffect(() => {
     const node = sectionRef.current
     if (!node) return
@@ -621,10 +620,6 @@ export default function GoogleReviewsSection() {
         const directDelta = e.deltaX * 0.002
         angleRef.current += directDelta
         setRotation(angleRef.current)
-
-        const intensity = Math.sign(e.deltaX) * Math.min(Math.abs(e.deltaX) * 0.00045, 0.035)
-        velocityRef.current += intensity
-        velocityRef.current = Math.max(Math.min(velocityRef.current, 0.075), -0.075)
       }
     }
 
@@ -635,18 +630,13 @@ export default function GoogleReviewsSection() {
   // Continuous animation loop:
   // The wheel CONTINUES SPINNING even when a card is expanded!
   // At the expanded card's slot, an imaginary ghost card revolves below the blur.
-  const animate = useCallback(() => {
+  const animate = useCallback((timestamp: number) => {
+    const previousFrameTime = lastFrameTimeRef.current
+    lastFrameTimeRef.current = timestamp
+
     if (isInViewRef.current && !isDraggingRef.current && !shouldReduceMotion) {
-      angleRef.current += velocityRef.current
-
-      const targetCruise = (Math.sign(velocityRef.current) || 1) * BASE_CRUISE_VELOCITY
-
-      // Maintain steady cruising speed: never decelerate below BASE_CRUISE_VELOCITY
-      // Wheel preserves constant speed even when hovering near or expanding a card
-      if (Math.abs(velocityRef.current) > BASE_CRUISE_VELOCITY) {
-        velocityRef.current = velocityRef.current * 0.985 + targetCruise * 0.015
-      } else {
-        velocityRef.current = targetCruise
+      if (previousFrameTime !== null) {
+        angleRef.current += DESKTOP_ROTATION_SPEED * ((timestamp - previousFrameTime) / 1000)
       }
 
       // Check if returning card animation has completed
@@ -681,8 +671,6 @@ export default function GoogleReviewsSection() {
     hasDraggedRef.current = false
     lastPointerXRef.current = e.clientX
     lastPointerYRef.current = e.clientY
-    lastTimeRef.current = performance.now()
-    velocityRef.current = 0
 
     const rect = carouselRef.current?.getBoundingClientRect()
     const centerX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2
@@ -698,10 +686,8 @@ export default function GoogleReviewsSection() {
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!isDraggingRef.current) return
-    const now = performance.now()
     const deltaX = e.clientX - lastPointerXRef.current
     const deltaY = e.clientY - lastPointerYRef.current
-    const dt = Math.max(now - lastTimeRef.current, 1)
 
     dragDistanceRef.current += Math.hypot(deltaX, deltaY)
     if (dragDistanceRef.current > 5) {
@@ -729,13 +715,9 @@ export default function GoogleReviewsSection() {
     angleRef.current += angleDelta
     setRotation(angleRef.current)
 
-    const instantV = angleDelta / (dt / 16.67)
-    velocityRef.current = instantV * 0.8
-
     lastAngleRef.current = currentAngle
     lastPointerXRef.current = e.clientX
     lastPointerYRef.current = e.clientY
-    lastTimeRef.current = now
   }
 
   const handlePointerUp = (e: React.PointerEvent) => {
@@ -745,12 +727,6 @@ export default function GoogleReviewsSection() {
       ;(e.target as HTMLElement).releasePointerCapture?.(e.pointerId)
     } catch {
       // Ignore
-    }
-
-    if (!hasDraggedRef.current || Math.abs(velocityRef.current) < BASE_CRUISE_VELOCITY) {
-      velocityRef.current = (Math.sign(velocityRef.current) || 1) * BASE_CRUISE_VELOCITY
-    } else {
-      velocityRef.current = Math.max(Math.min(velocityRef.current, 0.075), -0.075)
     }
 
     setTimeout(() => {
