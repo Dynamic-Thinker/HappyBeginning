@@ -166,6 +166,18 @@ export default function MascotWidget() {
 
     const getBaseSize = (mobile: boolean) => (mobile ? 84 : 140)
 
+    // Use the visible viewport's lower edge for fixed mascot placement.
+    // On mobile, browser chrome expanding/collapsing changes visualViewport.height
+    // while the layout viewport can remain unchanged. offsetTop keeps the value
+    // in the same document coordinate space used by the mascot transform.
+    const getViewportHeight = () => {
+      const visualViewport = window.visualViewport
+      if (visualViewport) {
+        return visualViewport.offsetTop + visualViewport.height
+      }
+      return window.innerHeight
+    }
+
     const getRestingPos = (mobile: boolean, baseSize: number) => {
       const footer = document.getElementById('site-footer')
       const defaultMargin = mobile ? 8 : 24
@@ -173,15 +185,16 @@ export default function MascotWidget() {
 
       if (footer) {
         const footerRect = footer.getBoundingClientRect()
-        const vh = window.innerHeight
+        const vh = getViewportHeight()
         if (footerRect.top < vh && footerRect.bottom > 0 && window.scrollY > 150) {
           const overlap = vh - footerRect.top
           bottom = Math.max(defaultMargin, overlap + (mobile ? 8 : 20))
         }
       }
 
-      const x = window.innerWidth - (defaultMargin + baseSize / 2)
-      const y = window.innerHeight - (bottom + baseSize / 2)
+      const viewportWidth = window.visualViewport?.width ?? document.documentElement.clientWidth
+      const x = viewportWidth - (defaultMargin + baseSize / 2)
+      const y = getViewportHeight() - (bottom + baseSize / 2)
       return { x, y, scale: 1, bottom }
     }
 
@@ -203,13 +216,20 @@ export default function MascotWidget() {
       const bestsellersSec = document.getElementById('bestsellers')
       if (!el || !bestsellersSec) return false
       const secRect = bestsellersSec.getBoundingClientRect()
-      const vh = window.innerHeight
+      const vh = getViewportHeight()
 
-      // Active zone: Bestseller section is currently in view and occupies the screen center
+      // Find the site navigation/header so the mascot never flies behind or above it.
+      const header = document.querySelector('header, [role="banner"]') as HTMLElement | null
+      const headerBottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0
+
+      // Active zone: Bestseller section is in view and the mascot's full body
+      // can remain below the navigation bar with a small safety gap.
       const secInView = secRect.top < vh * 0.65 && secRect.bottom > vh * 0.25
       const elRect = el.getBoundingClientRect()
+      const mascotHalfHeight = getBaseSize(window.innerWidth < 640) * 0.47
+      const clearsHeader = elRect.top - mascotHalfHeight >= headerBottom + 8
       const elInView = elRect.top >= -80 && elRect.top <= vh + 80
-      return secInView && elInView
+      return secInView && elInView && clearsHeader
     }
 
     const tick = () => {
@@ -271,7 +291,9 @@ export default function MascotWidget() {
           isFlying = false
         }
       } else {
-        // Docked: track target smoothly
+        // Follow the measured turntable center directly. The previous mobile
+        // interpolation lagged behind fast scroll updates and caused visible
+        // oscillation. Direct per-frame tracking stays locked to the pedestal.
         currentX = target.x
         currentY = target.y
         currentScale = target.scale
@@ -281,7 +303,7 @@ export default function MascotWidget() {
       const heroEl = document.getElementById('hero')
       if (heroEl) {
         const heroRect = heroEl.getBoundingClientRect()
-        const vh = window.innerHeight
+        const vh = getViewportHeight()
         const inHero = heroRect.top < vh * 0.6 && heroRect.bottom > 150 && window.scrollY < 350
         if (inHero && currentMode === 'normal') {
           if (!hasTriggeredHeroHi) {

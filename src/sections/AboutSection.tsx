@@ -47,16 +47,88 @@ function AnimatedCounter({ target, suffix = '', duration = 1800 }: { target: num
 }
 
 export default function AboutSection() {
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const [isVideoLoaded, setIsVideoLoaded] = useState(false)
-
+  const videoRef = useRef<HTMLVideoElement>(null);
   const hasPlayedRef = useRef(false);
+  const playPendingRef = useRef(false);
+  const inViewRef = useRef(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [showEndFrame, setShowEndFrame] = useState(false);
 
-  const handlePlayOnce = () => {
-    if (hasPlayedRef.current || !videoRef.current) return;
-    hasPlayedRef.current = true;
-    videoRef.current.play().catch(() => {});
+  const attemptPlay = () => {
+    const video = videoRef.current;
+    if (hasPlayedRef.current || playPendingRef.current || !inViewRef.current || !video) return;
+
+    // Request playback as soon as the video enters view. Do not wait for
+    // canplaythrough: browsers may delay or never dispatch that event.
+    playPendingRef.current = true;
+    let playPromise: Promise<void> | undefined;
+
+    try {
+      playPromise = video.play();
+    } catch {
+      playPendingRef.current = false;
+      return;
+    }
+
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          playPendingRef.current = false;
+          hasPlayedRef.current = true;
+          if (timerRef.current) clearTimeout(timerRef.current);
+          setShowEndFrame(false);
+        })
+        .catch(() => {
+          playPendingRef.current = false;
+          // Autoplay may be rejected by iOS Low Power Mode or browser policy.
+          // Persistent gesture listeners below allow another attempt.
+        });
+    } else {
+      playPendingRef.current = false;
+    }
   };
+
+  const handleVideoReady = () => {
+    attemptPlay();
+  };
+
+  const handleVideoPlaying = () => {
+    playPendingRef.current = false;
+    hasPlayedRef.current = true;
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setShowEndFrame(false);
+  };
+
+  const handleViewportEnter = () => {
+    inViewRef.current = true;
+    if (hasPlayedRef.current) return;
+
+    // Show the ending frame as a temporary visual fallback if playback
+    // has not started; it does not stop the video from loading or retrying.
+    if (!timerRef.current) {
+      timerRef.current = setTimeout(() => {
+        if (!hasPlayedRef.current) setShowEndFrame(true);
+      }, 3000);
+    }
+
+    attemptPlay();
+  };
+
+  // Keep retrying after genuine user gestures if autoplay was initially denied.
+  useEffect(() => {
+    const handleUserInteraction = () => {
+      if (!hasPlayedRef.current && inViewRef.current) attemptPlay();
+    };
+
+    window.addEventListener("touchstart", handleUserInteraction, { passive: true });
+    window.addEventListener("click", handleUserInteraction);
+
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+      window.removeEventListener("touchstart", handleUserInteraction);
+      window.removeEventListener("click", handleUserInteraction);
+    };
+  }, []);
 
 
   return (
@@ -100,25 +172,33 @@ export default function AboutSection() {
                 className="w-full flex justify-center"
               >
                 <div className="w-full max-w-sm sm:max-w-md lg:max-w-full aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border-2 border-white/90 dark:border-white/10 bg-neutral-950/20 backdrop-blur-sm relative group">
-                  {!isVideoLoaded && (
-                    <Skeleton className="absolute inset-0 w-full h-full rounded-3xl z-10" />
-                  )}
                   <motion.video
                     ref={videoRef}
                     aria-label="Hari Haran and his mother Ambika, founders of Happy Beginning, in Mogappair East, Chennai"
                     muted
                     playsInline
-                    preload="metadata"
-                    poster="/assets/about/starting_frame.jpg"
-                    viewport={{ amount: 0.4, once: true }}
-                    onLoadedData={() => setIsVideoLoaded(true)}
-                    onViewportEnter={handlePlayOnce}
-                    className={`w-full h-full object-cover rounded-3xl select-none pointer-events-none transition-opacity duration-300 ${
-                      isVideoLoaded ? 'opacity-100' : 'opacity-0'
-                    }`}
+                    autoPlay
+                    preload="auto"
+                    poster="/assets/about/starting_frame.webp"
+                    viewport={{ amount: 0.5, once: true }}
+                    onViewportEnter={handleViewportEnter}
+                    onLoadedData={handleVideoReady}
+                    onCanPlay={handleVideoReady}
+                    onCanPlayThrough={handleVideoReady}
+                    onPlaying={handleVideoPlaying} 
+                    className='w-full h-full object-cover rounded-3xl select-none pointer-events-none transition-opacity duration-300 opacity-100'
                   >
                     <source src="/assets/about/founders_meeting.mp4" type="video/mp4" />
                   </motion.video>
+
+                  {/* Fallback Ending Frame Overlay */}
+                  <img
+                    src="/assets/about/ending_frame.webp"
+                    alt="Hari Haran and Ambika, founders of Happy Beginning"
+                    className={`absolute inset-0 w-full h-full object-cover rounded-3xl select-none pointer-events-none transition-opacity duration-500 ${
+                      showEndFrame ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
 
                   {/* Subtle Ambient Video Overlay Ring */}
                   <div className="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/20 pointer-events-none" />

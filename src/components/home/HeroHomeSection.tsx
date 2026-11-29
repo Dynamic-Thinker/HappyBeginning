@@ -4,7 +4,6 @@ import { motion } from 'framer-motion'
 import { ArrowRight, ShoppingBag, Sparkles } from 'lucide-react'
 import { HeroDecorations } from '../DecorativeElements'
 import { SHOP_INFO } from '../../data/happyBeginningData'
-import { Skeleton } from '../Skeleton'
 
 function useStoreStatus() {
   const calculateStatus = () => {
@@ -39,41 +38,119 @@ function useStoreStatus() {
 }
 
 export default function HeroHomeSection() {
-  const videoDesktopRef = useRef<HTMLVideoElement>(null)
-  const videoMobileRef = useRef<HTMLVideoElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
   const heroRef = useRef<HTMLDivElement>(null)
-  const hasStartedVideoRef = useRef(false)
+  const hasPlayedRef = useRef(false)
+  const playPendingRef = useRef(false)
+  const inViewRef = useRef(true)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const storeStatus = useStoreStatus()
-  const [isPageLoaded, setIsPageLoaded] = useState(false)
-  const [isDesktopVideoLoaded, setIsDesktopVideoLoaded] = useState(false)
-  const [showDesktopFallback, setShowDesktopFallback] = useState(false)
-  const [isMobileVideoLoaded, setIsMobileVideoLoaded] = useState(false)
-  const [showMobileFallback, setShowMobileFallback] = useState(false)
+  const [showEndFrame, setShowEndFrame] = useState(false)
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : false
+  )
 
+  // Track responsive breakpoint so only one video is ever mounted & downloaded
   useEffect(() => {
-    if (document.readyState === 'complete') {
-      setIsPageLoaded(true)
+    const mediaQuery = window.matchMedia('(min-width: 1024px)')
+    setIsDesktop(mediaQuery.matches)
+
+    const handleResize = (e: MediaQueryListEvent) => {
+      if (e.matches !== isDesktop) {
+        hasPlayedRef.current = false
+        playPendingRef.current = false
+        setShowEndFrame(false)
+        setIsDesktop(e.matches)
+      }
+    }
+
+    mediaQuery.addEventListener('change', handleResize)
+    return () => mediaQuery.removeEventListener('change', handleResize)
+  }, [isDesktop])
+
+  const attemptPlay = () => {
+    const video = videoRef.current
+    if (hasPlayedRef.current || playPendingRef.current || !inViewRef.current || !video) return
+
+    // A muted inline video can be asked to play before it has fully buffered.
+    // The browser keeps the play request pending until playback can begin.
+    playPendingRef.current = true
+    let playPromise: Promise<void> | undefined
+
+    try {
+      playPromise = video.play()
+    } catch {
+      playPendingRef.current = false
       return
     }
 
-    const handlePageLoad = () => setIsPageLoaded(true)
-    window.addEventListener('load', handlePageLoad, { once: true })
-    return () => window.removeEventListener('load', handlePageLoad)
-  }, [])
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          playPendingRef.current = false
+          hasPlayedRef.current = true
+          if (timerRef.current) clearTimeout(timerRef.current)
+          setShowEndFrame(false)
+        })
+        .catch(() => {
+          playPendingRef.current = false
+          // iOS Low Power Mode / autoplay policy may reject this attempt.
+          // Keep interaction listeners active so a later user gesture can retry.
+        })
+    } else {
+      playPendingRef.current = false
+    }
+  }
 
+  const handleVideoReady = () => {
+    attemptPlay()
+  }
+
+  const handleVideoPlaying = () => {
+    playPendingRef.current = false
+    hasPlayedRef.current = true
+    if (timerRef.current) clearTimeout(timerRef.current)
+    setShowEndFrame(false)
+  }
+
+  // Manage 2-second fallback timer, viewport visibility, and iOS interaction unlock
   useEffect(() => {
-    if (!isPageLoaded || isDesktopVideoLoaded) return
+    timerRef.current = setTimeout(() => {
+      if (!hasPlayedRef.current) {
+        setShowEndFrame(true)
+      }
+    }, 3000)
 
-    const timer = window.setTimeout(() => setShowDesktopFallback(true), 1500)
-    return () => window.clearTimeout(timer)
-  }, [isPageLoaded, isDesktopVideoLoaded])
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting
+        if (entry.isIntersecting && !hasPlayedRef.current) {
+          attemptPlay()
+        }
+      },
+      { threshold: 0.25 }
+    )
 
-  useEffect(() => {
-    if (!isPageLoaded || isMobileVideoLoaded) return
+    if (heroRef.current) {
+      observer.observe(heroRef.current)
+    }
 
-    const timer = window.setTimeout(() => setShowMobileFallback(true), 1500)
-    return () => window.clearTimeout(timer)
-  }, [isPageLoaded, isMobileVideoLoaded])
+    const handleUserInteraction = () => {
+      if (!hasPlayedRef.current) {
+        attemptPlay()
+      }
+    }
+
+    window.addEventListener('touchstart', handleUserInteraction, { passive: true })
+    window.addEventListener('click', handleUserInteraction)
+
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+      observer.disconnect()
+      window.removeEventListener('touchstart', handleUserInteraction)
+      window.removeEventListener('click', handleUserInteraction)
+    }
+  }, [isDesktop])
 
   // Direct Zomato app launch on mobile, web page redirect on desktop
   const handleZomatoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -106,28 +183,6 @@ export default function HeroHomeSection() {
     }
   }
 
-  // Start only the responsive video once per page visit.
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasStartedVideoRef.current) {
-          hasStartedVideoRef.current = true
-          const video = window.matchMedia('(min-width: 1024px)').matches
-            ? videoDesktopRef.current
-            : videoMobileRef.current
-          video?.play().catch(() => {})
-        }
-      },
-      { threshold: 0.25 }
-    )
-
-    if (heroRef.current) {
-      observer.observe(heroRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
   return (
     <section
       ref={heroRef}
@@ -137,34 +192,41 @@ export default function HeroHomeSection() {
       {/* Background Decorative Layer (Glows & SVG Accents) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Mobile View: High-visibility transparent background video with restored original mild tint & blur */}
-        <div className="block lg:hidden absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
-          <motion.video
-            ref={videoMobileRef}
-            poster="/assets/hero/dessert_commercial.png"
-            src="/assets/hero/dessert_commercial_mobile.webm"
-            preload="auto"
-            playsInline
-            muted
-            onLoadedData={() => setIsMobileVideoLoaded(true)}
-            onLoadedMetadata={() => setIsMobileVideoLoaded(true)}
-            className="absolute left-14 top-25 h-full w-[100vw] sm:w-[85vw] max-w-none object-cover object-[5%_center] scale-105 opacity-100 dark:opacity-95"
-          />
-          {!isMobileVideoLoaded && !isPageLoaded && (
-            <Skeleton className="absolute inset-0 z-10 h-full w-full rounded-none" />
-          )}
-          {!isMobileVideoLoaded && isPageLoaded && showMobileFallback && (
+        {!isDesktop && (
+          <div className="block lg:hidden absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
+            <motion.video
+              ref={videoRef}
+              poster="/assets/hero/starting_frame.webp"
+              preload="auto"
+              autoPlay
+              playsInline
+              muted
+              onLoadedData={handleVideoReady}
+              onCanPlay={handleVideoReady}
+              onCanPlayThrough={handleVideoReady}
+              onPlaying={handleVideoPlaying}
+              className="absolute left-14 top-25 h-full w-[100vw] sm:w-[85vw] max-w-none object-cover object-[5%_center] scale-105 opacity-100 dark:opacity-95"
+            >
+              {/* iOS Safari Transparent HEVC */}
+              <source src="/assets/hero/dessert_commercial.mov" type='video/mp4; codecs="hvc1"' />
+              {/* Android / Chrome Fallback */}
+              <source src="/assets/hero/dessert_commercial.webm" type="video/webm" />
+            </motion.video>
+
+            {/* Smooth 2s Fallback Ending Frame */}
             <img
-              src="/assets/hero/dessert_commercial.png"
+              src="/assets/hero/ending_frame.webp"
               alt=""
               aria-hidden="true"
-              className="absolute left-14 top-25 h-full w-[100vw] sm:w-[85vw] max-w-none object-cover object-[5%_center] scale-105 opacity-100 dark:opacity-95"
+              className={`absolute left-14 top-25 h-full w-[100vw] sm:w-[85vw] max-w-none object-cover object-[5%_center] scale-105 transition-opacity duration-500 ${
+                showEndFrame ? 'opacity-100 dark:opacity-95' : 'opacity-0'
+              }`}
             />
-          )}
-
-          {/* Restored original background blur & mild tint from latest commit 
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/70 via-[#FFFDF9]/40 to-[#FFFDF9]/90 dark:from-[#070d1e]/80 dark:via-[#070d1e]/50 dark:to-[#070d1e]/90 backdrop-blur-[0.5px]" />
-        */}
-        </div>
+            {/* Restored original background blur & mild tint from latest commit 
+            <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/70 via-[#FFFDF9]/40 to-[#FFFDF9]/90 dark:from-[#070d1e]/80 dark:via-[#070d1e]/50 dark:to-[#070d1e]/90 backdrop-blur-[0.5px]" />
+            */}
+          </div>
+        )}
 
         {/* Decorative Assets */}
         <HeroDecorations />
@@ -191,30 +253,36 @@ export default function HeroHomeSection() {
               />
 
               <div className="relative w-full h-full rounded-[2.5rem] lg:rounded-[2.8rem] overflow-hidden flex items-center justify-center shadow-[0_24px_56px_rgba(1,93,228,0.14),0_12px_24px_rgba(0,0,0,0.06)] bg-slate-200/80 dark:bg-slate-800/80">
-                {isPageLoaded && !isDesktopVideoLoaded && showDesktopFallback && (
-                  <img
-                    src="/assets/hero/dessert_commercial.png"
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 z-10 h-full w-full object-cover"
-                  />
+                {isDesktop && (
+                  <>
+                    <video
+                      ref={videoRef}
+                      poster="/assets/hero/starting_frame.webp"
+                      preload="auto"
+                      autoPlay
+                      playsInline
+                      muted
+                      onLoadedData={handleVideoReady}
+                      onCanPlay={handleVideoReady}
+                      onCanPlayThrough={handleVideoReady}
+                      onPlaying={handleVideoPlaying}
+                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.02] relative z-0"
+                    >
+                      {/* Safari / Mac / iPadOS HEVC 
+                      <source src="/assets/hero/dessert_commercial.mov" type='video/mp4; codecs="hvc1"' />
+                       Chrome / Edge / Firefox MP4 */}
+                      <source src="/assets/hero/dessert_commercial.mp4" type="video/mp4" />
+                    </video>
+
+                    {/* Smooth 2s Fallback Ending Frame */}
+                    <img
+                      src="/assets/hero/ending_frame.webp"
+                      alt=""
+                      aria-hidden="true"
+                      className={`absolute inset-0 z-10 h-full w-full object-cover pointer-events-none transition-opacity duration-500 ${ showEndFrame ? 'opacity-100' : 'opacity-0' }`}
+                    />
+                  </>
                 )}
-                {!isPageLoaded && (
-                  <Skeleton className="absolute inset-0 w-full h-full rounded-[2.5rem] lg:rounded-[2.8rem] z-10" />
-                )}
-                <video
-                  ref={videoDesktopRef}
-                  poster="/assets/hero/dessert_commercial.png"
-                  src="/assets/hero/dessert_commercial.mp4"
-                  preload="auto"
-                  playsInline
-                  muted
-                  onLoadedData={() => setIsDesktopVideoLoaded(true)}
-                  onLoadedMetadata={() => setIsDesktopVideoLoaded(true)}
-                  className={`w-full h-full object-cover transition-all duration-700 hover:scale-[1.02] relative z-0 ${
-                    isDesktopVideoLoaded ? 'opacity-100' : 'opacity-0'
-                  }`}
-                />
               </div>
             </div>
           </div>

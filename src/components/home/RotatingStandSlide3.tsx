@@ -207,7 +207,9 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
         e.preventDefault()
         e.stopPropagation()
-        angleRef.current += e.deltaX * 0.003
+        // Match the drag gesture: a rightward trackpad swipe should rotate
+        // the carousel in the same direction as dragging the cards to the right.
+        angleRef.current -= e.deltaX * 0.003
         setRotation(angleRef.current)
       }
     }
@@ -264,7 +266,7 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
     <section
       ref={sectionRef}
       id="categories-stand"
-      className="relative min-h-[92vh] pt-6 sm:pt-8 pb-12 sm:pb-16 w-full max-w-full flex flex-col justify-between overflow-hidden overflow-x-clip bg-[radial-gradient(circle_at_10%_30%,rgba(255,185,205,0.42)_0%,transparent_50%),radial-gradient(circle_at_50%_28%,rgba(255,245,230,0.58)_0%,transparent_54%),radial-gradient(circle_at_90%_32%,rgba(164,212,255,0.42)_0%,transparent_50%),radial-gradient(ellipse_at_50%_92%,rgba(215,236,255,0.65)_0%,transparent_72%),linear-gradient(135deg,#FFF5F8_0%,#FFFDF9_42%,#F1F6FF_100%)] dark:bg-gradient-to-b dark:from-[#070d1e] dark:via-[#0c1630] dark:to-[#070d1e] select-none hb-decor-stage"
+      className="relative h-[calc(110svh-4.5rem)] min-h-[620px] pt-5 sm:pt-6 pb-3 sm:pb-4 w-full max-w-full flex flex-col justify-start overflow-hidden overflow-x-clip bg-[radial-gradient(circle_at_10%_30%,rgba(255,185,205,0.42)_0%,transparent_50%),radial-gradient(circle_at_50%_28%,rgba(255,245,230,0.58)_0%,transparent_54%),radial-gradient(circle_at_90%_32%,rgba(164,212,255,0.42)_0%,transparent_50%),radial-gradient(ellipse_at_50%_92%,rgba(215,236,255,0.65)_0%,transparent_72%),linear-gradient(135deg,#FFF5F8_0%,#FFFDF9_42%,#F1F6FF_100%)] dark:bg-gradient-to-b dark:from-[#070d1e] dark:via-[#0c1630] dark:to-[#070d1e] select-none hb-decor-stage"
     >
       
       {/* Milky Way Galaxy Atmosphere & Soft Pastel Glows */}
@@ -318,7 +320,7 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
 
       {/* 3D Rotating Stand Division */}
       <div
-        className="relative z-10 flex-1 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y mt-8 sm:mt-14 mb-2"
+        className="relative z-10 flex-1 min-h-0 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y mt-1 sm:mt-3 mb-0 -translate-y-[-20px] sm:-translate-y-[-35px]"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
@@ -425,30 +427,47 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
         {/* 5 Rotating Category Cards - Perfectly concentric with the base plate */}
         <div
           className="relative z-20 w-full h-full max-w-4xl flex items-center justify-center pointer-events-none"
-          style={{ perspective: '1100px', transformStyle: 'preserve-3d' }}
+          style={{
+            perspective: isMobile ? '900px' : '1100px',
+            perspectiveOrigin: '50% 50%',
+            transformStyle: 'preserve-3d',
+          }}
         >
           {MENU_CATEGORIES.map((cat, index) => {
             const cardAngle = rotation + (index * 2 * Math.PI) / numCategories
 
             // Radii: balanced so flanking cards are visible with authentic Apple perspective
-            const radiusX = isMobile ? 126 : 235
-            const radiusY = isMobile ? 38 : 70
+             // Arrange cards around a full elliptical ring on both desktop and mobile.
+            // The front card sits at the bottom; rear cards travel behind the center.
+            // A shallow elliptical orbit keeps cards within the section viewport.
+            const radiusX = isMobile ? 142 : 235
+            const radiusY = isMobile ? 48 : 82
 
-            // 3D positioning
+            // Foreground cards sit slightly higher; rear cards descend behind them.
             const x = Math.sin(cardAngle) * radiusX
-            const y = -Math.cos(cardAngle) * radiusY + (isMobile ? 8 : 18)
+            const y = -Math.cos(cardAngle) * radiusY + (isMobile ? 4 : 8)
 
             const depth = Math.cos(cardAngle) // 1 in front, -1 in back
             const normalizedDepth = (depth + 1) / 2 // 0 to 1
 
-            const scale = 0.72 + normalizedDepth * 0.38 // 0.72 to 1.10
-            const opacity = 0.58 + normalizedDepth * 0.42 // 0.58 to 1.0
-            const zIndex = Math.floor(normalizedDepth * 100) + 10
-            
-            // True 3D Z translation and gentle Y rotation avoiding halfway occlusion glitch
-            const rotateY = -Math.sin(cardAngle) * (isMobile ? 12 : 16)
+            // Stronger depth separation on mobile keeps the front card visibly
+            // passing in front of neighbouring cards during the orbital turn.
+            const scale = isMobile
+              ? 0.58 + normalizedDepth * 0.42
+              : 0.72 + normalizedDepth * 0.38
+            // Do not fade the cards out as they pass behind the center card.
+            // Their depth order, rather than opacity, communicates the orbit.
+            const opacity = isMobile
+              ? 1
+              : 0.58 + normalizedDepth * 0.42
+            const zIndex = Math.floor(normalizedDepth * 1000) + 10
+
+            // Mobile cards rotate more strongly and travel farther in Z.
+            // The rear card remains present behind the center card, then naturally
+            // grows and moves in front as its orbital angle advances.
+            const rotateY = -Math.sin(cardAngle) * (isMobile ? 34 : 16)
             const rotateZ = Math.sin(cardAngle) * (isMobile ? 1.5 : 2.5)
-            const zTranslate = depth * (isMobile ? 55 : 120)
+            const zTranslate = depth * (isMobile ? 150 : 120)
 
             return (
               <div
@@ -458,6 +477,8 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
                   left: '50%',
                   top: '50%',
                   transform: `translate3d(calc(-50% + ${x}px), calc(-50% + ${y}px), ${zTranslate}px) scale(${scale}) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`,
+                  transformStyle: 'preserve-3d',
+                  backfaceVisibility: 'visible',
                   zIndex,
                   opacity,
                 }}
@@ -488,7 +509,7 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
 
                 {/* Premium Apple-Inspired Glassmorphic Card */}
                 <div
-                  className="relative group/card w-[220px] sm:w-[272px] rounded-[30px] sm:rounded-[36px] p-3.5 sm:p-4 border-[1.5px] border-white/95 dark:border-white/20 backdrop-blur-2xl flex flex-col justify-between transition-all duration-300 hover:shadow-[0_28px_60px_-8px_rgba(1,93,228,0.25),0_12px_24px_rgba(35,65,110,0.10)]"
+                  className="relative group/card w-[190px] min-[390px]:w-[202px] sm:w-[272px] rounded-[26px] sm:rounded-[36px] p-3.5 sm:p-4 border-[1.5px] border-white/95 dark:border-white/20 backdrop-blur-2xl flex flex-col justify-between transition-all duration-300 hover:shadow-[0_28px_60px_-8px_rgba(1,93,228,0.25),0_12px_24px_rgba(35,65,110,0.10)]"
                   style={{
                     background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.82) 48%, rgba(255, 252, 248, 0.88) 100%)',
                     backdropFilter: 'blur(28px) saturate(180%)',
@@ -500,7 +521,7 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
                   <div className="absolute inset-x-6 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none opacity-95" />
 
                   {/* Category Image Cover with Apple Rounded Bezel */}
-                  <div className="relative h-36 sm:h-44 w-full rounded-[22px] sm:rounded-[26px] overflow-hidden bg-gradient-to-br from-amber-50/50 via-white/50 to-blue-50/50 dark:from-neutral-800 dark:to-neutral-900 shadow-inner">
+                  <div className="relative h-[158px] min-[390px]:h-[168px] sm:h-44 w-full rounded-[22px] sm:rounded-[26px] overflow-hidden bg-gradient-to-br from-amber-50/50 via-white/50 to-blue-50/50 dark:from-neutral-800 dark:to-neutral-900 shadow-inner">
                     <SkeletonImage
                       src={cat.coverImage}
                       alt={cat.title}
@@ -516,7 +537,7 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/15 pointer-events-none" />
 
                     {/* Category Badge - Vibrant Electric-Blue Pill */}
-                    <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#015de4] text-white text-[10px] sm:text-[11px] font-black uppercase tracking-wider shadow-md shadow-blue-700/35">
+                    <div className="absolute top-3 left-3 hidden sm:block px-3 py-1 rounded-full bg-[#015de4] text-white text-[10px] sm:text-[11px] font-black uppercase tracking-wider shadow-md shadow-blue-700/35">
                       {cat.badge}
                     </div>
 
@@ -534,7 +555,7 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
                     >
                       {cat.title}
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-[#604E4B] dark:text-neutral-300 line-clamp-2 leading-relaxed mt-1 sm:mt-1.5 font-normal">
+                    <p className="hidden sm:block text-xs sm:text-[13px] text-[#604E4B] dark:text-neutral-300 line-clamp-2 leading-relaxed mt-1 sm:mt-1.5 font-normal">
                       {cat.tagline}
                     </p>
                   </div>

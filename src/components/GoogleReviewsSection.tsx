@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { motion, useTransform, useMotionValue, useReducedMotion, animate, PanInfo } from 'framer-motion'
+import { motion, useMotionValue, useReducedMotion, animate, PanInfo } from 'framer-motion'
 import { Star, ArrowRight, ExternalLink, RotateCcw } from 'lucide-react'
 import { googleReviews } from '../data/googleReviews'
 import { SkeletonImage } from './Skeleton'
@@ -245,6 +245,7 @@ function MobileInstantPhotoCard({
       dragDirectionLock={true}
       dragMomentum={false}
       dragElastic={0}
+      dragTransition={{ power: 0.2, timeConstant: 180, bounceStiffness: 600, bounceDamping: 35 }}
       onDragStart={isTop ? onDragStart : undefined}
       onDrag={isTop ? onDrag : undefined}
       onDragEnd={isTop ? onDragEnd : undefined}
@@ -323,38 +324,28 @@ function MobileInstantSwipeStack({ items }: { items: typeof REVIEW_ITEMS }) {
   const hasDraggedRef = useRef(false)
 
   const x = useMotionValue(0)
-  // Direct proportional tilt: tracks finger displacement
-  const rotate = useTransform(x, [-280, 280], [-22, 22])
-  const opacity = useTransform(x, [-360, -220, 0, 220, 360], [0, 1, 1, 1, 0])
-
-  // Behind cards dynamic lift & scale directly controlled by user's swipe
-  const nextCardScale = useTransform(x, [-240, 0, 240], [1, 0.94, 1])
-  const nextCardY = useTransform(x, [-240, 0, 240], [0, 14, 0])
-  const nextCardRotate = useTransform(x, [-240, 0, 240], [0, 3.5, 0])
-  const nextCardOpacity = useTransform(x, [-240, 0, 240], [1, 0.88, 1])
-
-  const thirdCardScale = useTransform(x, [-240, 0, 240], [0.94, 0.88, 0.94])
-  const thirdCardY = useTransform(x, [-240, 0, 240], [14, 28, 14])
-  const thirdCardRotate = useTransform(x, [-240, 0, 240], [3.5, -3.5, 3.5])
-  const thirdCardOpacity = useTransform(x, [-240, 0, 240], [0.88, 0.65, 0.88])
+  // Keep the stack behind the active card geometrically stable while dragging.
+  // Moving the rear cards in response to x caused a visible wobble/flicker
+  // when the outgoing card reset to the centre.
 
   // Throw active card off screen only upon release
   const throwCard = useCallback(
-    (direction: 'left' | 'right', initialVelocity = 0) => {
+    (direction: 'left' | 'right') => {
       if (isThrowing) return
       setIsThrowing(true)
-      const targetX = direction === 'right' ? 520 : -520
-      const exitVelocity = initialVelocity !== 0 ? initialVelocity : direction === 'right' ? 600 : -600
-
+      const exitX = Math.max(520, window.innerWidth + 240)
+      const targetX = direction === 'right' ? exitX : -exitX
+      // A short ease-out gives the release an immediate, decisive swipe
+      // instead of the slow, elastic spring currently felt on mobile.
       animate(x, targetX, {
-        type: 'spring',
-        stiffness: 260,
-        damping: 24,
-        velocity: exitVelocity,
+        type: 'tween',
+        duration: 0.24,
+        ease: [0.22, 1, 0.36, 1],
         onComplete: () => {
-          // Append the thrown card to the back of the deck (endless loop!)
-          setDeck((prev) => [...prev.slice(1), prev[0]])
+          // Reset the outgoing card before changing the deck order. The
+          // keyed cards below keep their identity and prevent image/layout flashes.
           x.set(0)
+          setDeck((prev) => [...prev.slice(1), prev[0]])
           setIsThrowing(false)
         },
       })
@@ -383,14 +374,15 @@ function MobileInstantSwipeStack({ items }: { items: typeof REVIEW_ITEMS }) {
 
     if (isDismiss) {
       const direction = distance !== 0 ? (distance > 0 ? 'right' : 'left') : velocity > 0 ? 'right' : 'left'
-      throwCard(direction, velocity)
+      throwCard(direction)
     } else {
       // Snap back smoothly to center with spring physics
       animate(x, 0, {
         type: 'spring',
-        stiffness: 420,
-        damping: 28,
-        velocity: velocity,
+        stiffness: 520,
+        damping: 38,
+        mass: 0.7,
+        velocity,
       })
     }
 
@@ -416,14 +408,15 @@ function MobileInstantSwipeStack({ items }: { items: typeof REVIEW_ITEMS }) {
         {/* 3rd Card: Deepest in Instant stack (peeking left at -3.5deg) */}
         {thirdIndex !== undefined && (
           <MobileInstantPhotoCard
+            key={items[thirdIndex].review.id}
             item={items[thirdIndex]}
             index={thirdIndex}
             isTop={false}
             style={{
-              scale: thirdCardScale,
-              y: thirdCardY,
-              rotate: thirdCardRotate,
-              opacity: thirdCardOpacity,
+              scale: 0.88,
+              y: 28,
+              rotate: -3.5,
+              opacity: 0.88,
               zIndex: 10,
             }}
           />
@@ -432,14 +425,15 @@ function MobileInstantSwipeStack({ items }: { items: typeof REVIEW_ITEMS }) {
         {/* 2nd Card: Middle in Instant stack (peeking right at +3.5deg) */}
         {secondIndex !== undefined && (
           <MobileInstantPhotoCard
+            key={items[secondIndex].review.id}
             item={items[secondIndex]}
             index={secondIndex}
             isTop={false}
             style={{
-              scale: nextCardScale,
-              y: nextCardY,
-              rotate: nextCardRotate,
-              opacity: nextCardOpacity,
+              scale: 0.94,
+              y: 14,
+              rotate: 3.5,
+              opacity: 0.96,
               zIndex: 20,
             }}
           />
@@ -448,6 +442,7 @@ function MobileInstantSwipeStack({ items }: { items: typeof REVIEW_ITEMS }) {
         {/* 1st Card: Front expanded card (direct 1:1 draggable from ANY area) */}
         {topIndex !== undefined && (
           <MobileInstantPhotoCard
+            key={items[topIndex].review.id}
             item={items[topIndex]}
             index={topIndex}
             isTop={true}
@@ -457,8 +452,8 @@ function MobileInstantSwipeStack({ items }: { items: typeof REVIEW_ITEMS }) {
             hasDraggedRef={hasDraggedRef}
             style={{
               x,
-              rotate,
-              opacity,
+              rotate: 0,
+              opacity: 1,
               zIndex: 30,
               touchAction: 'pan-y',
             }}
