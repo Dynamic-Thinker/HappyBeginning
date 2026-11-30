@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { motion, useMotionValue, useReducedMotion, animate, PanInfo } from 'framer-motion'
-import { Star, ArrowRight, ExternalLink, RotateCcw } from 'lucide-react'
+import { motion, AnimatePresence, useMotionValue, animate, PanInfo } from 'framer-motion'
+import { Star, ArrowRight, ExternalLink } from 'lucide-react'
 import { googleReviews } from '../data/googleReviews'
 import { SkeletonImage } from './Skeleton'
 
@@ -117,6 +117,7 @@ interface CardInnerProps {
   glowGradient: string
   isFeatured?: boolean
   isExpanded?: boolean
+  desktopFullContent?: boolean
 }
 
 function ReviewCardInner({
@@ -124,9 +125,10 @@ function ReviewCardInner({
   glowGradient,
   isFeatured = false,
   isExpanded = false,
+  desktopFullContent = false,
 }: CardInnerProps) {
   return (
-    <div className="relative group/card h-full w-full">
+    <div className="relative group/card w-full">
       {/* Ambient Colored Glow behind Card */}
       <div
         className={`absolute -inset-3 rounded-[2rem] bg-gradient-to-tr ${glowGradient} blur-xl pointer-events-none transition-all duration-400 ${
@@ -138,12 +140,14 @@ function ReviewCardInner({
 
       {/* Solid Card Surface with crisp typography */}
       <div
-        className={`relative h-full flex flex-col justify-between rounded-[22px] bg-white dark:bg-[#111827] border transition-all duration-300 ${
-          isExpanded
-            ? 'p-4 sm:p-5 border-blue-300/90 dark:border-blue-600/70 shadow-[0_24px_50px_rgba(1,93,228,0.2),0_8px_20px_rgba(0,0,0,0.08)]'
+        className={`relative ${desktopFullContent ? 'h-auto min-h-0 justify-start gap-2.5 p-3.5' : 'h-full justify-between p-3.5'} flex flex-col rounded-[24px] border transition-[box-shadow,border-color,background-color] duration-300 ${
+          desktopFullContent
+            ? 'bg-white/82 dark:bg-slate-900/82 backdrop-blur-2xl border-white/90 dark:border-blue-400/25 shadow-[0_18px_46px_rgba(1,93,228,0.13),inset_0_1px_0_rgba(255,255,255,0.85)]'
+            : isExpanded
+            ? 'p-4 sm:p-5 bg-white dark:bg-[#111827] border-blue-300/90 dark:border-blue-600/70 shadow-[0_24px_50px_rgba(1,93,228,0.2),0_8px_20px_rgba(0,0,0,0.08)]'
             : isFeatured
-            ? 'p-3.5 border-blue-200/90 dark:border-blue-800/60 shadow-[0_12px_28px_rgba(1,93,228,0.1),0_1px_3px_rgba(0,0,0,0.03)]'
-            : 'p-3.5 border-slate-100/90 dark:border-neutral-800 shadow-[0_10px_25px_rgba(0,0,0,0.06),0_1px_3px_rgba(0,0,0,0.02)]'
+            ? 'bg-white dark:bg-[#111827] border-blue-200/90 dark:border-blue-800/60 shadow-[0_12px_28px_rgba(1,93,228,0.1),0_1px_3px_rgba(0,0,0,0.03)]'
+            : 'bg-white dark:bg-[#111827] border-slate-100/90 dark:border-neutral-800 shadow-[0_10px_25px_rgba(0,0,0,0.06),0_1px_3px_rgba(0,0,0,0.02)]'
         }`}
       >
         {/* Top Header: Customer Avatar with Google Badge, Name & Stars */}
@@ -153,9 +157,9 @@ function ReviewCardInner({
               src={review.avatarUrl}
               alt={review.author}
               skeletonClassName="rounded-full"
-              containerClassName={`rounded-full transition-all duration-300 ${isExpanded ? 'w-12 h-12' : 'w-10 h-10'}`}
+              containerClassName={`rounded-full transition-all duration-300 ${desktopFullContent ? 'w-10 h-10' : isExpanded ? 'w-12 h-12' : 'w-10 h-10'}`}
               className={`rounded-full object-cover ring-2 ring-slate-100 dark:ring-neutral-800 shadow-sm transition-all duration-300 ${
-                isExpanded ? 'w-12 h-12 ring-3 ring-blue-100 dark:ring-blue-900/50' : 'w-10 h-10'
+                desktopFullContent ? 'w-10 h-10 ring-2 ring-[#E8F1FF] dark:ring-blue-900/50' : isExpanded ? 'w-12 h-12 ring-3 ring-blue-100 dark:ring-blue-900/50' : 'w-10 h-10'
               }`}
               onError={(e) => {
                 ;(e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
@@ -163,46 +167,44 @@ function ReviewCardInner({
                 )}&background=015de4&color=fff&bold=true`
               }}
             />
+            {desktopFullContent && (
+              <span className="absolute -right-1 -bottom-1 w-[19px] h-[19px] rounded-full bg-white border border-white shadow-md flex items-center justify-center">
+                <GoogleIcon className="w-[13px] h-[13px]" />
+              </span>
+            )}
           </div>
 
           <h3
             className={`font-bold text-[#111827] dark:text-white leading-tight ${
-              isExpanded ? 'text-sm max-w-none' : 'text-xs truncate max-w-[190px]'
+              desktopFullContent ? 'text-[12px] max-w-none' : isExpanded ? 'text-sm max-w-none' : 'text-xs truncate max-w-[190px]'
             }`}
           >
             {review.author}
           </h3>
 
-          <StarRating rating={review.rating} size={isExpanded ? 12 : 11} />
+          <StarRating rating={review.rating} size={desktopFullContent ? 11 : isExpanded ? 12 : 11} />
         </div>
 
         {/* Elevated Speech Bubble Surface holding original complete review text */}
         <div
-          className={`relative mt-1.5 rounded-xl bg-slate-50/95 dark:bg-[#1a2234] border border-slate-100 dark:border-neutral-800 text-center flex flex-col justify-between transition-all duration-300 ${
-            isExpanded ? 'p-3.5 mt-2' : 'p-2.5'
+          className={`relative mt-1.5 rounded-xl bg-slate-50/95 dark:bg-[#1a2234] border border-slate-100 dark:border-neutral-800 text-center flex flex-col justify-start transition-all duration-300 ${
+            desktopFullContent ? 'p-3 rounded-2xl bg-gradient-to-br from-[#FFF8ED]/90 via-white/85 to-[#E8F1FF]/80 dark:from-slate-800/90 dark:via-slate-800/80 dark:to-blue-950/60 border-white/90 dark:border-white/10' : isExpanded ? 'p-3.5 mt-2' : 'p-2.5'
           }`}
         >
           {/* Complete Review Text */}
           <p
             className={`text-[#1F1614] dark:text-[#F1F5F9] leading-relaxed font-normal italic transition-all duration-300 ${
-              isExpanded
-                ? 'text-xs leading-relaxed max-h-[160px] sm:max-h-[190px] overflow-y-auto pr-1'
+              desktopFullContent
+                ? 'w-full text-center text-[12px] leading-[1.55] text-[#49352D] dark:text-slate-100'
+                : isExpanded
+                ? 'text-xs leading-relaxed max-h-none overflow-visible pr-1'
                 : 'text-[11px] leading-relaxed line-clamp-3'
             }`}
+            style={desktopFullContent ? { overflowWrap: 'break-word' } : undefined}
           >
             &ldquo;{review.text}&rdquo;
           </p>
 
-          {/* Google Verified Link */}
-          {isExpanded && (<div
-            className='border-t border-slate-200/80 dark:border-neutral-700/50 flex items-center justify-between text-[#015de4] dark:text-blue-400 font-semibold transition-all duration-300 mt-2.5 pt-2 text-xs'
-          >
-            <span className="flex items-center gap-1">
-              <GoogleIcon className='w-3 h-3' />
-              <span>Verified on Google Maps</span>
-            </span>
-            <ExternalLink size={12} className="transition-transform group-hover/card:translate-x-0.5" />
-          </div>)}
         </div>
       </div>
     </div>
@@ -400,11 +402,10 @@ function MobileInstantSwipeStack({ items }: { items: typeof REVIEW_ITEMS }) {
       {/* Micro-pill Badge */}
       <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-neutral-900/90 backdrop-blur-md border border-blue-200/80 dark:border-neutral-700 text-[11px] font-bold text-[#015de4] dark:text-blue-400 shadow-xs mb-3.5">
         <GoogleIcon className="w-3.5 h-3.5" />
-        <span>4.5 ★ ON GOOGLE MAPS</span>
+        <span>4.6 ★ ON GOOGLE MAPS</span>
       </div>
-
       {/* 3D Instant Photo Stack Stage */}
-      <div className="relative w-full h-[460px] flex items-center justify-center overflow-visible">
+      <div className="relative w-full h-[400px] flex items-center justify-center overflow-visible">
         {/* 3rd Card: Deepest in Instant stack (peeking left at -3.5deg) */}
         {thirdIndex !== undefined && (
           <MobileInstantPhotoCard
@@ -482,544 +483,282 @@ function MobileInstantSwipeStack({ items }: { items: typeof REVIEW_ITEMS }) {
   )
 }
 
+
 // =========================================================================
-// DESKTOP REVOLVING CAROUSEL CONSTANTS & GHOST PLACEHOLDER
-// - Revolve around an imaginary center (3D turntable physics from BestsellerRevolvingSlide1)
-// - In-place card expansion with background blur when hovered
-// - Spinning wheel continues spinning underneath with an "imaginary card" (ghost slot)
-// - When unhovered, card smoothly flies back to its moving slot and continues spinning
+// DESKTOP FIVE-CARD FOCUS CAROUSEL
 // =========================================================================
-const DESKTOP_RADIUS_X = 380
-const DESKTOP_RADIUS_Y = 130
-const DESKTOP_ROTATION_SPEED = 0.13
-const RETURN_DURATION_MS = 550
+const GOOGLE_REVIEWS_URL =
+  'https://www.google.com/maps/place/Happy+Beginning/@13.0807658,80.1786105,17z/data=!4m8!3m7!1s0x3a5263cb41b69a0b:0x60595b66705d66da!8m2!3d13.0807658!4d80.1811854!9m1!1b1!16s%2Fg%2F11z3lpb039!5m1!1e2?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D'
 
-function easeOutCubic(t: number): number {
-  return 1 - Math.pow(1 - t, 3)
-}
+function DesktopFocusCarousel({ items }: { items: typeof REVIEW_ITEMS }) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const pointerStartRef = useRef<{ x: number; y: number } | null>(null)
+  const wheelLockRef = useRef(false)
+  const wheelUnlockTimerRef = useRef<number | null>(null)
 
-interface ReturningCardState {
-  index: number
-  startX: number
-  startY: number
-  startTime: number
-}
+  const activeItem = items[activeIndex]
+  const review = activeItem.review
+  const reviewLength = review.text?.length ?? 0
+  const quoteTextSize =
+    reviewLength > 420
+      ? 'text-[18px] xl:text-[19px]'
+      : reviewLength > 300
+        ? 'text-[19px] xl:text-[21px]'
+        : reviewLength > 200
+          ? 'text-[21px] xl:text-[23px]'
+          : 'text-[23px] xl:text-[27px]'
 
-// Imaginary Ghost Card: Empty space placeholder that keeps revolving in the wheel below the blur
-function ImaginaryGhostCard({
-  scale,
-  isBlurred,
-  fadeOpacity = 1,
-}: {
-  scale: number
-  isBlurred: boolean
-  fadeOpacity?: number
-}) {
+  const move = useCallback((step: number) => {
+    setActiveIndex((current) => (current + step + items.length) % items.length)
+  }, [items.length])
+
+  useEffect(() => {
+    if (isPaused) return
+    const timer = window.setInterval(() => move(1), 6200)
+    return () => window.clearInterval(timer)
+  }, [isPaused, move])
+
+  useEffect(() => {
+    const node = stageRef.current
+    if (!node) return
+
+    const onWheel = (event: WheelEvent) => {
+      const delta = Math.abs(event.deltaX) >= Math.abs(event.deltaY) ? event.deltaX : 0
+      if (Math.abs(delta) < 8) return
+      event.preventDefault()
+      if (wheelLockRef.current) return
+
+      wheelLockRef.current = true
+      move(delta > 0 ? 1 : -1)
+      wheelUnlockTimerRef.current = window.setTimeout(() => {
+        wheelLockRef.current = false
+        wheelUnlockTimerRef.current = null
+      }, 850)
+    }
+
+    node.addEventListener('wheel', onWheel, { passive: false })
+    return () => {
+      node.removeEventListener('wheel', onWheel)
+      if (wheelUnlockTimerRef.current !== null) window.clearTimeout(wheelUnlockTimerRef.current)
+    }
+  }, [move])
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest('button, a')) return
+    pointerStartRef.current = { x: event.clientX, y: event.clientY }
+    setIsPaused(true)
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointerStartRef.current) return
+    const dx = event.clientX - pointerStartRef.current.x
+    const dy = event.clientY - pointerStartRef.current.y
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      move(dx < 0 ? 1 : -1)
+    }
+    pointerStartRef.current = null
+    setIsPaused(false)
+  }
+
   return (
     <div
-      style={{
-        width: 235,
-        height: 250,
-        opacity: fadeOpacity * 0.75,
-        filter: isBlurred ? 'blur(3px)' : 'none',
-        transform: `scale(${scale})`,
+      ref={stageRef}
+      className="hidden lg:block w-full max-w-[1120px] mx-auto mt-2"
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => {
+        if (!pointerStartRef.current) setIsPaused(false)
       }}
-      className="rounded-[22px] border-2 border-dashed border-blue-400/50 dark:border-blue-400/40 bg-white/20 dark:bg-white/5 backdrop-blur-xs p-4 flex flex-col items-center justify-between shadow-[inset_0_2px_12px_rgba(1,93,228,0.12)] pointer-events-none select-none transition-all duration-300"
+      aria-label="Customer testimonials. Use the arrows, drag, or horizontal trackpad gestures to browse."
     >
-      {/* Top placeholder: avatar silhouette & dashed badge */}
-      <div className="flex flex-col items-center text-center w-full">
-        <div className="w-10 h-10 rounded-full border border-dashed border-blue-300/60 dark:border-blue-500/40 bg-blue-50/50 dark:bg-blue-950/30 flex items-center justify-center mb-1 shadow-xs">
-          <GoogleIcon className="w-3.5 h-3.5 opacity-60" />
-        </div>
-        <div className="w-20 h-2 rounded-full bg-slate-300/50 dark:bg-slate-700/50 my-1 animate-pulse" />
-        <div className="flex gap-1 mt-0.5">
-          {[1, 2, 3, 4, 5].map((s) => (
-            <div key={s} className="w-2 h-2 rounded-full bg-amber-300/50 dark:bg-amber-400/30" />
-          ))}
-        </div>
-      </div>
+      <div className="relative overflow-hidden rounded-[34px] border border-white/80 bg-gradient-to-br from-[#FFF8ED] via-white to-[#E8F1FF] p-7 xl:p-8 shadow-[0_28px_80px_rgba(84,51,33,0.10)]">
+        <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#FFB6C8]/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-[#015DE4]/10 blur-3xl" />
+        <div className="relative grid grid-cols-[minmax(0,1fr)_250px] items-center gap-10 xl:gap-14">
+          <div className="min-w-0">
+            <div className="mb-7 flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#015DE4] text-white shadow-[0_8px_20px_rgba(1,93,228,0.22)]">
+                <Star size={18} fill="currentColor" />
+              </span>
+              <div>
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#015DE4]">A little love from our customers</p>
+                <p className="mt-0.5 text-xs text-[#806D63]">Real words. Sweet moments. Happy beginnings.</p>
+              </div>
+            </div>
 
-      {/* Middle speech bubble placeholder */}
-      <div className="w-full rounded-xl border border-dashed border-blue-200/50 dark:border-blue-800/40 bg-white/40 dark:bg-slate-900/40 p-2.5 flex flex-col items-center justify-center gap-1.5 my-auto">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-blue-500/80 dark:text-blue-400/70">
-          Viewing Review...
-        </span>
-        <div className="w-3/4 h-1.5 rounded-full bg-blue-200/50 dark:bg-blue-800/40" />
-        <div className="w-1/2 h-1.5 rounded-full bg-blue-200/40 dark:bg-blue-800/30" />
-      </div>
+            <div className="relative min-h-[200px] xl:min-h-[220px] flex items-center">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={review.id}
+                  initial={{ opacity: 0, y: 16, filter: 'blur(5px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-full flex flex-col justify-center py-2"
+                >
+                  <div className="mb-[-20px] select-none font-serif text-[76px] leading-[0.65] text-[#FFB6C8]">“</div>
+                  <blockquote className={`max-w-[760px] ${quoteTextSize} font-medium leading-[1.48] tracking-[-0.025em] text-[#49352D] break-words`}>
+                    {review.text}
+                  </blockquote>
+                </motion.div>
+              </AnimatePresence>
+            </div>
 
-      {/* Bottom verified badge placeholder */}
-      <div className="w-full flex items-center justify-center pt-1 border-t border-dashed border-blue-200/40 dark:border-blue-800/30">
-        <span className="text-[9px] font-semibold text-blue-400/70 dark:text-blue-300/60">
-          Slot Open
-        </span>
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-5 border-t border-[#015DE4]/10 pt-5">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-[3px] border-white shadow-md">
+                  <SkeletonImage
+                    src={review.avatarUrl}
+                    alt={review.author}
+                    skeletonClassName="rounded-full"
+                    containerClassName="h-full w-full rounded-full"
+                    className="h-full w-full rounded-full object-cover"
+                    onError={(e) => {
+                      ;(e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                        review.author
+                      )}&background=015de4&color=fff&bold=true`
+                    }}
+                  />
+                  <span className="absolute bottom-0 right-0 flex h-4 w-4 items-center justify-center rounded-full border border-white bg-white">
+                    <GoogleIcon className="h-3 w-3" />
+                  </span>
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-extrabold text-[#39251F]">{review.author}</p>
+                  <div className="mt-1 flex items-center gap-2">
+                    <StarRating rating={review.rating} size={12} />
+                    <span className="text-[10px] font-semibold text-[#9A786B]">Google review</span>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href={review.googleReviewUrl || GOOGLE_REVIEWS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#015DE4]/15 bg-white/80 px-4 py-2.5 text-xs font-bold text-[#015DE4] shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+              >
+                Read on Google
+                <ExternalLink size={13} />
+              </a>
+            </div>
+          </div>
+
+          <aside className="relative flex flex-col items-center justify-center border-l border-[#015DE4]/10 pl-8 text-center">
+            <div className="mb-4 flex h-[76px] w-[76px] items-center justify-center rounded-[26px] border border-white bg-white/80 shadow-[0_12px_32px_rgba(1,93,228,0.10)]">
+              <GoogleIcon className="h-10 w-10" />
+            </div>
+            <p className="text-5xl font-black tracking-tight text-[#015DE4]">4.6</p>
+            <p className="mt-1 text-sm font-bold text-[#49352D]">out of 5 on Google</p>
+            <div className="mt-2 flex items-center justify-center gap-1" aria-label="Rated 4.6 out of 5">
+              <StarRating rating={5} size={16} />
+            </div>
+            <p className="mt-3 max-w-[190px] text-xs leading-relaxed text-[#806D63]">
+              A sweet rating, made possible by you.
+            </p>
+            <div className="mt-7 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => move(-1)}
+                aria-label="Previous review"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#015DE4]/15 bg-white/80 text-[#015DE4] transition-all hover:bg-[#015DE4] hover:text-white"
+              >
+                <ArrowRight size={16} className="rotate-180" />
+              </button>
+              <div className="flex items-center gap-1.5 px-1">
+                {items.map((item, index) => (
+                  <button
+                    key={item.review.id}
+                    type="button"
+                    onClick={() => setActiveIndex(index)}
+                    aria-label={`Show review ${index + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      index === activeIndex ? 'w-7 bg-[#015DE4]' : 'w-2 bg-[#015DE4]/20 hover:bg-[#015DE4]/50'
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => move(1)}
+                aria-label="Next review"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#015DE4]/15 bg-white/80 text-[#015DE4] transition-all hover:bg-[#015DE4] hover:text-white"
+              >
+                <ArrowRight size={16} />
+              </button>
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
   )
 }
 
 export default function GoogleReviewsSection() {
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null)
-  const [frozenPos, setFrozenPos] = useState<{ x: number; y: number } | null>(null)
-  const [returningCard, setReturningCard] = useState<ReturningCardState | null>(null)
-  const shouldReduceMotion = useReducedMotion()
-  const isAnyHovered = hoveredIdx !== null
-
-  // Fast access refs for RAF animation loop
-  const returningCardRef = useRef<ReturningCardState | null>(null)
-  const hoveredIdxRef = useRef<number | null>(null)
-  const frozenPosRef = useRef<{ x: number; y: number } | null>(null)
-  hoveredIdxRef.current = hoveredIdx
-  frozenPosRef.current = frozenPos
-  returningCardRef.current = returningCard
-
-  // Desktop revolving rotation
-  const [rotation, setRotation] = useState(0)
-  const angleRef = useRef(0)
-  const lastFrameTimeRef = useRef<number | null>(null)
-  const isDraggingRef = useRef(false)
-  const lastAngleRef = useRef(0)
-  const lastPointerXRef = useRef(0)
-  const lastPointerYRef = useRef(0)
-  const dragDistanceRef = useRef(0)
-  const hasDraggedRef = useRef(false)
-  const requestRef = useRef<number | null>(null)
-  const sectionRef = useRef<HTMLElement>(null)
-  const carouselRef = useRef<HTMLDivElement>(null)
-  const isInViewRef = useRef(true)
-
-  // Intersection Observer for performance
-  useEffect(() => {
-    const node = sectionRef.current
-    if (!node) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isInViewRef.current = entry.isIntersecting
-      },
-      { threshold: 0.05 }
-    )
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
-
-  // Horizontal trackpad scroll rotates the carousel without changing its speed.
-  useEffect(() => {
-    const node = sectionRef.current
-    if (!node) return
-
-    const handleNativeWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
-        e.preventDefault()
-        e.stopImmediatePropagation()
-        e.stopPropagation()
-        const directDelta = e.deltaX * 0.002
-        angleRef.current += directDelta
-        setRotation(angleRef.current)
-      }
-    }
-
-    node.addEventListener('wheel', handleNativeWheel, { passive: false })
-    return () => node.removeEventListener('wheel', handleNativeWheel)
-  }, [])
-
-  // Continuous animation loop:
-  // The wheel CONTINUES SPINNING even when a card is expanded!
-  // At the expanded card's slot, an imaginary ghost card revolves below the blur.
-  const animate = useCallback((timestamp: number) => {
-    const previousFrameTime = lastFrameTimeRef.current
-    lastFrameTimeRef.current = timestamp
-
-    if (isInViewRef.current && !isDraggingRef.current && !shouldReduceMotion) {
-      if (previousFrameTime !== null) {
-        angleRef.current += DESKTOP_ROTATION_SPEED * ((timestamp - previousFrameTime) / 1000)
-      }
-
-      // Check if returning card animation has completed
-      if (returningCardRef.current) {
-        const elapsed = performance.now() - returningCardRef.current.startTime
-        if (elapsed >= RETURN_DURATION_MS) {
-          returningCardRef.current = null
-          setReturningCard(null)
-        }
-      }
-
-      setRotation(angleRef.current)
-    }
-
-    requestRef.current = requestAnimationFrame(animate)
-  }, [shouldReduceMotion])
-
-  useEffect(() => {
-    requestRef.current = requestAnimationFrame(animate)
-    return () => {
-      if (requestRef.current) cancelAnimationFrame(requestRef.current)
-    }
-  }, [animate])
-
-  // Pointer drag handlers on turntable background
-  const handlePointerDown = (e: React.PointerEvent) => {
-    if ((e.target as HTMLElement).closest('.interactive-review-card')) {
-      return
-    }
-    isDraggingRef.current = true
-    dragDistanceRef.current = 0
-    hasDraggedRef.current = false
-    lastPointerXRef.current = e.clientX
-    lastPointerYRef.current = e.clientY
-
-    const rect = carouselRef.current?.getBoundingClientRect()
-    const centerX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2
-    const centerY = rect ? rect.top + rect.height / 2 : window.innerHeight / 2
-    lastAngleRef.current = Math.atan2(e.clientY - centerY, e.clientX - centerX)
-
-    try {
-      ;(e.target as HTMLElement).setPointerCapture?.(e.pointerId)
-    } catch {
-      // Ignore
-    }
-  }
-
-  const handlePointerMove = (e: React.PointerEvent) => {
-    if (!isDraggingRef.current) return
-    const deltaX = e.clientX - lastPointerXRef.current
-    const deltaY = e.clientY - lastPointerYRef.current
-
-    dragDistanceRef.current += Math.hypot(deltaX, deltaY)
-    if (dragDistanceRef.current > 5) {
-      hasDraggedRef.current = true
-    }
-
-    const rect = carouselRef.current?.getBoundingClientRect()
-    const centerX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2
-    const centerY = rect ? rect.top + rect.height / 2 : window.innerHeight / 2
-
-    const currentAngle = Math.atan2(e.clientY - centerY, e.clientX - centerX)
-    let dTheta = currentAngle - lastAngleRef.current
-    if (dTheta > Math.PI) dTheta -= 2 * Math.PI
-    if (dTheta < -Math.PI) dTheta += 2 * Math.PI
-
-    const distFromCenter = Math.hypot(e.clientX - centerX, e.clientY - centerY)
-    let angleDelta: number
-
-    if (distFromCenter > 25) {
-      angleDelta = -dTheta
-    } else {
-      angleDelta = deltaX * 0.0055
-    }
-
-    angleRef.current += angleDelta
-    setRotation(angleRef.current)
-
-    lastAngleRef.current = currentAngle
-    lastPointerXRef.current = e.clientX
-    lastPointerYRef.current = e.clientY
-  }
-
-  const handlePointerUp = (e: React.PointerEvent) => {
-    if (!isDraggingRef.current) return
-    isDraggingRef.current = false
-    try {
-      ;(e.target as HTMLElement).releasePointerCapture?.(e.pointerId)
-    } catch {
-      // Ignore
-    }
-
-    setTimeout(() => {
-      hasDraggedRef.current = false
-    }, 80)
-  }
-
-  // Card Hover & Return Handlers
-  const handleCardHover = (idx: number, currentX: number, currentY: number) => {
-    if (isDraggingRef.current || hasDraggedRef.current) return
-
-    // In-place expansion: keep the card at its current position, gently pulled slightly toward center so it never overflows
-    const safeX = Math.max(-280, Math.min(280, currentX * 0.88))
-    const safeY = Math.max(-90, Math.min(90, currentY * 0.88))
-
-    setFrozenPos({ x: safeX, y: safeY })
-    setHoveredIdx(idx)
-
-    if (returningCardRef.current?.index === idx) {
-      returningCardRef.current = null
-      setReturningCard(null)
-    }
-  }
-
-  const handleCardLeave = (idx: number) => {
-    if (hoveredIdxRef.current === idx && frozenPosRef.current) {
-      const returnState: ReturningCardState = {
-        index: idx,
-        startX: frozenPosRef.current.x,
-        startY: frozenPosRef.current.y,
-        startTime: performance.now(),
-      }
-      returningCardRef.current = returnState
-      setReturningCard(returnState)
-      setHoveredIdx(null)
-      setFrozenPos(null)
-    }
-  }
-
-
   return (
     <section
-      ref={sectionRef}
       id="customer-reviews"
       className="relative py-12 sm:py-16 lg:pt-8 lg:pb-12 overflow-visible select-none"
       aria-label="Google Customer Reviews"
-      onMouseLeave={() => {
-        if (hoveredIdx !== null) {
-          handleCardLeave(hoveredIdx)
-        }
-      }}
     >
-      {/* Ambient Pastel Background Aura */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85vw] max-w-5xl h-[520px] rounded-full bg-gradient-to-tr from-blue-200/25 via-pink-100/25 to-amber-100/25 dark:from-blue-950/20 dark:via-purple-950/15 dark:to-neutral-900/0 blur-3xl pointer-events-none" />
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_50%_48%,rgba(1,93,228,0.055),transparent_58%),radial-gradient(ellipse_at_78%_38%,rgba(255,182,200,0.13),transparent_34%)]" />
 
-      {/* Dimming & Ambient Backdrop Layer when any card is expanded (Desktop only) */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: isAnyHovered && !shouldReduceMotion ? 1 : 0 }}
-        transition={{ duration: 0.3, ease: 'easeOut' }}
-        className="hidden lg:block absolute inset-0 bg-white/30 dark:bg-black/35 backdrop-blur-[2px] pointer-events-none z-20"
-      />
-
-      <div className="relative z-30 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          animate={{
-            filter: isAnyHovered && !shouldReduceMotion ? 'blur(3px)' : 'blur(0px)',
-            opacity: isAnyHovered && !shouldReduceMotion ? 0.4 : 1,
-          }}
-          className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 lg:mb-2 transition-all duration-300"
+          className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 lg:mb-1"
         >
           <h2
-            className="text-3xl sm:text-4xl lg:text-4xl font-black text-[#1E100D] dark:text-white tracking-tight leading-[1.12]"
+            className="text-4xl sm:text-4xl lg:text-4xl font-black text-[#1E100D] dark:text-white tracking-tight leading-[1.12]"
             style={{ fontFamily: 'var(--font-heading)' }}
           >
             What Our Customers Say
           </h2>
-
           <p className="text-xs sm:text-sm text-[#604E4B] dark:text-slate-300 font-light mt-2.5 leading-relaxed">
             Every sweet moment is made better by your kind words.
           </p>
+          <p className="mt-4 text-2xl sm:text-2xl lg:text-[46px] font-black tracking-tight text-[#015DE4] dark:text-blue-300">
+            10,000+ Happy Customers
+          </p>
         </motion.div>
 
-        {/* ========================================================================= */}
-        {/* DESKTOP VIEW (>= 1024px): 3D Revolving Turntable Carousel                 */}
-        {/* Revolves around imaginary centre (like BestsellerRevolvingSlide1)         */}
-        {/* When hovered: in-place card expansion, background blur, wheel keeps       */}
-        {/* spinning below with an imaginary card (ghost slot).                       */}
-        {/* When released: card smoothly flies back to moving slot and continues.     */}
-        {/* ========================================================================= */}
-        <div
-          ref={carouselRef}
-          className="hidden lg:flex relative w-full h-[520px] max-w-6xl mx-auto -mt-4 items-center justify-center cursor-grab active:cursor-grabbing select-none"
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          onMouseLeave={() => {
-            if (hoveredIdx !== null) {
-              handleCardLeave(hoveredIdx)
-            }
-          }}
-        >
-          {/* 3D Platform Pedestal Ring under the Orbit */}
-          <div
-            className={`absolute w-[720px] h-[260px] rounded-[100%] border-2 border-blue-200/50 dark:border-blue-900/40 bg-white/30 dark:bg-white/5 backdrop-blur-xs shadow-[0_24px_50px_rgba(1,93,228,0.1)] pointer-events-none transition-all duration-300 ${
-              isAnyHovered ? 'filter blur-[3px] opacity-40' : 'opacity-100'
-            }`}
-            style={{
-              left: '50%',
-              top: '50%',
-              transform: 'translate(-50%, -50%) rotateX(-10deg)',
-            }}
-          >
-            <div className="absolute inset-4 rounded-[100%] border border-dashed border-blue-300/40 dark:border-blue-800/40" />
-          </div>
+        <DesktopFocusCarousel items={REVIEW_ITEMS} />
 
-          {/* Center Turntable Anchor (The Imaginary Centre) */}
-          <div
-            className={`z-100 absolute pointer-events-none flex items-center justify-center gap-2 transition-all duration-300 ${
-              isAnyHovered ? 'filter blur-[3px] opacity-30' : 'opacity-85'
-            }`}
-            style={{
-              left: '50%',
-              top: '48%',
-              transform: 'translate(-50%, -50%)',
-            }}
-          >
-            {/* Center Brand Crest & Glow */}
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500/10 via-pink-400/10 to-amber-300/15 dark:from-blue-600/20 dark:to-purple-600/20 backdrop-blur-md border border-white/60 dark:border-white/10 flex items-center justify-center shadow-lg shrink-0">
-              <GoogleIcon className="w-5 h-5 drop-shadow-sm" />
-            </div>
-            <span className="text-[11px] font-black tracking-wider uppercase text-blue-600 dark:text-blue-400 whitespace-nowrap">
-              4.5 ★ Rating
-            </span>
-          </div>
-
-          {/* Orbiting Review Cards Container */}
-          <div className="relative w-full h-full flex items-center justify-center pointer-events-none">
-            {REVIEW_ITEMS.map((item, idx) => {
-              const numItems = REVIEW_ITEMS.length
-              const itemAngle = rotation + (idx * 2 * Math.PI) / numItems
-
-              const slotX = Math.sin(itemAngle) * DESKTOP_RADIUS_X
-              const slotY = Math.cos(itemAngle) * DESKTOP_RADIUS_Y
-
-              const depth = Math.cos(itemAngle)
-              const normalizedDepth = (depth + 1) / 2
-
-              const slotScale = 0.82 + normalizedDepth * 0.22
-              const slotZIndex = Math.round(normalizedDepth * 30) + 10
-
-              const isThisHovered = hoveredIdx === idx
-              const isThisReturning = returningCard?.index === idx
-              const isOther = isAnyHovered && !isThisHovered
-
-              // Compute position and presentation for card
-              let cardX = slotX
-              let cardY = slotY
-              let cardWidth = 235
-              let cardScale = slotScale
-              let cardZIndex = slotZIndex
-              let cardFilter = isOther && !shouldReduceMotion ? 'blur(4px)' : 'none'
-              let cardOpacity = isOther && !shouldReduceMotion ? 0.35 : 0.85 + normalizedDepth * 0.15
-              let isExpanded = false
-              let showImaginaryGhost = false
-              let ghostOpacity = 1
-
-              if (isThisHovered && frozenPos) {
-                // Card is frozen in-place where it expanded!
-                cardX = frozenPos.x
-                cardY = frozenPos.y
-                cardWidth = 360
-                cardScale = 1.04
-                cardZIndex = 100 // Above blur and all other cards
-                cardFilter = 'none'
-                cardOpacity = 1
-                isExpanded = true
-                showImaginaryGhost = true // Wheel keeps spinning with imaginary card below!
-                ghostOpacity = 1
-              } else if (isThisReturning && returningCard) {
-                // Card is smoothly flying from frozen position back into its moving orbital slot!
-                const elapsed = performance.now() - returningCard.startTime
-                const p = Math.min(1, Math.max(0, elapsed / RETURN_DURATION_MS))
-                const e = easeOutCubic(p)
-
-                cardX = (1 - e) * returningCard.startX + e * slotX
-                cardY = (1 - e) * returningCard.startY + e * slotY
-                cardWidth = (1 - e) * 360 + e * 235
-                cardScale = (1 - e) * 1.04 + e * slotScale
-                cardZIndex = 90
-                cardFilter = 'none'
-                cardOpacity = 1
-                isExpanded = false
-                showImaginaryGhost = true
-                ghostOpacity = 1 - e // Ghost fades out as card lands back in slot!
-              }
-
-              return (
-                <div key={item.review.id} className="contents">
-                  {/* 1. Imaginary Card (Ghost Slot) on the Spinning Wheel */}
-                  {showImaginaryGhost && (
-                    <div
-                      className="absolute pointer-events-none transition-opacity will-change-transform z-20"
-                      style={{
-                        left: '50%',
-                        top: '50%',
-                        transform: `translate(calc(-50% + ${slotX}px), calc(-50% + ${slotY}px))`,
-                        zIndex: slotZIndex,
-                      }}
-                    >
-                      <ImaginaryGhostCard
-                        scale={slotScale}
-                        isBlurred={!shouldReduceMotion}
-                        fadeOpacity={ghostOpacity}
-                      />
-                    </div>
-                  )}
-
-                  {/* 2. Real Review Card */}
-                  <div
-                    onMouseEnter={() => handleCardHover(idx, slotX, slotY)}
-                    onMouseLeave={() => handleCardLeave(idx)}
-                    onClick={(e) => {
-                      if (hasDraggedRef.current) {
-                        e.preventDefault()
-                      }
-                    }}
-                    className={`interactive-review-card absolute cursor-pointer will-change-transform pointer-events-auto ${
-                      isThisHovered ? 'z-50' : isOther ? 'pointer-events-none' : 'z-10'
-                    }`}
-                    style={{
-                      left: '50%',
-                      top: '50%',
-                      transform: `translate(calc(-50% + ${cardX}px), calc(-50% + ${cardY}px)) scale(${cardScale})`,
-                      width: `${cardWidth}px`,
-                      zIndex: cardZIndex,
-                      filter: cardFilter,
-                      opacity: cardOpacity,
-                      transition: isThisHovered
-                        ? 'width 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease'
-                        : isThisReturning
-                        ? 'none'
-                        : 'width 0.3s ease, filter 0.3s ease, opacity 0.3s ease',
-                    }}
-                  >
-                    <a
-                      href={item.review.googleReviewUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block h-full w-full"
-                    >
-                      <ReviewCardInner
-                        review={item.review}
-                        glowGradient={item.glowGradient}
-                        isFeatured={item.isFeatured}
-                        isExpanded={isExpanded}
-                      />
-                    </a>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* ========================================================================= */}
-        {/* MOBILE VIEW (< 1024px): Instagram Instant Photo Tinder Swipe Stack        */}
-        {/* ========================================================================= */}
-        <div className="block lg:hidden relative w-full mt-2">
+        {/* Mobile view: existing Tinder-style swipe stack kept intact */}
+        <div className="block lg:hidden relative w-full mt-[-30px]">
           <MobileInstantSwipeStack items={REVIEW_ITEMS} />
         </div>
 
-        {/* Understated Google Attribution & Maps Link */}
+        {/* Google reviews callout moved to the bottom of the section */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.45, delay: 0.2 }}
-          animate={{
-            filter: isAnyHovered && !shouldReduceMotion ? 'blur(3px)' : 'blur(0px)',
-            opacity: isAnyHovered && !shouldReduceMotion ? 0.4 : 1,
-          }}
-          className="mt-10 sm:mt-12 lg:mt-3 text-center flex flex-col items-center justify-center space-y-2.5 transition-all duration-300"
+          transition={{ duration: 0.45, delay: 0.15 }}
+          className="flex justify-center mt-4 sm:mt-5 px-2"
         >
           <a
-            href="https://www.google.com/maps/place/Happy+Beginning/@13.0807658,80.1786105,17z/data=!4m8!3m7!1s0x3a5263cb41b69a0b:0x60595b66705d66da!8m2!3d13.0807658!4d80.1811854!9m1!1b1!16s%2Fg%2F11z3lpb039!5m1!1e2?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+            href={GOOGLE_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#015de4] dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:underline transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-[#015DE4]/15 bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl shadow-[0_8px_24px_rgba(1,93,228,0.10)] text-[#015DE4] dark:text-blue-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(1,93,228,0.16)] active:scale-95 transition-all max-w-full"
           >
-            <span>Read more reviews on Google</span>
-            <ArrowRight size={13} />
+            <span className="text-[10px] sm:text-xs font-extrabold tracking-[0.04em] whitespace-nowrap">
+              150+ VERIFIED REVIEWS FROM
+            </span>
+            <span className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-white px-2 py-0.5 sm:py-1 shadow-sm shrink-0">
+              <GoogleIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span className="text-[11px] sm:text-xs font-bold text-[#4B5563]">Google</span>
+            </span>
+            <ArrowRight size={13} className="shrink-0" />
           </a>
         </motion.div>
       </div>

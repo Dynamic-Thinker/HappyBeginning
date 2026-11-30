@@ -414,21 +414,34 @@ export default function HeroHomeSection() {
             >
               <Link
                 to="/menu/"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white hover:bg-[#015de4] hover:text-[#ffffff] border border-[#015de4] text-[#015de4] font-bold text-sm shadow-lg shadow-blue-500/25 active:scale-95 transition-all w-fit"
-              >{/*bg-white hover:bg-blue-50 border border-[#015de4] text-[#015de4]*/}
-                <span>Explore Full Menu</span>
-                <ArrowRight size={16} />
+                className="group relative overflow-hidden inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white border border-[#015de4] text-[#015de4] hover:border-[#015de4] hover:text-white font-bold text-sm shadow-lg shadow-blue-500/25 active:scale-95 transition-colors duration-300 w-fit"
+              >
+                {/* Sliding Cobalt Blue Fill Layer */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[#015de4] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                />
+                <span className="relative z-10">Explore Full Menu</span>
+                <ArrowRight size={16} className="relative z-10" />
               </Link>
-              
+
               <a
                 href={SHOP_INFO.zomatoUrl}
                 target="_blank"
                 rel="noreferrer"
                 onClick={handleZomatoClick}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-[#015de4] hover:text-[#ffffff] border border-[#015de4] text-[#015de4] font-bold text-sm shadow-md shadow-blue-500/20 active:scale-95 transition-all w-fit"
+                className="group relative overflow-hidden inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white border border-[#015de4] text-[#015de4] hover:border-[#E23744] hover:text-white font-bold text-sm shadow-md shadow-blue-500/20 active:scale-95 transition-colors duration-300 w-fit"
               >
-                <span>Order on Zomato</span>
-                <ShoppingBag size={16} />
+                {/* Sliding Zomato Red Fill Layer */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[#E23744] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                />
+                <span className="relative z-10">Order on Zomato</span>
+                <ShoppingBag
+                  size={16}
+                  className="relative z-10 text-[#E23744] group-hover:text-white transition-colors duration-300"
+                />
               </a>
             </motion.div>
 
@@ -445,7 +458,8 @@ export default function HeroHomeSection() {
           <div className="flex flex-col items-end gap-1.5">
             <Link
               to="/menu/"
-              className="w-[152px] h-[36px] inline-flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-blue-50 border border-[#015de4] text-[#015de4] font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 transition-all"
+              onTouchStart={() => {}}
+              className="w-[152px] h-[36px] inline-flex items-center justify-center gap-1.5 rounded-full bg-white border border-[#015de4] text-[#015de4] active:bg-[#015de4] active:border-[#015de4] active:text-white font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 transition-all cursor-pointer select-none [-webkit-tap-highlight-color:transparent]"
             >
               <span>Explore Full Menu</span>
               <ArrowRight size={14} />
@@ -456,10 +470,14 @@ export default function HeroHomeSection() {
               target="_blank"
               rel="noreferrer"
               onClick={handleZomatoClick}
-              className="w-[152px] h-[36px] inline-flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-blue-50 border border-[#015de4] text-[#015de4] font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 transition-all"
+              onTouchStart={() => {}}
+              className="group w-[152px] h-[36px] inline-flex items-center justify-center gap-1.5 rounded-full bg-white border border-[#015de4] text-[#015de4] active:bg-[#E23744] active:border-[#E23744] active:text-white font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 transition-all cursor-pointer select-none [-webkit-tap-highlight-color:transparent]"
             >
               <span>Order on Zomato</span>
-              <ShoppingBag size={14} className="text-[#FF4D6D]" />
+              <ShoppingBag
+                size={14}
+                className="text-[#E23744] group-active:text-white transition-colors"
+              />
             </a>
           </div>
         </motion.div>

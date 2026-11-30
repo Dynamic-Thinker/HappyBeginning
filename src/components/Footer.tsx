@@ -45,33 +45,11 @@ export default function Footer() {
             {/* Social media icons: Centered on mobile, Left-aligned on desktop */}
             <div className="flex items-center justify-center lg:justify-start gap-3 pt-1">
               <a
-                href={SHOP_INFO.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
+                href={`tel:${SHOP_INFO.phoneCall}`}
                 className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-white hover:text-[#015de4] flex items-center justify-center transition-all duration-200"
-                aria-label="Instagram"
+                aria-label="Phone"
               >
-                <Instagram size={18} />
-              </a>
-
-              <a
-                href={SHOP_INFO.swiggyUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-[#F07D10] hover:text-white flex items-center justify-center transition-all duration-200"
-                aria-label="Swiggy"
-              >
-                <MapPin size={16} />
-              </a>
-
-              <a
-                href={SHOP_INFO.zomatoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-[#E23744] hover:text-white flex items-center justify-center transition-all duration-200 font-bold text-xs"
-                aria-label="Zomato"
-              >
-                <ShoppingBag size={16} />
+                <Phone size={18} />
               </a>
 
               <a
@@ -85,11 +63,33 @@ export default function Footer() {
               </a>
 
               <a
-                href={`tel:${SHOP_INFO.phoneCall}`}
-                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-white hover:text-[#015de4] flex items-center justify-center transition-all duration-200"
-                aria-label="Phone"
+                href={SHOP_INFO.zomatoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-[#E23744] hover:text-white flex items-center justify-center transition-all duration-200 font-bold text-xs"
+                aria-label="Zomato"
               >
-                <Phone size={18} />
+                <ShoppingBag size={16} />
+              </a>
+
+              <a
+                href={SHOP_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-[#EA4335] hover:text-white flex items-center justify-center transition-all duration-200"
+                aria-label="Swiggy"
+              >
+                <MapPin size={16} />
+              </a>
+
+              <a
+                href={SHOP_INFO.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:text-white flex items-center justify-center transition-all duration-200"
+                aria-label="Instagram"
+              >
+                <Instagram size={18} />
               </a>
             </div>
           </div>

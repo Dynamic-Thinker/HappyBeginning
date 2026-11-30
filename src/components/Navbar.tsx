@@ -157,7 +157,7 @@ export default function Navbar() {
                   rel="noopener noreferrer"
                   className="text-[9px] sm:text-[10px] md:text-[10.5px] font-bold tracking-wider text-slate-500 dark:text-blue-300 hover:text-[#015de4] dark:hover:text-blue-200 transition-colors uppercase leading-none mt-0.5 sm:mt-1 hover:underline"
                 >
-                  UNIT OF ARH SOLUTIONS PVT LTD
+                  A UNIT OF ARH SOLUTIONS PVT LTD
                 </a>
               </div>
             </div>
@@ -485,7 +485,7 @@ export default function Navbar() {
                   rel="noopener noreferrer"
                   className="text-[9px] sm:text-[10px] md:text-[10.5px] font-bold tracking-wider text-slate-500 dark:text-blue-300 hover:text-[#015de4] dark:hover:text-blue-200 transition-colors uppercase leading-none mt-0.5 sm:mt-1 hover:underline"
                 >
-                  UNIT OF ARH SOLUTIONS PVT LTD
+                  A UNIT OF ARH SOLUTIONS PVT LTD
                 </a>
               </div>
             </motion.div>

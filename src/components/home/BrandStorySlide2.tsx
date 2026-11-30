@@ -36,7 +36,7 @@ export default function BrandStorySlide2({ isActive = true, contentRef }: BrandS
       <Decoration
         name="castle-line-art"
         className="hb-decor pointer-events-none hidden lg:block opacity-65 dark:opacity-35"
-        style={{ right: '3%', top: '18%', width: '195px', transform: 'rotate(5deg)' }}
+        style={{ right: '3%', top: '22%', width: '195px', transform: 'rotate(5deg)' }}
       />
       <Decoration
         name="doodle-heart-blue"
