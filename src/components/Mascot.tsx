@@ -281,10 +281,13 @@ export default function MascotWidget() {
         currentY = flightStartY + (target.y - flightStartY) * ease
         currentScale = flightStartScale + (target.scale - flightStartScale) * ease
 
-        // Show sparkle reaction when docking at center of bestSellerSection, then returns to normal
+        // Invite visitors to spin the platter when the mascot reaches the turntable.
         if (currentMode === 'turntable' && progress >= 0.85 && !hasTriggeredDizzy) {
           hasTriggeredDizzy = true
-          triggerMascotReaction('sparkle', { duration: 1800 })
+          triggerMascotReaction('speaking', {
+            duration: 3200,
+            text: 'Give the platter a spin!',
+          })
         }
 
         if (progress >= 1) {

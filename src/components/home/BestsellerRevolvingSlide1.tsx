@@ -331,7 +331,7 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
       {/* Middle Interactive Revolving Galaxy Carousel */}
       <div
         ref={carouselRef}
-        className="relative z-10 flex-1 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y mt-4 sm:mt-8 mb-2"
+        className="relative z-10 flex-1 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y mt-4 sm:mt-8 mb-2 -translate-y-4 sm:translate-y-0"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
@@ -339,7 +339,7 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
       >
         {/* 3D Platform Pedestal Ring */}
         <div
-          className="absolute w-[320px] sm:w-[480px] lg:w-[620px] h-[180px] sm:h-[240px] lg:h-[300px] rounded-[100%] border-4 border-white/70 dark:border-white/10 bg-white/35 dark:bg-white/5 backdrop-blur-md shadow-[0_24px_50px_rgba(1,93,228,0.12)] pointer-events-none"
+          className="absolute w-[320px] sm:w-[480px] lg:w-[620px] h-[180px] sm:h-[240px] lg:h-[300px] rounded-[100%] border-4 border-white/70 dark:border-white/10 bg-white/20 dark:bg-white/[0.035] shadow-[0_24px_50px_rgba(1,93,228,0.12)] pointer-events-none"
           style={{
             left: '50%',
             top: '50%',
@@ -434,7 +434,7 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
                   {/* Compact Floating Label (Shown ONLY for the single item at the front center) */}
                   <div
                     className={`mt-1.5 text-center transition-all duration-300 pointer-events-none ${
-                      isCenterFront ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-1'
+                      isCenterFront ? 'visible opacity-100 scale-100 translate-y-0' : 'invisible opacity-0 scale-95 translate-y-1'
                     }`}
                   >
                     <span className="inline-block px-3.5 py-1 rounded-full bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md border border-white/80 dark:border-neutral-700 text-xs font-black text-[#1E100D] dark:text-white shadow-lg">
@@ -452,6 +452,7 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
         </div>
       </div>
 
+      
       {/* Click-to-Enlarge Modal Sheet with Paused Spin */}
       {typeof document !== 'undefined' && createPortal(
         <AnimatePresence>
@@ -536,6 +537,13 @@ export default function BestsellerRevolvingSlide1({ isActive = true }: Bestselle
         document.body
       )}
 
+      {/* Interaction hint sits below the platter without changing dessert positioning */}
+      <div className="relative z-20 flex justify-center px-4 mt-1 sm:mt-2 lg:mt-12 xl:mt-14 lg:translate-y-22 xl:translate-y-24 pb-1 pointer-events-none opacity-75 select-none">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFB6C8]/60 bg-white/75 dark:bg-slate-900/65 px-3 py-1.5 text-[10px] sm:text-xs font-semibold tracking-wide text-[#015de4] dark:text-blue-300 shadow-[0_4px_14px_rgba(1,93,228,0.08)] backdrop-blur-md">
+          <span className="text-[#E78AA8] animate-pulse">✦</span>
+          Spin💫 to discover your next craving
+        </span>
+      </div>
     </section>
   )
 }

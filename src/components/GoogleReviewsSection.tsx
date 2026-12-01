@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { motion, AnimatePresence, useMotionValue, animate, PanInfo } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Star, ArrowRight, ExternalLink } from 'lucide-react'
 import { googleReviews } from '../data/googleReviews'
 import { SkeletonImage } from './Skeleton'
@@ -44,6 +44,36 @@ function StarRating({ rating, size = 12 }: { rating: number; size?: number }) {
       ))}
     </div>
   )
+}
+
+// Keep carousel state still while it is outside the viewport.
+// This prevents off-screen slide changes from repeatedly changing page height.
+function useCarouselVisibility(ref: React.RefObject<HTMLElement | null>) {
+  const [isInView, setIsInView] = useState(false)
+  const [isDocumentVisible, setIsDocumentVisible] = useState(
+    typeof document === 'undefined' ? false : document.visibilityState === 'visible'
+  )
+
+  useEffect(() => {
+    const node = ref.current
+    if (!node || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting && entry.intersectionRatio >= 0.12),
+      { threshold: [0, 0.12, 0.25] }
+    )
+
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [ref])
+
+  useEffect(() => {
+    const updateVisibility = () => setIsDocumentVisible(document.visibilityState === 'visible')
+    document.addEventListener('visibilitychange', updateVisibility)
+    return () => document.removeEventListener('visibilitychange', updateVisibility)
+  }, [])
+
+  return isInView && isDocumentVisible
 }
 
 // Canonical scattered positions for desktop constellation view (preserved)
@@ -212,277 +242,192 @@ function ReviewCardInner({
 }
 
 // =========================================================================
-// MOBILE INSTANT PHOTO TINDER SWIPE STACK
-// - Modeled after Instagram Instant / Polaroid photo stacks & Tinder swipe gestures
-// - Swipable from ANY part of the card (top, center, text, bottom)
-// - Direct 1:1 finger tracking without artificial rubber-band resistance
-// - Card moves and tilts proportionally to user's swipe and leaves ONLY when released
-// - Physics-based release: seeds spring with throw velocity
-// - Thrown card automatically cycles to the back of the stack (infinite loop)
-// - The next card behind smoothly lifts and expands into the top position
+// MOBILE SIMPLE AUTO-ROTATING REVIEW CAROUSEL
+// - One review at a time; no swipe/drag required
+// - Automatically advances with simple previous/next and pagination controls
+// - Full review text remains visible; card height follows its content
 // =========================================================================
-function MobileInstantPhotoCard({
-  item,
-  index,
-  isTop,
-  style,
-  onDragStart,
-  onDrag,
-  onDragEnd,
-  hasDraggedRef,
-}: {
-  item: (typeof REVIEW_ITEMS)[number]
-  index: number
-  isTop: boolean
-  style?: React.CSSProperties | any
-  onDragStart?: () => void
-  onDrag?: (e: any, info: PanInfo) => void
-  onDragEnd?: (e: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => void
-  hasDraggedRef?: React.MutableRefObject<boolean>
-}) {
-  return (
-    <motion.div
-      style={style}
-      drag={isTop ? 'x' : false}
-      dragDirectionLock={true}
-      dragMomentum={false}
-      dragElastic={0}
-      dragTransition={{ power: 0.2, timeConstant: 180, bounceStiffness: 600, bounceDamping: 35 }}
-      onDragStart={isTop ? onDragStart : undefined}
-      onDrag={isTop ? onDrag : undefined}
-      onDragEnd={isTop ? onDragEnd : undefined}
-      className={`absolute w-[88vw] max-w-[340px] select-none ${
-        isTop ? 'cursor-grab active:cursor-grabbing z-30' : 'pointer-events-none'
-      }`}
-    >
-      {/* Ambient Colored Aura behind card */}
-      <div
-        className={`absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr ${item.glowGradient} blur-xl pointer-events-none transition-opacity duration-300 ${
-          isTop ? 'opacity-85 scale-105' : 'opacity-40'
-        }`}
-      />
-
-      {/* Polaroid / Instant Photo Physical Frame */}
-      <div className="relative rounded-[26px] bg-white dark:bg-[#111827] border-2 border-slate-200/90 dark:border-neutral-700/80 p-4 pb-3.5 shadow-[0_22px_45px_rgba(1,93,228,0.16),0_8px_20px_rgba(0,0,0,0.06)] flex flex-col justify-between overflow-hidden">
-        {/* Customer Header & Avatar - pointer-events-none ensures drag works from anywhere */}
-        <div className="flex flex-col items-center text-center mt-1 pointer-events-none select-none">
-          <div className="relative mb-1">
-            <SkeletonImage
-              src={item.review.avatarUrl}
-              alt={item.review.author}
-              skeletonClassName="rounded-full"
-              containerClassName="w-12 h-12 rounded-full"
-              className="w-12 h-12 rounded-full object-cover ring-3 ring-blue-100 dark:ring-blue-900/50 shadow-sm"
-              onError={(e) => {
-                ;(e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                  item.review.author
-                )}&background=015de4&color=fff&bold=true`
-              }}
-            />
-          </div>
-
-          <h3 className="font-bold text-[#111827] dark:text-white text-sm leading-tight">
-            {item.review.author}
-          </h3>
-          <div className="flex items-center gap-0.5 text-amber-400 mt-1 mb-1.5">
-            <StarRating rating={item.review.rating} size={12} />
-          </div>
-        </div>
-
-        {/* Expanded Speech Bubble Surface with Full Review Text */}
-        <div className="relative mt-2.5 p-3.5 rounded-2xl bg-slate-50/95 dark:bg-[#1a2234] border border-slate-100 dark:border-neutral-800 text-center flex flex-col justify-between">
-          <p className="text-[#1F1614] dark:text-[#F1F5F9] text-xs leading-relaxed font-normal italic select-none pointer-events-none">
-            &ldquo;{item.review.text}&rdquo;
-          </p>
-
-          {/* Verified on Google Maps Pill Link */}
-          <a
-            href={item.review.googleReviewUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => {
-              if (hasDraggedRef?.current) {
-                e.preventDefault()
-              }
-            }}
-            className="mt-2.5 pt-2 border-t border-slate-200/80 dark:border-neutral-700/50 flex items-center justify-between text-[#015de4] dark:text-blue-400 font-semibold text-xs hover:underline cursor-pointer pointer-events-auto"
-          >
-            <span className="flex items-center gap-1 pointer-events-none">
-              <GoogleIcon className="w-3 h-3" />
-              <span>Verified on Google Maps</span>
-            </span>
-            <ExternalLink size={12} className="pointer-events-none" />
-          </a>
-        </div>
-      </div>
-    </motion.div>
-  )
-}
-
 function MobileInstantSwipeStack({ items }: { items: typeof REVIEW_ITEMS }) {
-  // Queue of card indices: e.g. [0, 1, 2, 3, 4, 5]
-  const [deck, setDeck] = useState(() => items.map((_, i) => i))
-  const [isThrowing, setIsThrowing] = useState(false)
-  const hasDraggedRef = useRef(false)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+  const carouselRef = useRef<HTMLDivElement>(null)
+  const isCarouselVisible = useCarouselVisibility(carouselRef)
+  const pointerStartRef = useRef<{ x: number; y: number } | null>(null)
+  const suppressClickRef = useRef(false)
+  const suppressClickTimerRef = useRef<number | null>(null)
+  const activeItem = items[activeIndex]
 
-  const x = useMotionValue(0)
-  // Keep the stack behind the active card geometrically stable while dragging.
-  // Moving the rear cards in response to x caused a visible wobble/flicker
-  // when the outgoing card reset to the centre.
+  const move = useCallback((step: number) => {
+    setActiveIndex((current) => (current + step + items.length) % items.length)
+  }, [items.length])
 
-  // Throw active card off screen only upon release
-  const throwCard = useCallback(
-    (direction: 'left' | 'right') => {
-      if (isThrowing) return
-      setIsThrowing(true)
-      const exitX = Math.max(520, window.innerWidth + 240)
-      const targetX = direction === 'right' ? exitX : -exitX
-      // A short ease-out gives the release an immediate, decisive swipe
-      // instead of the slow, elastic spring currently felt on mobile.
-      animate(x, targetX, {
-        type: 'tween',
-        duration: 0.24,
-        ease: [0.22, 1, 0.36, 1],
-        onComplete: () => {
-          // Reset the outgoing card before changing the deck order. The
-          // keyed cards below keep their identity and prevent image/layout flashes.
-          x.set(0)
-          setDeck((prev) => [...prev.slice(1), prev[0]])
-          setIsThrowing(false)
-        },
-      })
-    },
-    [isThrowing, x]
-  )
-
-  const handleDragStart = () => {
-    hasDraggedRef.current = false
+  const handleCardPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse' || (event.target as HTMLElement).closest('a, button')) return
+    pointerStartRef.current = { x: event.clientX, y: event.clientY }
+    setIsPaused(true)
   }
 
-  const handleDrag = (_: any, info: PanInfo) => {
-    if (Math.abs(info.offset.x) > 6) {
-      hasDraggedRef.current = true
-    }
-  }
+  const handleCardPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointerStartRef.current) return
 
-  // Card moves with user and leaves the screen ONLY when released
-  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (isThrowing) return
-    const distance = info.offset.x
-    const velocity = info.velocity.x
+    const deltaX = event.clientX - pointerStartRef.current.x
+    const deltaY = event.clientY - pointerStartRef.current.y
+    const isHorizontalSwipe = Math.abs(deltaX) > 42 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2
 
-    // Threshold: dragged past 70px OR flicked with velocity > 300px/s
-    const isDismiss = Math.abs(distance) > 70 || Math.abs(velocity) > 300
-
-    if (isDismiss) {
-      const direction = distance !== 0 ? (distance > 0 ? 'right' : 'left') : velocity > 0 ? 'right' : 'left'
-      throwCard(direction)
-    } else {
-      // Snap back smoothly to center with spring physics
-      animate(x, 0, {
-        type: 'spring',
-        stiffness: 520,
-        damping: 38,
-        mass: 0.7,
-        velocity,
-      })
+    if (isHorizontalSwipe) {
+      move(deltaX < 0 ? 1 : -1)
+      suppressClickRef.current = true
+      if (suppressClickTimerRef.current !== null) {
+        window.clearTimeout(suppressClickTimerRef.current)
+      }
+      suppressClickTimerRef.current = window.setTimeout(() => {
+        suppressClickRef.current = false
+        suppressClickTimerRef.current = null
+      }, 350)
     }
 
-    setTimeout(() => {
-      hasDraggedRef.current = false
-    }, 120)
+    pointerStartRef.current = null
+    setIsPaused(false)
   }
 
-  const topIndex = deck[0]
-  const secondIndex = deck[1]
-  const thirdIndex = deck[2]
+  const handleCardPointerCancel = () => {
+    pointerStartRef.current = null
+    setIsPaused(false)
+  }
+
+  useEffect(() => {
+    return () => {
+      if (suppressClickTimerRef.current !== null) {
+        window.clearTimeout(suppressClickTimerRef.current)
+      }
+    }
+  }, [])
+
+  useEffect(() => {
+    if (isPaused || !isCarouselVisible || items.length < 2) return
+    const timer = window.setInterval(() => move(1), 5600)
+    return () => window.clearInterval(timer)
+  }, [isPaused, isCarouselVisible, items.length, move])
 
   return (
-    <div className="relative w-full flex flex-col items-center select-none py-2">
-      {/* Micro-pill Badge */}
-      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-neutral-900/90 backdrop-blur-md border border-blue-200/80 dark:border-neutral-700 text-[11px] font-bold text-[#015de4] dark:text-blue-400 shadow-xs mb-3.5">
-        <GoogleIcon className="w-3.5 h-3.5" />
-        <span>4.6 ★ ON GOOGLE MAPS</span>
-      </div>
-      {/* 3D Instant Photo Stack Stage */}
-      <div className="relative w-full h-[400px] flex items-center justify-center overflow-visible">
-        {/* 3rd Card: Deepest in Instant stack (peeking left at -3.5deg) */}
-        {thirdIndex !== undefined && (
-          <MobileInstantPhotoCard
-            key={items[thirdIndex].review.id}
-            item={items[thirdIndex]}
-            index={thirdIndex}
-            isTop={false}
-            style={{
-              scale: 0.88,
-              y: 28,
-              rotate: -3.5,
-              opacity: 0.88,
-              zIndex: 10,
-            }}
-          />
-        )}
-
-        {/* 2nd Card: Middle in Instant stack (peeking right at +3.5deg) */}
-        {secondIndex !== undefined && (
-          <MobileInstantPhotoCard
-            key={items[secondIndex].review.id}
-            item={items[secondIndex]}
-            index={secondIndex}
-            isTop={false}
-            style={{
-              scale: 0.94,
-              y: 14,
-              rotate: 3.5,
-              opacity: 0.96,
-              zIndex: 20,
-            }}
-          />
-        )}
-
-        {/* 1st Card: Front expanded card (direct 1:1 draggable from ANY area) */}
-        {topIndex !== undefined && (
-          <MobileInstantPhotoCard
-            key={items[topIndex].review.id}
-            item={items[topIndex]}
-            index={topIndex}
-            isTop={true}
-            onDragStart={handleDragStart}
-            onDrag={handleDrag}
-            onDragEnd={handleDragEnd}
-            hasDraggedRef={hasDraggedRef}
-            style={{
-              x,
-              rotate: 0,
-              opacity: 1,
-              zIndex: 30,
-              touchAction: 'pan-y',
-            }}
-          />
-        )}
+    <div
+      ref={carouselRef}
+      className="relative mx-auto flex w-full max-w-[440px] flex-col items-center px-1 pb-1 pt-2"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#015DE4]/10 bg-white/85 px-3.5 py-1.5 shadow-[0_5px_18px_rgba(1,93,228,0.07)] backdrop-blur-xl dark:border-blue-900/50 dark:bg-slate-900/85">
+        <GoogleIcon className="h-4 w-4" />
+        <span className="text-[11px] font-extrabold tracking-wide text-[#015DE4] dark:text-blue-300">4.6 / 5</span>
+        <span className="h-3 w-px bg-[#015DE4]/15" />
+        <span className="text-[10px] font-semibold text-[#806D63] dark:text-slate-300">Rated by our customers</span>
       </div>
 
-      {/* Tinder-Style Bottom Interactive Control Bar */}
-      <div className="w-full max-w-[340px] mt-4 flex flex-col items-center gap-3 z-40">
-        {/* Pagination Dots */}
-        <div className="flex items-center justify-center gap-1.5">
-          {items.map((_, i) => (
+      <div className="relative w-full">
+        <div className={`pointer-events-none absolute -inset-2 rounded-[30px] bg-gradient-to-br ${activeItem.glowGradient} opacity-60 blur-2xl`} />
+        <div
+          className="relative overflow-hidden rounded-[26px] border border-white/90 bg-gradient-to-br from-[#FFF8ED]/95 via-white to-[#E8F1FF]/90 p-4 shadow-[0_18px_45px_rgba(1,93,228,0.12),0_5px_16px_rgba(84,51,33,0.06)] dark:border-blue-900/50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/80 sm:p-5"
+          style={{ touchAction: 'pan-y' }}
+          onPointerDown={handleCardPointerDown}
+          onPointerUp={handleCardPointerUp}
+          onPointerCancel={handleCardPointerCancel}
+        >
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
-              key={i}
-              animate={{
-                width: i === topIndex ? 22 : 6,
-                backgroundColor: i === topIndex ? '#015de4' : '#cbd5e1',
-              }}
-              transition={{ duration: 0.25 }}
-              className="h-1.5 rounded-full"
+              key={activeItem.review.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col"
+            >
+              <div className="flex flex-col items-center text-center">
+                <div className="relative mb-2 h-12 w-12 overflow-visible rounded-full border-[3px] border-white shadow-md dark:border-slate-700">
+                  <SkeletonImage
+                    src={activeItem.review.avatarUrl}
+                    alt={activeItem.review.author}
+                    skeletonClassName="rounded-full"
+                    containerClassName="h-full w-full rounded-full"
+                    className="h-full w-full rounded-full object-cover"
+                    onError={(e) => {
+                      ;(e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                        activeItem.review.author
+                      )}&background=015de4&color=fff&bold=true`
+                    }}
+                  />
+                  <span className="absolute -bottom-0.5 -right-1 flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-white bg-white shadow-sm dark:border-slate-800">
+                    <GoogleIcon className="h-3 w-3" />
+                  </span>
+                </div>
+                <h3 className="text-sm font-extrabold leading-tight text-[#39251F] dark:text-white">
+                  {activeItem.review.author}
+                </h3>
+                <StarRating rating={activeItem.review.rating} size={13} />
+              </div>
+
+              <div className="mt-2 rounded-[18px] border border-white/90 bg-white/65 px-4 py-3 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] dark:border-slate-700/70 dark:bg-slate-800/65">
+                <p className="text-[13px] font-medium italic leading-[1.7] text-[#49352D] dark:text-slate-100 [overflow-wrap:anywhere]">
+                  <span className="mr-1 inline-block align-[-0.18em] font-serif text-[30px] font-bold not-italic leading-none text-[#FFB6C8]">“</span>{activeItem.review.text}
+                </p>
+              </div>
+
+              <a
+                href={activeItem.review.googleReviewUrl || GOOGLE_REVIEWS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(event) => {
+                  if (suppressClickRef.current) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                  }
+                }}
+                className="mt-3 inline-flex items-center justify-center gap-1.5 self-center rounded-full border border-[#015DE4]/15 bg-white/85 px-3.5 py-2 text-[11px] font-bold text-[#015DE4] shadow-sm transition-colors hover:bg-[#E8F1FF] dark:bg-slate-900/80 dark:text-blue-300"
+              >
+                <GoogleIcon className="h-3.5 w-3.5" />
+                Read this review
+                <ExternalLink size={11} />
+              </a>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      <div className="mt-4 flex w-full items-center justify-center gap-3">
+        <button
+          type="button"
+          onClick={() => move(-1)}
+          aria-label="Previous review"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#015DE4]/15 bg-white/90 text-[#015DE4] shadow-sm transition-all active:scale-95 dark:bg-slate-900 dark:text-blue-300"
+        >
+          <ArrowRight size={15} className="rotate-180" />
+        </button>
+
+        <div className="flex items-center justify-center gap-1.5">
+          {items.map((item, index) => (
+            <button
+              key={item.review.id}
+              type="button"
+              onClick={() => setActiveIndex(index)}
+              aria-label={`Show review ${index + 1}`}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                index === activeIndex ? 'w-6 bg-[#015DE4]' : 'w-1.5 bg-[#015DE4]/25'
+              }`}
             />
           ))}
         </div>
+
+        <button
+          type="button"
+          onClick={() => move(1)}
+          aria-label="Next review"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#015DE4]/15 bg-white/90 text-[#015DE4] shadow-sm transition-all active:scale-95 dark:bg-slate-900 dark:text-blue-300"
+        >
+          <ArrowRight size={15} />
+        </button>
       </div>
     </div>
   )
 }
-
 
 // =========================================================================
 // DESKTOP FIVE-CARD FOCUS CAROUSEL
@@ -494,6 +439,7 @@ function DesktopFocusCarousel({ items }: { items: typeof REVIEW_ITEMS }) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
+  const isCarouselVisible = useCarouselVisibility(stageRef)
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null)
   const wheelLockRef = useRef(false)
   const wheelUnlockTimerRef = useRef<number | null>(null)
@@ -515,10 +461,10 @@ function DesktopFocusCarousel({ items }: { items: typeof REVIEW_ITEMS }) {
   }, [items.length])
 
   useEffect(() => {
-    if (isPaused) return
+    if (isPaused || !isCarouselVisible) return
     const timer = window.setInterval(() => move(1), 6200)
     return () => window.clearInterval(timer)
-  }, [isPaused, move])
+  }, [isPaused, isCarouselVisible, move])
 
   useEffect(() => {
     const node = stageRef.current
