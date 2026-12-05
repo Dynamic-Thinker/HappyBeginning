@@ -27,7 +27,7 @@ I have also visited 'Wrapy' in anna nagar price is too much and the taste is ok.
     avatarUrl: "/assets/avatars/avatar_3.jpg",
     originalAvatarUrl: "https://lh3.googleusercontent.com/a/ACg8ocIogiEber4hn4WewGTfS-ERpZiSJiyaAYL7lytp6gK7hJ57qQ=w45-h45-p-rp-mo-br100",
     rating: 5,
-    text: "Loved my dinner at happy beginning,  all staff are much kind & services , helpful, frank and had a lots of fun😍 …",
+    text: "Loved my dinner at happy beginning,  all staff are much kind & services, helpful, frank and had a lots of fun😍 …",
     googleReviewUrl: "https://maps.app.goo.gl/fGnPFHWggpWrkJ8XA",
   },
   {

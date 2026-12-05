@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView, motion } from 'framer-motion'
-import { Heart, ShieldCheck, Sparkles, ArrowUpRight } from 'lucide-react'
+import { Heart, ShieldCheck, Sparkles, ArrowUpRight, Flame, Smile } from 'lucide-react'
+import { SHOP_INFO } from '../data/happyBeginningData'
 
 function AnimatedCounter({
   target,
@@ -148,9 +149,9 @@ export default function AboutSection() {
         </div>
 
 
-        {/* Video remains in its original left column; story is on the right */}
+        {/* Video remains in its original left column (hidden for now); story is centered */}
         <div className="mb-14 grid grid-cols-1 items-stretch gap-8 lg:mb-16 lg:grid-cols-12 lg:gap-12">
-          <div className="w-full lg:col-span-5">
+          <div className="hidden w-full lg:col-span-5">
             <div className="lg:sticky lg:top-24">
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
@@ -190,78 +191,188 @@ export default function AboutSection() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 lg:col-span-7"
+            initial={{ opacity: 0, y: 18, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
+            className="relative z-10 mx-auto w-full max-w-4xl lg:col-span-12"
           >
-            <div className="relative h-full overflow-hidden rounded-3xl border border-white/80 bg-white/90 p-5 shadow-2xl backdrop-blur-2xl dark:border-white/10 dark:bg-neutral-900/90 sm:p-7 lg:p-9">
-              <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-blue-100/50 blur-3xl dark:bg-blue-500/10" />
-              <div className="pointer-events-none absolute -bottom-8 -left-8 h-44 w-44 rounded-full bg-amber-100/40 blur-3xl dark:bg-amber-500/5" />
+            <article className="relative overflow-hidden rounded-[28px] border border-white/90 bg-gradient-to-br from-[#FFFDF9]/95 via-white/95 to-[#F3F8FF]/95 p-6 shadow-[0_20px_60px_-15px_rgba(30,16,13,0.12),0_4px_20px_-4px_rgba(1,93,228,0.07)] ring-1 ring-inset ring-white/80 backdrop-blur-2xl dark:border-white/10 dark:from-[#0e1936]/95 dark:via-[#0b142d]/95 dark:to-[#09132e]/95 dark:ring-white/5 sm:rounded-3xl sm:p-10 lg:px-14 lg:py-12">
+              {/* Soft Ambient Corner Glows */}
+              <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#FEF3C7]/45 blur-3xl dark:bg-amber-500/5" />
+              <div className="pointer-events-none absolute -right-24 top-1/4 h-72 w-72 rounded-full bg-[#DCEBFF]/55 blur-3xl dark:bg-blue-500/10" />
+              <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-[#FFE5EC]/50 blur-3xl dark:bg-rose-500/10" />
 
-              <div className="relative space-y-8 sm:space-y-9">
-                <div className="space-y-4">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#015de4] dark:text-blue-400 sm:text-xs">
-                    Our Founder: Hari Haran
-                  </p>
-                  <p className="text-sm leading-7 text-[#3E2F2C] dark:text-neutral-300 sm:text-[15px] sm:leading-8">
-                    At 19, Hari Haran walked into the food industry. His first restaurant, a non-veg restaurant, made no profit. Failure followed failure. He never changed his path. He only changed the product. And with his mother, Ambika, beside him, he chose to begin again. That choice became Happy Beginning.
-                  </p>
-                </div>
+              <div className="relative space-y-4 sm:space-y-4">
+                {/* Story Header */}
+                <header className="space-y-3 text-center">
+                  <h3
+                    className="text-3xl font-black leading-[1.12] tracking-tight text-[#1E100D] dark:text-white sm:text-4xl lg:text-[2.65rem]"
+                    style={{ fontFamily: 'var(--font-heading)' }}
+                  >
+                    The Story Behind{' '}
+                    <span className="text-[#015de4] dark:text-[#60A5FA]">Happy Beginning</span>
+                  </h3>
+                </header>
 
-                <div className="h-px bg-gradient-to-r from-transparent via-blue-200 to-transparent dark:via-blue-500/30" />
+                <div className="h-px bg-gradient-to-r from-transparent via-blue-200/70 to-transparent dark:via-blue-500/25" />
 
-                <div className="space-y-6">
-                  <div className="space-y-2">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#015de4] dark:text-blue-400 sm:text-xs">
-                      The Story Behind Happy Beginning
+                {/* Beat 1: Age 19 Box + Narrative */}
+                <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-8">
+                  <div className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-2xl border border-amber-200/75 bg-gradient-to-br from-[#FFF8EE] via-[#FEF3C7]/65 to-[#FFE5EC]/50 px-4 py-3.5 shadow-2xs dark:border-amber-500/20 dark:from-amber-950/40 dark:via-[#162040] dark:to-rose-950/30 lg:col-span-4 lg:h-full lg:flex-col lg:flex-nowrap lg:items-start lg:justify-center lg:p-6">
+                    <div className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#B45309] shadow-2xs dark:bg-white/10 dark:text-amber-300">
+                      <Flame size={12} />
+                      <span>Where It Started</span>
+                    </div>
+                    <div className="flex items-baseline gap-2 whitespace-nowrap lg:mt-2">
+                      <span
+                        className="text-4xl font-black leading-none tracking-tight text-[#1E100D] tabular-nums dark:text-white sm:text-5xl lg:text-6xl"
+                        style={{ fontFamily: 'var(--font-heading)' }}
+                      >
+                        19
+                      </span>
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#604E4B] dark:text-slate-300 sm:text-xs">
+                        Years Old
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 text-[15px] leading-[1.85] text-[#3E2F2C] dark:text-slate-200 sm:text-[16px] lg:col-span-8">
+                    <p>
+                      At just 19, Hari Haran dreamed of building something of his own through his love for food.
                     </p>
-                    <h3 className="font-serif text-2xl font-bold leading-tight text-[#1E100D] dark:text-white sm:text-3xl">
-                      The Story Behind Happy Beginning
-                    </h3>
+                    <p className="text-[#604E4B] dark:text-slate-300">
+                      His first non-veg restaurant failed to make a profit, and more failures followed.
+                      He had every reason to give up, but his dream meant too much to him.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Turning Point Highlight (Unboxed Editorial Pivot) */}
+                <div className="relative py-3 text-center sm:py-4">
+                  <div className="mx-auto mb-5 h-px w-24 bg-gradient-to-r from-transparent via-[#015de4]/30 to-transparent dark:via-blue-400/30" />
+                  <p
+                    className="mx-auto max-w-2xl text-[19px] font-bold leading-snug tracking-tight text-balance text-[#015de4] dark:text-[#60A5FA] sm:text-2xl lg:text-[1.65rem]"
+                    style={{ fontFamily: 'var(--font-heading)' }}
+                  >
+                    <span className="block">He changed the product, not the passion.</span>
+                    <span className="mt-1 block text-[#1E100D] dark:text-white sm:mt-0.5">
+                      He changed the plan, not the dream.
+                    </span>
+                  </p>
+                  <div className="mx-auto mt-5 h-px w-24 bg-gradient-to-r from-transparent via-[#015de4]/30 to-transparent dark:via-blue-400/30" />
+                </div>
+
+                {/* Beat 2: Age 23 Box + Mother & Son Co-Founders */}
+                <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-8">
+                  <div className="order-last space-y-3 text-[15px] leading-[1.85] text-[#3E2F2C] dark:text-slate-200 sm:text-[16px] lg:order-first lg:col-span-8">
+                    <p>
+                      At age 23, With the love and support of his mother and co-founder, Ambika, he dared to start again.
+                    </p>
+                    <p className="font-medium text-[#1E100D] dark:text-white">
+                      Together, they built Happy Beginning in Mogappair East, Chennai.
+                    </p>
                   </div>
 
-                  <div className="space-y-5 text-[13px] leading-7 text-[#5E4B45] dark:text-neutral-300 sm:text-[15px] sm:leading-8">
-                    <div className="space-y-2">
-                      <h4 className="font-serif text-xl font-bold text-[#211714] dark:text-white">He was 19.</h4>
-                      <p>Most people his age were still figuring out what to do. Hari Haran had already decided. Food. Not a phase, but a path.</p>
+                  <div className="order-first relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-2xl border border-rose-200/75 bg-gradient-to-br from-[#FFE5EC]/70 via-[#FFFDF9] to-[#DCEBFF]/70 px-4 py-3.5 shadow-2xs dark:border-rose-400/20 dark:from-rose-950/35 dark:via-[#162040] dark:to-blue-950/45 lg:order-last lg:col-span-4 lg:h-full lg:flex-col lg:flex-nowrap lg:items-start lg:justify-center lg:p-6">
+                    <div className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#E11D48] shadow-2xs dark:bg-white/10 dark:text-rose-300">
+                      <Heart size={12} className="fill-current" />
+                      <span>A Fresh Start</span>
                     </div>
-
-                    <div className="space-y-2">
-                      <h4 className="font-serif text-xl font-bold text-[#211714] dark:text-white">The restaurant did not make a profit.</h4>
-                      <p>His first venture was a non-veg restaurant. The doors opened and the effort went in. The profit never came.</p>
-                      <p>Then came more failures.</p>
-                      <p>A lot of people would have walked away. Hari did not.</p>
-                    </div>
-
-                    <div className="space-y-2">
-                      <h4 className="font-serif text-xl font-bold text-[#211714] dark:text-white">Same path. New product.</h4>
-                      <p>This is what makes his story different. Hari never left food, and he never went looking for an easier road. He decided the path was right and only the product had to change.</p>
-                      <p>So he changed the product. Not the path. Not the dream.</p>
-                    </div>
-
-                    <div className="space-y-2">
-                      <h4 className="font-serif text-xl font-bold text-[#211714] dark:text-white">A mother. A son. One mission.</h4>
-                      <p>Beside him is Ambika, his mother and co-founder. A mother and a son, building one dessert brand together in Mogappair East, Chennai.</p>
-                    </div>
-
-                    <div className="space-y-2">
-                      <h4 className="font-serif text-xl font-bold text-[#211714] dark:text-white">Happy Beginning</h4>
-                      <p>For us, the name is a reminder. A failed start is not the end of the story. It can be the first page.</p>
+                    <div className="flex items-baseline gap-2 whitespace-nowrap lg:mt-2">
+                      <span
+                        className="text-4xl font-black leading-none tracking-tight text-[#015de4] tabular-nums dark:text-blue-400 sm:text-5xl lg:text-6xl"
+                        style={{ fontFamily: 'var(--font-heading)' }}
+                      >
+                        23
+                      </span>
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#604E4B] dark:text-slate-300 sm:text-xs">
+                        Years Old
+                      </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="relative overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-amber-50 p-5 dark:border-blue-400/20 dark:from-blue-950/40 dark:via-neutral-900 dark:to-neutral-800 sm:p-7">
-                  <div className="pointer-events-none absolute -right-3 -top-8 select-none font-serif text-8xl leading-none text-blue-200/50 dark:text-blue-400/10">“</div>
-                  <p className="relative mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#015de4] dark:text-blue-400">A thought that defines our beginning</p>
-                  <blockquote className="relative font-serif text-2xl font-bold leading-snug text-[#211714] dark:text-white sm:text-3xl">
-                    We never changed the path. Only the product.
-                  </blockquote>
+                <div className="h-px bg-gradient-to-r from-transparent via-blue-200/70 to-transparent dark:via-blue-500/25" />
+
+                {/* Beat 3: Three Mission Statements (Open Canvas Columns, No Inner Boxes) */}
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+                  <div className="flex items-start gap-3.5 md:flex-col md:gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF3C7] text-[#D97706] dark:bg-amber-500/15 dark:text-amber-300">
+                      <Sparkles size={16} />
+                    </div>
+                    <p className="text-[14.5px] leading-[1.8] text-[#3E2F2C] dark:text-slate-200">
+                      Every dessert we serve is a reminder of the struggles we refused to give in to.
+                    </p>
+                  </div>
+
+                  <div className="flex items-start gap-3.5 md:flex-col md:gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFE5EC] text-[#FF4D6D] dark:bg-rose-500/15 dark:text-rose-300">
+                      <Heart size={16} />
+                    </div>
+                    <p className="text-[14.5px] leading-[1.8] text-[#3E2F2C] dark:text-slate-200">
+                      Every customer who smiles makes us grateful that we never gave up.
+                    </p>
+                  </div>
+
+                  <div className="flex items-start gap-3.5 md:flex-col md:gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EBF3FF] text-[#015de4] dark:bg-blue-500/15 dark:text-blue-300">
+                      <Smile size={16} />
+                    </div>
+                    <p className="text-[14.5px] leading-[1.8] text-[#3E2F2C] dark:text-slate-200">
+                      Our journey didn&apos;t begin with happiness, but we chose to create happiness for others.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="h-px bg-gradient-to-r from-transparent via-blue-200/70 to-transparent dark:via-blue-500/25" />
+
+                {/* Beat 4: Reminder Callout + Pull-Quote + Brand Seal (Seamlessly on Unified Canvas) */}
+                <div className="mx-auto max-w-2xl space-y-8 text-center">
+                  <p className="border-l-2 border-[#015de4]/50 pl-4 text-left text-[15px] leading-[1.85] text-[#3E2F2C] dark:border-blue-400/50 dark:text-slate-200 sm:border-l-0 sm:pl-0 sm:text-center sm:text-[16px]">
+                    Happy Beginning is more than our story.<br className="hidden sm:block" /> It&apos;s a reminder to everyone who has ever failed, struggled or lost hope.&nbsp;
+                    <br className="hidden sm:block" />
+                    <span className="font-semibold text-[#1E100D] dark:text-white">
+                      Your first failure doesn&apos;t have to be your final chapter. No matter how bitter life has been, you can always create a sweeter tomorrow.
+                    </span>
+                  </p>
+
+                  {/* Defining Quote */}
+                  <div className="relative pt-1">
+                    <blockquote
+                      className="-mt-4 text-xl font-bold leading-snug text-balance text-[#1E100D] dark:text-white sm:text-2xl lg:text-[1.7rem]"
+                      style={{ fontFamily: 'var(--font-heading)' }}
+                    >
+                      We didn&apos;t have a happy beginning, so we created one.
+                    </blockquote>
+                  </div>
+
+                  {/* Brand Logo & Tagline Sign-Off */}
+                  <footer className="flex flex-col items-center justify-center gap-2 text-center">
+                    <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-5 rounded-3xl border border-white/20 bg-white/12 p-4 shadow-[0_4px_20px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-md dark:bg-white/8 sm:flex-nowrap sm:gap-7 sm:p-6">
+                      <img
+                        src="/assets/logo_footer.svg"
+                        alt="Happy Beginning Logo"
+                        className="h-24 w-24 shrink-0 rounded-full object-contain drop-shadow sm:h-32 sm:w-32"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = '/assets/logo_footer.png'
+                        }}
+                      />
+                      <div className="flex flex-col items-center justify-center text-center sm:items-start sm:pr-3 sm:text-left">
+                        <img
+                          src="/assets/logo/brand_name.svg"
+                          alt="Happy Beginning"
+                          className="h-12 w-auto object-contain drop-shadow sm:h-18"
+                        />
+                        <span className="mt-1.5 block text-xs font-semibold tracking-wider text-[#015de4] uppercase dark:text-blue-300 sm:text-lg sm:whitespace-nowrap">
+                          {SHOP_INFO.tagline}
+                        </span>
+                      </div>
+                    </div>
+                  </footer>
                 </div>
               </div>
-            </div>
+            </article>
           </motion.div>
         </div>
 

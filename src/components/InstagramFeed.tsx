@@ -16,12 +16,11 @@ export default function InstagramFeed() {
 
   // Desktop Vertical Tracks Ref & Animation State
   const desktopContainerRef = useRef<HTMLDivElement>(null)
-  const desktopTrackRef = useRef<HTMLDivElement>(null)
+  const desktopColTrackRefs = useRef<(HTMLDivElement | null)[]>([])
   const isDesktopPausedRef = useRef(false)
-  const desktopScrollOffsetRef = useRef(0)
-  const desktopHalfHeightRef = useRef(0)
+  const desktopColOffsetsRef = useRef<number[]>([0, 0, 0, 0, 0])
+  const desktopColHalfHeightsRef = useRef<number[]>([0, 0, 0, 0, 0])
   const desktopLastTimeRef = useRef<number | null>(null)
-  const desktopResumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   // Mobile Filmstrip Horizontal Track Ref & Animation State
   const mobileContainerRef = useRef<HTMLDivElement>(null)
@@ -61,9 +60,14 @@ export default function InstagramFeed() {
 
   // Measure track dimensions for seamless continuous loops
   const updateMetrics = useCallback(() => {
-    if (desktopTrackRef.current) {
-      desktopHalfHeightRef.current = desktopTrackRef.current.scrollHeight / 2
-    }
+    desktopColTrackRefs.current.forEach((track, idx) => {
+      if (!track) return
+      const half = track.scrollHeight / 2
+      desktopColHalfHeightsRef.current[idx] = half
+      if (idx % 2 === 1 && desktopColOffsetsRef.current[idx] === 0 && half > 0) {
+        desktopColOffsetsRef.current[idx] = half
+      }
+    })
     if (mobileTrackRef.current) {
       mobileHalfWidthRef.current = mobileTrackRef.current.scrollWidth / 2
     }
@@ -75,10 +79,10 @@ export default function InstagramFeed() {
     return () => window.removeEventListener('resize', updateMetrics)
   }, [updateMetrics])
 
-  // Continuous Circular Auto-Scrolling for Desktop (Vertical)
+  // Continuous Circular Auto-Scrolling for Desktop (Alternating Columns: 1 up, 2 down, 3 up, 4 down, 5 up)
   useEffect(() => {
     let animId: number
-    const scrollSpeed = 24 // pixels per second
+    const scrollSpeed = 50 // pixels per second
 
     const animateDesktop = (timestamp: number) => {
       if (desktopLastTimeRef.current === null) {
@@ -87,14 +91,27 @@ export default function InstagramFeed() {
       const dt = (timestamp - desktopLastTimeRef.current) / 1000
       desktopLastTimeRef.current = timestamp
 
-      if (!isDesktopPausedRef.current && desktopTrackRef.current && desktopHalfHeightRef.current > 0) {
-        desktopScrollOffsetRef.current += scrollSpeed * dt
-        if (desktopScrollOffsetRef.current >= desktopHalfHeightRef.current) {
-          desktopScrollOffsetRef.current -= desktopHalfHeightRef.current
-        } else if (desktopScrollOffsetRef.current < 0) {
-          desktopScrollOffsetRef.current += desktopHalfHeightRef.current
-        }
-        desktopTrackRef.current.style.transform = `translate3d(0, ${-desktopScrollOffsetRef.current}px, 0)`
+      if (!isDesktopPausedRef.current) {
+        desktopColTrackRefs.current.forEach((track, colIdx) => {
+          const half = desktopColHalfHeightsRef.current[colIdx]
+          if (!track || half <= 0) return
+
+          if (colIdx % 2 === 0) {
+            // Columns 1, 3, 5 -> Move Up
+            desktopColOffsetsRef.current[colIdx] += scrollSpeed * dt
+            if (desktopColOffsetsRef.current[colIdx] >= half) {
+              desktopColOffsetsRef.current[colIdx] -= half
+            }
+          } else {
+            // Columns 2, 4 -> Move Down
+            desktopColOffsetsRef.current[colIdx] -= scrollSpeed * dt
+            if (desktopColOffsetsRef.current[colIdx] <= 0) {
+              desktopColOffsetsRef.current[colIdx] += half
+            }
+          }
+
+          track.style.transform = `translate3d(0, ${-desktopColOffsetsRef.current[colIdx]}px, 0)`
+        })
       }
 
       animId = requestAnimationFrame(animateDesktop)
@@ -107,7 +124,7 @@ export default function InstagramFeed() {
   // Continuous Circular Auto-Scrolling for Mobile Filmstrip (Horizontal)
   useEffect(() => {
     let animId: number
-    const scrollSpeed = 32 // pixels per second for mobile filmstrip
+    const scrollSpeed = 60 // pixels per second for mobile filmstrip
 
     const animateMobile = (timestamp: number) => {
       if (mobileLastTimeRef.current === null) {
@@ -133,46 +150,8 @@ export default function InstagramFeed() {
     return () => cancelAnimationFrame(animId)
   }, [])
 
-  // Desktop Wheel handler with High-Intensity Passthrough
-  useEffect(() => {
-    const container = desktopContainerRef.current
-    if (!container) return
-
-    const handleWheel = (e: WheelEvent) => {
-      const intensity = Math.abs(e.deltaY)
-
-      // When mouse is scrolled at high intensity (> 60px delta), propagate action to webpage
-      // so user can freely navigate the page instead of getting trapped!
-      if (intensity > 60) {
-        isDesktopPausedRef.current = false
-        return
-      }
-
-      // Moderate / gentle scroll: contained smoothly within gallery
-      e.preventDefault()
-      isDesktopPausedRef.current = true
-      desktopScrollOffsetRef.current += e.deltaY * 0.75
-
-      const half = desktopHalfHeightRef.current
-      if (half > 0) {
-        if (desktopScrollOffsetRef.current >= half) {
-          desktopScrollOffsetRef.current -= half
-        } else if (desktopScrollOffsetRef.current < 0) {
-          desktopScrollOffsetRef.current += half
-        }
-        if (desktopTrackRef.current) {
-          desktopTrackRef.current.style.transform = `translate3d(0, ${-desktopScrollOffsetRef.current}px, 0)`
-        }
-      }
-    }
-
-    container.addEventListener('wheel', handleWheel, { passive: false })
-    return () => container.removeEventListener('wheel', handleWheel)
-  }, [])
-
   // Desktop Hover handlers
   const handleDesktopMouseEnter = () => {
-    if (desktopResumeTimerRef.current) clearTimeout(desktopResumeTimerRef.current)
     isDesktopPausedRef.current = true
   }
 
@@ -329,16 +308,25 @@ export default function InstagramFeed() {
     )
   }
 
-  // Render Full 5-Column Grid for Desktop (Set A / Set B)
-  const renderDesktopColumnGrid = (setKey: string) => {
+  // Render Full 5-Column Grid for Desktop (Each column loops independently: 1 up, 2 down, 3 up, 4 down, 5 up)
+  const renderDesktopColumns = () => {
     return (
       <div className="grid grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 w-full">
         {desktopColumns.map((colReels, colIdx) => (
-          <div
-            key={`col-${colIdx}-${setKey}`}
-            className={`flex flex-col gap-4 sm:gap-6 ${columnOffsets[colIdx]}`}
-          >
-            {colReels.map((reel) => renderCard(reel, setKey))}
+          <div key={`col-wrap-${colIdx}`} className={columnOffsets[colIdx]}>
+            <div
+              ref={(el) => {
+                desktopColTrackRefs.current[colIdx] = el
+              }}
+              className="flex flex-col will-change-transform"
+            >
+              <div className="flex flex-col gap-4 sm:gap-6 pb-4 sm:pb-6">
+                {colReels.map((reel) => renderCard(reel, `desktop-a-${colIdx}`))}
+              </div>
+              <div className="flex flex-col gap-4 sm:gap-6 pb-4 sm:pb-6">
+                {colReels.map((reel) => renderCard(reel, `desktop-b-${colIdx}`))}
+              </div>
+            </div>
           </div>
         ))}
       </div>
@@ -567,17 +555,8 @@ export default function InstagramFeed() {
             <div className="absolute top-0 inset-x-0 h-16 sm:h-20 bg-gradient-to-b from-[#FFFDF9] dark:from-[#070d1e] to-transparent z-20 pointer-events-none" />
             <div className="absolute bottom-0 inset-x-0 h-16 sm:h-20 bg-gradient-to-t from-[#FFFDF9] dark:from-[#070d1e] to-transparent z-20 pointer-events-none" />
 
-            {/* Continuous Vertical Scrolling Track */}
-            <div
-              ref={desktopTrackRef}
-              className="flex flex-col gap-4 sm:gap-6 will-change-transform"
-            >
-              {/* Set A: Initial 15 Reels */}
-              {renderDesktopColumnGrid('desktop-set-a')}
-
-              {/* Set B: Seamless Duplicate for Seamless Circular Loop */}
-              {renderDesktopColumnGrid('desktop-set-b')}
-            </div>
+            {/* Continuous Alternating Vertical Scrolling Columns */}
+            {renderDesktopColumns()}
           </div>
 
           {/* =============================================================== */}

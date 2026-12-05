@@ -32,102 +32,102 @@ interface OrbitalItem {
 const CATEGORY_ORBITAL_ELEMENTS: Record<string, OrbitalItem[]> = {
   'bowl-cakes': [
     {
-      src: '/assets/menu/floating/bowl_cake_item_9.png',
+      src: '/assets/menu/floating-clean/whipped_cream_1.png',
       deltaTheta: -0.42,
-      desktop: { radiusX: 560, radiusY: 110, yOffset: -145, size: 82, baseRotate: -14 },
-      mobile: { radiusX: 125, radiusY: 40, yOffset: -185, size: 42, baseRotate: -10 },
+      desktop: { radiusX: 560, radiusY: 110, yOffset: -145, size: 102, baseRotate: -14 },
+      mobile: { radiusX: 125, radiusY: 40, yOffset: -185, size: 52, baseRotate: -10 },
     },
     {
-      src: '/assets/menu/floating/bowl_cake_item_3.png',
+      src: '/assets/menu/floating-clean/choco_cake_slice_1.png',
       deltaTheta: 0.05,
-      desktop: { radiusX: 610, radiusY: 130, yOffset: 0, size: 88, baseRotate: 16 },
-      mobile: { radiusX: 135, radiusY: 45, yOffset: -165, size: 44, baseRotate: 14 },
+      desktop: { radiusX: 610, radiusY: 130, yOffset: 0, size: 110, baseRotate: 16 },
+      mobile: { radiusX: 135, radiusY: 45, yOffset: -165, size: 54, baseRotate: 14 },
     },
     {
-      src: '/assets/menu/floating/bowl_cake_item_13.png',
+      src: '/assets/menu/floating-clean/pound_cake_1.png',
       deltaTheta: 0.48,
-      desktop: { radiusX: 550, radiusY: 110, yOffset: 145, size: 74, baseRotate: 8 },
-      mobile: { radiusX: 130, radiusY: 45, yOffset: 195, size: 44, baseRotate: 6 },
+      desktop: { radiusX: 550, radiusY: 110, yOffset: 145, size: 94, baseRotate: 8 },
+      mobile: { radiusX: 130, radiusY: 45, yOffset: 195, size: 54, baseRotate: 6 },
     },
   ],
   'choco-laban': [
     {
-      src: '/assets/menu/floating/choco_laban_item_3.png',
+      src: '/assets/menu/floating-clean/brownie_4.png',
       deltaTheta: -0.40,
-      desktop: { radiusX: 570, radiusY: 115, yOffset: -140, size: 84, baseRotate: 10 },
-      mobile: { radiusX: 128, radiusY: 42, yOffset: -188, size: 44, baseRotate: 12 },
+      desktop: { radiusX: 570, radiusY: 115, yOffset: -140, size: 104, baseRotate: 10 },
+      mobile: { radiusX: 128, radiusY: 42, yOffset: -188, size: 54, baseRotate: 12 },
     },
     {
-      src: '/assets/menu/floating/choco_item_4.png',
+      src: '/assets/menu/floating-clean/choco_chunk_1.png',
       deltaTheta: 0.08,
-      desktop: { radiusX: 620, radiusY: 135, yOffset: 10, size: 86, baseRotate: -14 },
-      mobile: { radiusX: 138, radiusY: 46, yOffset: -160, size: 46, baseRotate: -8 },
+      desktop: { radiusX: 620, radiusY: 135, yOffset: 10, size: 106, baseRotate: -14 },
+      mobile: { radiusX: 138, radiusY: 46, yOffset: -160, size: 56, baseRotate: -8 },
     },
     {
-      src: '/assets/menu/floating/choco_laban_item_13.png',
+      src: '/assets/menu/floating-clean/choco_curl_1.png',
       deltaTheta: 0.46,
-      desktop: { radiusX: 555, radiusY: 115, yOffset: 140, size: 72, baseRotate: 12 },
-      mobile: { radiusX: 132, radiusY: 44, yOffset: 198, size: 44, baseRotate: 10 },
+      desktop: { radiusX: 555, radiusY: 115, yOffset: 140, size: 92, baseRotate: 12 },
+      mobile: { radiusX: 132, radiusY: 44, yOffset: 198, size: 54, baseRotate: 10 },
     },
   ],
   'truffle-delight': [
     {
-      src: '/assets/menu/floating/choco_laban_item_31.png',
+      src: '/assets/menu/floating-clean/choco_shard_small.png',
       deltaTheta: -0.44,
-      desktop: { radiusX: 565, radiusY: 110, yOffset: -150, size: 80, baseRotate: -15 },
-      mobile: { radiusX: 126, radiusY: 40, yOffset: -182, size: 42, baseRotate: -12 },
+      desktop: { radiusX: 565, radiusY: 110, yOffset: -150, size: 96, baseRotate: -15 },
+      mobile: { radiusX: 126, radiusY: 40, yOffset: -182, size: 50, baseRotate: -12 },
     },
     {
-      src: '/assets/menu/floating/truffle_item_3.png',
+      src: '/assets/menu/floating-clean/choco_curl_2.png',
       deltaTheta: 0.04,
-      desktop: { radiusX: 615, radiusY: 125, yOffset: -5, size: 86, baseRotate: 10 },
-      mobile: { radiusX: 136, radiusY: 45, yOffset: -168, size: 46, baseRotate: 14 },
+      desktop: { radiusX: 615, radiusY: 125, yOffset: -5, size: 106, baseRotate: 10 },
+      mobile: { radiusX: 136, radiusY: 45, yOffset: -168, size: 56, baseRotate: 14 },
     },
     {
-      src: '/assets/menu/floating/truffle_item_4.png',
+      src: '/assets/menu/floating-clean/truffle_bark_3.png',
       deltaTheta: 0.48,
-      desktop: { radiusX: 545, radiusY: 105, yOffset: 150, size: 70, baseRotate: -8 },
-      mobile: { radiusX: 128, radiusY: 42, yOffset: 192, size: 42, baseRotate: -6 },
+      desktop: { radiusX: 545, radiusY: 105, yOffset: 150, size: 92, baseRotate: -8 },
+      mobile: { radiusX: 128, radiusY: 42, yOffset: 192, size: 52, baseRotate: -6 },
     },
   ],
   'waffles': [
     {
-      src: '/assets/menu/floating/choco_item_18.png',
+      src: '/assets/menu/floating-clean/waffle_piece_3.png',
       deltaTheta: -0.38,
-      desktop: { radiusX: 575, radiusY: 120, yOffset: -140, size: 90, baseRotate: 14 },
-      mobile: { radiusX: 130, radiusY: 44, yOffset: -186, size: 46, baseRotate: 14 },
+      desktop: { radiusX: 575, radiusY: 120, yOffset: -140, size: 110, baseRotate: 14 },
+      mobile: { radiusX: 130, radiusY: 44, yOffset: -186, size: 56, baseRotate: 14 },
     },
     {
-      src: '/assets/menu/floating/waffle_item_3.png',
+      src: '/assets/menu/floating-clean/choco_chunk_4.png',
       deltaTheta: 0.06,
-      desktop: { radiusX: 625, radiusY: 130, yOffset: 5, size: 84, baseRotate: -10 },
-      mobile: { radiusX: 140, radiusY: 48, yOffset: -162, size: 44, baseRotate: -10 },
+      desktop: { radiusX: 625, radiusY: 130, yOffset: 5, size: 108, baseRotate: -10 },
+      mobile: { radiusX: 140, radiusY: 48, yOffset: -162, size: 54, baseRotate: -10 },
     },
     {
-      src: '/assets/menu/floating/waffle_item_8.png',
+      src: '/assets/menu/floating-clean/waffle_butter_1.png',
       deltaTheta: 0.44,
-      desktop: { radiusX: 560, radiusY: 115, yOffset: 145, size: 76, baseRotate: 18 },
-      mobile: { radiusX: 134, radiusY: 45, yOffset: 200, size: 44, baseRotate: 12 },
+      desktop: { radiusX: 560, radiusY: 115, yOffset: 145, size: 96, baseRotate: 18 },
+      mobile: { radiusX: 134, radiusY: 45, yOffset: 200, size: 54, baseRotate: 12 },
     },
   ],
   'stick-waffles': [
     {
-      src: '/assets/menu/floating/pancake_item_20.png',
+      src: '/assets/menu/floating-clean/butter_pat.png',
       deltaTheta: -0.42,
-      desktop: { radiusX: 555, radiusY: 110, yOffset: -145, size: 84, baseRotate: -8 },
-      mobile: { radiusX: 125, radiusY: 40, yOffset: -184, size: 44, baseRotate: -8 },
+      desktop: { radiusX: 555, radiusY: 110, yOffset: -145, size: 104, baseRotate: -8 },
+      mobile: { radiusX: 125, radiusY: 40, yOffset: -184, size: 54, baseRotate: -8 },
     },
     {
-      src: '/assets/menu/floating/stick_waffle_item_14.png',
+      src: '/assets/menu/floating-clean/pancakes_pair.png',
       deltaTheta: 0.05,
-      desktop: { radiusX: 610, radiusY: 135, yOffset: -10, size: 88, baseRotate: 16 },
-      mobile: { radiusX: 136, radiusY: 46, yOffset: -166, size: 48, baseRotate: 12 },
+      desktop: { radiusX: 610, radiusY: 135, yOffset: -10, size: 108, baseRotate: 16 },
+      mobile: { radiusX: 136, radiusY: 46, yOffset: -166, size: 58, baseRotate: 12 },
     },
     {
-      src: '/assets/menu/floating/choco_tr.png',
+      src: '/assets/menu/floating-clean/waffle_shard_1.png',
       deltaTheta: 0.46,
-      desktop: { radiusX: 550, radiusY: 110, yOffset: 140, size: 70, baseRotate: -12 },
-      mobile: { radiusX: 130, radiusY: 42, yOffset: 194, size: 42, baseRotate: -10 },
+      desktop: { radiusX: 550, radiusY: 110, yOffset: 140, size: 94, baseRotate: -12 },
+      mobile: { radiusX: 130, radiusY: 42, yOffset: 194, size: 52, baseRotate: -10 },
     },
   ],
 }
@@ -399,12 +399,14 @@ export default function RotatingStandSlide3({ isActive = true }: RotatingStandSl
                     zIndex: itemZIndex,
                   }}
                 >
-                  <SkeletonImage
+                  <img
                     src={item.src}
                     alt=""
+                    aria-hidden="true"
                     draggable={false}
-                    containerClassName="w-full h-auto"
-                    className="w-full h-auto object-contain mix-blend-multiply dark:mix-blend-normal drop-shadow-[0_12px_24px_rgba(0,0,0,0.12)]"
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-auto object-contain select-none drop-shadow-[0_10px_22px_rgba(36,20,17,0.14)] dark:drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]"
                   />
                 </div>
               )

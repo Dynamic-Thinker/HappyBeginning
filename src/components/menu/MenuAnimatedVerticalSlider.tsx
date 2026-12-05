@@ -51,13 +51,13 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     bgLight: 'linear-gradient(180deg, #FDF9F4 0%, #F8EFE4 50%, #F3E5D5 100%)',
     bgDark: 'linear-gradient(180deg, #150E0C 0%, #1A110E 50%, #221410 100%)',
     floaters: [
-      { src: '/assets/menu/floating/bowl_cake_item_9.png', x: 25, y: 17, desktopSize: 105, mobileX: 15, mobileY: 24, mobileSize: 44, rotation: -12, animationType: 'sway', delay: -1.2 },
-      { src: '/assets/menu/floating/choco_br.png', x: 68, y: 23, desktopSize: 115, mobileX: 84, mobileY: 20, mobileSize: 42, rotation: 16, animationType: 'pulse', delay: -2.5 },
-      { src: '/assets/menu/floating/bowl_cake_item_13.png', x: 18, y: 51, desktopSize: 90, mobileX: 8, mobileY: 48, mobileSize: 38, rotation: 8, animationType: 'spin', delay: -0.8 },
-      { src: '/assets/menu/floating/choco_item_22.png', x: 84, y: 48, desktopSize: 105, mobileX: 92, mobileY: 44, mobileSize: 40, rotation: -14, animationType: 'sway', delay: -3.1 },
-      { src: '/assets/menu/floating/bowl_cake_item_12.png', x: 67, y: 64, desktopSize: 75, mobileX: 20, mobileY: 66, mobileSize: 32, rotation: 20, animationType: 'pulse', delay: -1.7 },
-      { src: '/assets/menu/floating/bowl_cake_item_1.png', x: 2, y: 70, desktopSize: 210, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: -8, animationType: 'sway', delay: -0.5, blur: 8, isCorner: true },
-      { src: '/assets/menu/floating/choco_laban_item_1.png', x: 90, y: 7, desktopSize: 190, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: 14, animationType: 'pulse', delay: -2.0, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating-clean/whipped_cream_1.png', x: 25, y: 17, desktopSize: 126, mobileX: 16, mobileY: 25, mobileSize: 60, rotation: -12, animationType: 'sway', delay: -1.2 },
+      { src: '/assets/menu/floating-clean/brownie_1.png', x: 68, y: 23, desktopSize: 134, mobileX: 83, mobileY: 17, mobileSize: 58, rotation: 16, animationType: 'pulse', delay: -2.5 },
+      { src: '/assets/menu/floating-clean/pound_cake_1.png', x: 18, y: 51, desktopSize: 112, mobileX: 14, mobileY: 60, mobileSize: 54, rotation: 8, animationType: 'spin', delay: -0.8 },
+      { src: '/assets/menu/floating-clean/choco_chunk_3.png', x: 84, y: 48, desktopSize: 126, mobileX: 86, mobileY: 35, mobileSize: 52, rotation: -14, animationType: 'sway', delay: -3.1 },
+      { src: '/assets/menu/floating-clean/whipped_cream_2.png', x: 67, y: 64, desktopSize: 96, mobileX: 83, mobileY: 62, mobileSize: 52, rotation: 20, animationType: 'pulse', delay: -1.7 },
+      { src: '/assets/menu/floating-clean/choco_cake_slice_1.png', x: 2, y: 70, desktopSize: 250, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: -8, animationType: 'sway', delay: -0.5, blur: 8, isCorner: true },
+      { src: '/assets/menu/floating-clean/choco_swirl_1.png', x: 90, y: 7, desktopSize: 230, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: 14, animationType: 'pulse', delay: -2.0, blur: 10, isCorner: true },
     ],
   },
   {
@@ -74,13 +74,13 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     bgLight: 'linear-gradient(180deg, #F8F9F3 0%, #EFF4E3 50%, #E3ECD0 100%)',
     bgDark: 'linear-gradient(180deg, #0D140C 0%, #111A10 50%, #172415 100%)',
     floaters: [
-      { src: '/assets/menu/floating/choco_laban_item_12.png', x: 26, y: 16, desktopSize: 110, mobileX: 18, mobileY: 22, mobileSize: 42, rotation: -15, animationType: 'pulse', delay: -1.0 },
-      { src: '/assets/menu/floating/choco_laban_item_2.png', x: 69, y: 22, desktopSize: 115, mobileX: 82, mobileY: 25, mobileSize: 44, rotation: 18, animationType: 'sway', delay: -2.2 },
-      { src: '/assets/menu/floating/choco_laban_item_3.png', x: 17, y: 52, desktopSize: 85, mobileX: 9, mobileY: 46, mobileSize: 38, rotation: 10, animationType: 'spin', delay: -3.4 },
-      { src: '/assets/menu/floating/choco_item_10.png', x: 85, y: 49, desktopSize: 105, mobileX: 91, mobileY: 50, mobileSize: 40, rotation: -20, animationType: 'sway', delay: -1.5 },
-      { src: '/assets/menu/floating/choco_laban_item_5.png', x: 66, y: 65, desktopSize: 80, mobileX: 22, mobileY: 65, mobileSize: 32, rotation: 14, animationType: 'pulse', delay: -0.7 },
-      { src: '/assets/menu/floating/choco_bl.png', x: 2, y: 71, desktopSize: 205, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 15, animationType: 'sway', delay: -1.8, blur: 9, isCorner: true },
-      { src: '/assets/menu/floating/choco_laban_item_2.png', x: 89, y: 8, desktopSize: 185, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -10, animationType: 'pulse', delay: -2.7, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating-clean/choco_curl_2.png', x: 26, y: 16, desktopSize: 132, mobileX: 16, mobileY: 25, mobileSize: 58, rotation: -15, animationType: 'pulse', delay: -1.0 },
+      { src: '/assets/menu/floating-clean/choco_chunk_4.png', x: 69, y: 22, desktopSize: 138, mobileX: 83, mobileY: 17, mobileSize: 58, rotation: 18, animationType: 'sway', delay: -2.2 },
+      { src: '/assets/menu/floating-clean/brownie_4.png', x: 17, y: 52, desktopSize: 108, mobileX: 14, mobileY: 60, mobileSize: 54, rotation: 10, animationType: 'spin', delay: -3.4 },
+      { src: '/assets/menu/floating-clean/choco_chunk_2.png', x: 85, y: 49, desktopSize: 126, mobileX: 86, mobileY: 35, mobileSize: 52, rotation: -20, animationType: 'sway', delay: -1.5 },
+      { src: '/assets/menu/floating-clean/choco_swirl_2.png', x: 66, y: 65, desktopSize: 100, mobileX: 83, mobileY: 62, mobileSize: 50, rotation: 14, animationType: 'pulse', delay: -0.7 },
+      { src: '/assets/menu/floating-clean/brownie_2.png', x: 2, y: 71, desktopSize: 245, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 15, animationType: 'sway', delay: -1.8, blur: 9, isCorner: true },
+      { src: '/assets/menu/floating-clean/choco_chunk_4.png', x: 89, y: 8, desktopSize: 220, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -10, animationType: 'pulse', delay: -2.7, blur: 10, isCorner: true },
     ],
   },
   {
@@ -98,13 +98,13 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     bgLight: 'linear-gradient(180deg, #FFF9F2 0%, #FDF1E2 50%, #F8E4CE 100%)',
     bgDark: 'linear-gradient(180deg, #181109 0%, #20160B 50%, #2A1D0E 100%)',
     floaters: [
-      { src: '/assets/menu/floating/waffle_item_3.png', x: 25, y: 18, desktopSize: 115, mobileX: 16, mobileY: 25, mobileSize: 46, rotation: 14, animationType: 'sway', delay: -2.1 },
-      { src: '/assets/menu/floating/waffle_item_5.png', x: 67, y: 24, desktopSize: 100, mobileX: 85, mobileY: 21, mobileSize: 38, rotation: -12, animationType: 'pulse', delay: -0.9 },
-      { src: '/assets/menu/floating/waffle_item_4.png', x: 19, y: 50, desktopSize: 95, mobileX: 8, mobileY: 49, mobileSize: 40, rotation: -18, animationType: 'spin', delay: -1.4 },
-      { src: '/assets/menu/floating/waffle_item_6.png', x: 83, y: 47, desktopSize: 105, mobileX: 92, mobileY: 45, mobileSize: 42, rotation: 22, animationType: 'sway', delay: -3.0 },
-      { src: '/assets/menu/floating/waffle_item_7.png', x: 68, y: 64, desktopSize: 75, mobileX: 24, mobileY: 66, mobileSize: 30, rotation: 8, animationType: 'pulse', delay: -2.3 },
-      { src: '/assets/menu/floating/waffle_item_3.png', x: 2, y: 70, desktopSize: 200, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 10, animationType: 'sway', delay: -1.1, blur: 9, isCorner: true },
-      { src: '/assets/menu/floating/waffle_item_4.png', x: 90, y: 7, desktopSize: 195, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -12, animationType: 'pulse', delay: -2.4, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating-clean/waffle_butter_1.png', x: 25, y: 18, desktopSize: 138, mobileX: 18, mobileY: 26, mobileSize: 62, rotation: 14, animationType: 'sway', delay: -2.1 },
+      { src: '/assets/menu/floating-clean/choco_swirl_2.png', x: 67, y: 24, desktopSize: 122, mobileX: 82, mobileY: 17, mobileSize: 54, rotation: -12, animationType: 'pulse', delay: -0.9 },
+      { src: '/assets/menu/floating-clean/choco_shard_small.png', x: 19, y: 50, desktopSize: 116, mobileX: 16, mobileY: 59, mobileSize: 52, rotation: -18, animationType: 'spin', delay: -1.4 },
+      { src: '/assets/menu/floating-clean/waffle_butter_2.png', x: 83, y: 47, desktopSize: 128, mobileX: 83, mobileY: 36, mobileSize: 56, rotation: 22, animationType: 'sway', delay: -3.0 },
+      { src: '/assets/menu/floating-clean/waffle_piece_3.png', x: 68, y: 64, desktopSize: 94, mobileX: 82, mobileY: 61, mobileSize: 50, rotation: 8, animationType: 'pulse', delay: -2.3 },
+      { src: '/assets/menu/floating-clean/waffle_butter_1.png', x: 2, y: 70, desktopSize: 240, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 10, animationType: 'sway', delay: -1.1, blur: 9, isCorner: true },
+      { src: '/assets/menu/floating-clean/waffle_piece_2.png', x: 90, y: 7, desktopSize: 235, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -12, animationType: 'pulse', delay: -2.4, blur: 10, isCorner: true },
     ],
   },
   {
@@ -121,13 +121,13 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     bgLight: 'linear-gradient(180deg, #FAF4F6 0%, #F5E6EC 50%, #EED5E0 100%)',
     bgDark: 'linear-gradient(180deg, #150B12 0%, #1B0F18 50%, #241420 100%)',
     floaters: [
-      { src: '/assets/menu/floating/truffle_item_2.png', x: 26, y: 17, desktopSize: 110, mobileX: 14, mobileY: 23, mobileSize: 44, rotation: -10, animationType: 'pulse', delay: -1.7 },
-      { src: '/assets/menu/floating/truffle_item_3.png', x: 68, y: 22, desktopSize: 120, mobileX: 86, mobileY: 24, mobileSize: 42, rotation: 18, animationType: 'sway', delay: -2.8 },
-      { src: '/assets/menu/floating/truffle_item_4.png', x: 18, y: 52, desktopSize: 90, mobileX: 10, mobileY: 47, mobileSize: 36, rotation: 14, animationType: 'spin', delay: -0.6 },
-      { src: '/assets/menu/floating/truffle_item_5.png', x: 85, y: 49, desktopSize: 110, mobileX: 90, mobileY: 51, mobileSize: 40, rotation: -16, animationType: 'sway', delay: -3.2 },
-      { src: '/assets/menu/floating/truffle_item_6.png', x: 67, y: 65, desktopSize: 75, mobileX: 21, mobileY: 67, mobileSize: 30, rotation: 12, animationType: 'pulse', delay: -1.5 },
-      { src: '/assets/menu/floating/truffle_item_2.png', x: 2, y: 72, desktopSize: 210, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: -14, animationType: 'sway', delay: -2.2, blur: 8, isCorner: true },
-      { src: '/assets/menu/floating/truffle_item_3.png', x: 89, y: 8, desktopSize: 190, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: 18, animationType: 'pulse', delay: -0.9, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating-clean/choco_curl_1.png', x: 26, y: 17, desktopSize: 132, mobileX: 16, mobileY: 25, mobileSize: 58, rotation: -10, animationType: 'pulse', delay: -1.7 },
+      { src: '/assets/menu/floating-clean/brownie_4.png', x: 68, y: 22, desktopSize: 142, mobileX: 83, mobileY: 17, mobileSize: 58, rotation: 18, animationType: 'sway', delay: -2.8 },
+      { src: '/assets/menu/floating-clean/truffle_bark_3.png', x: 18, y: 52, desktopSize: 112, mobileX: 13, mobileY: 62, mobileSize: 54, rotation: 14, animationType: 'spin', delay: -0.6 },
+      { src: '/assets/menu/floating-clean/choco_curl_2.png', x: 85, y: 49, desktopSize: 132, mobileX: 86, mobileY: 35, mobileSize: 54, rotation: -16, animationType: 'sway', delay: -3.2 },
+      { src: '/assets/menu/floating-clean/truffle_bark_1.png', x: 67, y: 65, desktopSize: 94, mobileX: 85, mobileY: 63, mobileSize: 50, rotation: 12, animationType: 'pulse', delay: -1.5 },
+      { src: '/assets/menu/floating-clean/choco_swirl_2.png', x: 2, y: 72, desktopSize: 245, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: -14, animationType: 'sway', delay: -2.2, blur: 8, isCorner: true },
+      { src: '/assets/menu/floating-clean/choco_drop_2.png', x: 89, y: 8, desktopSize: 225, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: 18, animationType: 'pulse', delay: -0.9, blur: 10, isCorner: true },
     ],
   },
   {
@@ -144,13 +144,13 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     bgLight: 'linear-gradient(180deg, #FFFDF7 0%, #FDF6E9 50%, #F9EDD6 100%)',
     bgDark: 'linear-gradient(180deg, #16120b 0%, #1c170e 50%, #241e12 100%)',
     floaters: [
-      { src: '/assets/menu/floating/pancake_item_2.png', x: 25, y: 16, desktopSize: 120, mobileX: 17, mobileY: 22, mobileSize: 46, rotation: -8, animationType: 'sway', delay: -1.5 },
-      { src: '/assets/menu/floating/pancake_item_1.png', x: 69, y: 22, desktopSize: 110, mobileX: 83, mobileY: 26, mobileSize: 42, rotation: 14, animationType: 'pulse', delay: -2.3 },
-      { src: '/assets/menu/floating/pancake_item_3.png', x: 17, y: 51, desktopSize: 95, mobileX: 9, mobileY: 48, mobileSize: 36, rotation: -15, animationType: 'spin', delay: -0.7 },
-      { src: '/assets/menu/floating/pancake_item_4.png', x: 84, y: 48, desktopSize: 100, mobileX: 91, mobileY: 46, mobileSize: 40, rotation: 12, animationType: 'sway', delay: -3.1 },
-      { src: '/assets/menu/floating/pancake_item_5.png', x: 68, y: 65, desktopSize: 75, mobileX: 23, mobileY: 65, mobileSize: 30, rotation: 6, animationType: 'pulse', delay: -1.8 },
-      { src: '/assets/menu/floating/pancake_item_1.png', x: 2, y: 70, desktopSize: 215, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 12, animationType: 'sway', delay: -1.0, blur: 9, isCorner: true },
-      { src: '/assets/menu/floating/pancake_item_2.png', x: 89, y: 7, desktopSize: 195, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -16, animationType: 'pulse', delay: -2.5, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating-clean/pancakes_stack_2.png', x: 25, y: 16, desktopSize: 142, mobileX: 17, mobileY: 25, mobileSize: 62, rotation: -8, animationType: 'sway', delay: -1.5 },
+      { src: '/assets/menu/floating-clean/pancakes_stack_3.png', x: 69, y: 22, desktopSize: 132, mobileX: 82, mobileY: 17, mobileSize: 58, rotation: 14, animationType: 'pulse', delay: -2.3 },
+      { src: '/assets/menu/floating-clean/pancakes_pair.png', x: 17, y: 51, desktopSize: 116, mobileX: 15, mobileY: 61, mobileSize: 56, rotation: -15, animationType: 'spin', delay: -0.7 },
+      { src: '/assets/menu/floating-clean/pancake_single.png', x: 84, y: 48, desktopSize: 122, mobileX: 82, mobileY: 34, mobileSize: 54, rotation: 12, animationType: 'sway', delay: -3.1 },
+      { src: '/assets/menu/floating-clean/pancakes_stack_1.png', x: 68, y: 65, desktopSize: 94, mobileX: 83, mobileY: 61, mobileSize: 52, rotation: 6, animationType: 'pulse', delay: -1.8 },
+      { src: '/assets/menu/floating-clean/pancakes_tall_clean.png', x: 2, y: 70, desktopSize: 250, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 12, animationType: 'sway', delay: -1.0, blur: 9, isCorner: true },
+      { src: '/assets/menu/floating-clean/pancakes_stack_2.png', x: 89, y: 7, desktopSize: 230, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -16, animationType: 'pulse', delay: -2.5, blur: 10, isCorner: true },
     ],
   },
   {
@@ -167,13 +167,13 @@ export const MENU_SLIDES: MenuCategorySlideData[] = [
     bgLight: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFFDF9 100%)',
     bgDark: 'linear-gradient(180deg, #070d1e 0%, #070d1e 50%, #070d1e 100%)',
     floaters: [
-      { src: '/assets/menu/floating/stick_waffle_item_14.png', x: 24, y: 17, desktopSize: 125, mobileX: 15, mobileY: 24, mobileSize: 46, rotation: -14, animationType: 'sway', delay: -1.6 },
-      { src: '/assets/menu/floating/waffle_item_10.png', x: 70, y: 23, desktopSize: 105, mobileX: 84, mobileY: 22, mobileSize: 40, rotation: 16, animationType: 'pulse', delay: -2.4 },
-      { src: '/assets/menu/floating/waffle_item_4.png', x: 18, y: 50, desktopSize: 110, mobileX: 8, mobileY: 50, mobileSize: 34, rotation: 12, animationType: 'spin', delay: -0.8 },
-      { src: '/assets/menu/floating/stick_waffle_item_3.png', x: 85, y: 48, desktopSize: 95, mobileX: 92, mobileY: 48, mobileSize: 42, rotation: -18, animationType: 'sway', delay: -3.0 },
-      { src: '/assets/menu/floating/pancake_item_23.png', x: 67, y: 64, desktopSize: 85, mobileX: 22, mobileY: 66, mobileSize: 36, rotation: 8, animationType: 'pulse', delay: -1.9 },
-      { src: '/assets/menu/floating/stick_waffle_item_17.png', x: 2, y: 72, desktopSize: 220, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 10, animationType: 'sway', delay: -1.2, blur: 9, isCorner: true },
-      { src: '/assets/menu/floating/waffle_item_3.png', x: 90, y: 8, desktopSize: 190, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -12, animationType: 'pulse', delay: -2.2, blur: 10, isCorner: true },
+      { src: '/assets/menu/floating-clean/waffle_butter_2.png', x: 24, y: 17, desktopSize: 146, mobileX: 16, mobileY: 25, mobileSize: 60, rotation: -14, animationType: 'sway', delay: -1.6 },
+      { src: '/assets/menu/floating-clean/waffle_tri_2.png', x: 70, y: 23, desktopSize: 126, mobileX: 83, mobileY: 17, mobileSize: 56, rotation: 16, animationType: 'pulse', delay: -2.4 },
+      { src: '/assets/menu/floating-clean/waffle_piece_2.png', x: 18, y: 50, desktopSize: 132, mobileX: 14, mobileY: 59, mobileSize: 54, rotation: 12, animationType: 'spin', delay: -0.8 },
+      { src: '/assets/menu/floating-clean/stick_waffle_whole_1.png', x: 85, y: 48, desktopSize: 120, mobileX: 85, mobileY: 36, mobileSize: 74, rotation: -18, animationType: 'sway', delay: -3.0 },
+      { src: '/assets/menu/floating-clean/syrup_splash.png', x: 67, y: 64, desktopSize: 104, mobileX: 82, mobileY: 62, mobileSize: 54, rotation: 8, animationType: 'pulse', delay: -1.9 },
+      { src: '/assets/menu/floating-clean/waffle_piece_4.png', x: 2, y: 72, desktopSize: 250, mobileX: 4, mobileY: 72, mobileSize: 0, rotation: 10, animationType: 'sway', delay: -1.2, blur: 9, isCorner: true },
+      { src: '/assets/menu/floating-clean/waffle_butter_1.png', x: 90, y: 8, desktopSize: 230, mobileX: 92, mobileY: 8, mobileSize: 0, rotation: -12, animationType: 'pulse', delay: -2.2, blur: 10, isCorner: true },
     ],
   },
 ]
@@ -692,9 +692,9 @@ export default function MenuAnimatedVerticalSlider() {
 
                 const parallaxFactor = floater.isCorner ? 1.3 : 1.0 + (fIdx % 3) * 0.2
 
-                return (
+                const floaterContent = (
                   <motion.div
-                    key={`${slide.id}-floater-${fIdx}`}
+                    key={isMobile ? undefined : `${slide.id}-floater-${fIdx}`}
                     initial={
                       prefersReduced
                         ? { opacity: 0 }
@@ -724,20 +724,28 @@ export default function MenuAnimatedVerticalSlider() {
                       delay: 0.08 + fIdx * 0.035,
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    className={`absolute ${floater.isCorner ? 'hidden md:block' : ''}`}
-                    style={{
-                      left: isMobile ? `${floater.mobileX}%` : `${floater.x}%`,
-                      top: isMobile ? `${floater.mobileY}%` : `${floater.y}%`,
-                      transform: 'translate(-50%, -50%)',
-                      filter: floater.blur ? `blur(${floater.blur}px)` : 'drop-shadow(0 10px 20px rgba(36,20,17,0.15))',
-                      zIndex: floater.isCorner ? 5 : 25,
-                    }}
+                    className={isMobile ? 'relative' : `absolute ${floater.isCorner ? 'hidden md:block' : ''}`}
+                    style={
+                      isMobile
+                        ? {
+                            filter: floater.blur ? `blur(${floater.blur}px)` : 'drop-shadow(0 10px 20px rgba(36,20,17,0.15))',
+                          }
+                        : {
+                            left: `${floater.x}%`,
+                            top: `${floater.y}%`,
+                            transform: 'translate(-50%, -50%)',
+                            filter: floater.blur ? `blur(${floater.blur}px)` : 'drop-shadow(0 10px 20px rgba(36,20,17,0.15))',
+                            zIndex: floater.isCorner ? 5 : 25,
+                          }
+                    }
                   >
                     <img
                       src={floater.src}
                       alt=""
+                      aria-hidden="true"
                       draggable={false}
-                      className={`object-contain pointer-events-none ${animClass}`}
+                      decoding="async"
+                      className={`object-contain pointer-events-none select-none ${animClass}`}
                       style={{
                         width: isMobile ? `${floater.mobileSize}px` : `${floater.desktopSize}px`,
                         height: isMobile ? `${floater.mobileSize}px` : `${floater.desktopSize}px`,
@@ -746,6 +754,26 @@ export default function MenuAnimatedVerticalSlider() {
                     />
                   </motion.div>
                 )
+
+                if (isMobile) {
+                  if (floater.isCorner) return null
+                  return (
+                    <div
+                      key={`${slide.id}-floater-${fIdx}`}
+                      className="absolute"
+                      style={{
+                        left: `${floater.mobileX}%`,
+                        top: `${floater.mobileY}%`,
+                        transform: 'translate(-50%, -50%)',
+                        zIndex: 25,
+                      }}
+                    >
+                      {floaterContent}
+                    </div>
+                  )
+                }
+
+                return floaterContent
               })}
             </div>
 

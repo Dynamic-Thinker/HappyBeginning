@@ -1,13 +1,14 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Sparkles, ArrowRight, ShoppingBag, MapPin, HelpCircle, Car, Wifi } from 'lucide-react'
+import { Sparkles, ArrowRight, ShoppingBag, MapPin, HelpCircle, Car, Wifi, Star, ExternalLink } from 'lucide-react'
 import HeroHomeSection from '../components/home/HeroHomeSection'
 import BestsellerRevolvingSlide1 from '../components/home/BestsellerRevolvingSlide1'
 import BrandStorySlide2 from '../components/home/BrandStorySlide2'
 import RotatingStandSlide3 from '../components/home/RotatingStandSlide3'
 import { Decoration } from '../components/DecorativeElements'
 import { SHOP_INFO } from '../data/happyBeginningData'
+import { googleReviews } from '../data/googleReviews'
 
 const WHY_CHOOSE_US = [
   {
@@ -39,6 +40,19 @@ const WHY_CHOOSE_US = [
     color: 'text-[#015de4]',
   },
 ]
+
+
+// Official four-colour Google brand mark, matching GoogleReviewsSection.
+function GoogleBrandIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+      <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+      <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05" />
+      <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335" />
+    </svg>
+  )
+}
 
 export default function HomePage() {
   const [isMobile, setIsMobile] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 640 : false))
@@ -141,6 +155,164 @@ export default function HomePage() {
             ))}
           </div>
 
+          <span className="block h-3 sm:h-12" aria-hidden="true" />
+
+          {/* Customer reviews — aligned to the approved asymmetric reference layout */}
+          <div className="mt-8 sm:mt-9">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-6 sm:mb-7 flex flex-col items-center text-center"
+            >
+              <h2
+                className="text-3xl sm:text-4xl font-black text-[#1E100D] dark:text-white"
+                style={{ fontFamily: 'var(--font-heading)' }}
+              >
+                What Our Customers Say
+              </h2>
+              <p className="mt-1.5 text-sm sm:text-base font-medium text-[#39251F] dark:text-slate-300">
+                Real words from our dessert lovers.
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 items-stretch gap-4 lg:gap-5">
+              {/* Dreamart — full-width featured review.
+                  Desktop: placed beneath the two compact reviews.
+                  Mobile: retains its original first position. */}
+              <motion.article
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.15 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="relative order-2 md:col-span-2 flex min-w-0 flex-col overflow-hidden rounded-[28px] border border-[#8BCBFF] bg-gradient-to-br from-white via-[#F8FBFF] to-[#EAF3FF] p-5 sm:p-6 lg:p-7 shadow-[0_12px_30px_rgba(1,93,228,0.12)] dark:border-blue-900/60 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/70"
+              >
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-full border-[3px] border-white bg-[#DDF3FF] shadow-[0_4px_12px_rgba(1,93,228,0.15)] dark:border-slate-700">
+                    <img
+                      src={googleReviews[0].avatarUrl}
+                      alt={`${googleReviews[0].author}'s profile`}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                      onError={(event) => {
+                        const image = event.currentTarget
+                        if (googleReviews[0].originalAvatarUrl && image.src !== googleReviews[0].originalAvatarUrl) {
+                          image.src = googleReviews[0].originalAvatarUrl
+                        } else {
+                          image.style.visibility = 'hidden'
+                        }
+                      }}
+                    />
+                  </div>
+                  <div className="min-w-0 pt-0.5">
+                    <h3 className="text-lg sm:text-xl font-extrabold leading-tight text-[#1E100D] dark:text-white">
+                      {googleReviews[0].author}
+                    </h3>
+                    <div className="mt-1.5 flex items-center gap-0.5" aria-label={`${googleReviews[0].rating} out of 5 stars`}>
+                      {Array.from({ length: googleReviews[0].rating }).map((_, i) => (
+                        <Star key={i} size={18} className="fill-[#F5B51B] text-[#F5B51B]" />
+                      ))}
+                    </div>
+                  </div>
+                  <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/90 bg-white/85 px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold text-[#263247] shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                    <GoogleBrandIcon className="h-4 w-4" />
+                    <span className="hidden sm:inline">Google Review</span>
+                    <span className="sm:hidden">Google</span>
+                  </span>
+                </div>
+
+                <div className="mt-4 flex min-w-0 gap-2">
+                  <span className="shrink-0 select-none font-serif text-4xl font-bold leading-[0.75] text-[#78B9F5]">“</span>
+                  <p className="min-w-0 whitespace-pre-line break-normal pt-1 text-sm sm:text-[15px] lg:text-base font-medium leading-[1.62] text-[#263747] dark:text-slate-100">
+                    {googleReviews[0].text}
+                  </p>
+                </div>
+
+                <a
+                  href={googleReviews[0].googleReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2.5 ml-9 inline-flex w-fit items-center gap-1.5 text-sm font-bold text-[#015DE4] underline decoration-2 underline-offset-2 transition-colors hover:text-[#003FAD] dark:text-blue-300 dark:hover:text-blue-200"
+                >
+                  Read on Google <ExternalLink size={13} />
+                </a>
+              </motion.article>
+
+              {/* Lung Gonmei and Jenchuimei Kamei — side by side above Dreamart on desktop.
+                  On mobile this remains a vertical stack after Dreamart, as before. */}
+              <div className="order-1 md:col-span-2 grid min-w-0 grid-cols-1 md:grid-cols-2 items-stretch gap-4 lg:gap-5">
+                {[googleReviews[2], googleReviews[5]].map((review, index) => (
+                  <motion.article
+                    key={review.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.15 }}
+                    transition={{ duration: 0.55, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                    className={`relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-[26px] border p-4 sm:p-5 lg:p-5 shadow-[0_9px_24px_rgba(84,51,33,0.07)] backdrop-blur-sm ${
+                      index === 0
+                        ? 'border-[#F5BBD3] bg-gradient-to-br from-white via-[#FFF9FC] to-[#FFF0F6] dark:border-pink-900/60 dark:from-slate-900 dark:via-slate-900 dark:to-pink-950/30'
+                        : 'border-[#F1D58F] bg-gradient-to-br from-white via-[#FFFCF4] to-[#FFF4D8] dark:border-amber-900/60 dark:from-slate-900 dark:via-slate-900 dark:to-amber-950/30'
+                    }`}
+                  >
+                    <div className="flex min-w-0 items-start gap-3">
+                      <div className={`h-12 w-12 shrink-0 overflow-hidden rounded-full border-[3px] border-white shadow-sm dark:border-slate-700 ${
+                        index === 0 ? 'bg-[#FCE3EF]' : 'bg-[#FFF0C9]'
+                      }`}>
+                        <img
+                          src={review.avatarUrl}
+                          alt={`${review.author}'s profile`}
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                          onError={(event) => {
+                            const image = event.currentTarget
+                            if (review.originalAvatarUrl && image.src !== review.originalAvatarUrl) {
+                              image.src = review.originalAvatarUrl
+                            } else {
+                              image.style.visibility = 'hidden'
+                            }
+                          }}
+                        />
+                      </div>
+                      <div className="min-w-0 pt-0.5">
+                        <h3 className="text-base sm:text-lg font-extrabold leading-tight text-[#1E100D] dark:text-white">
+                          {review.author}
+                        </h3>
+                        <div className="mt-1 flex items-center gap-0.5" aria-label={`${review.rating} out of 5 stars`}>
+                          {Array.from({ length: review.rating }).map((_, i) => (
+                            <Star key={i} size={18} className="fill-[#F5B51B] text-[#F5B51B]" />
+                          ))}
+                        </div>
+                      </div>
+                      <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/90 bg-white/85 px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold text-[#263247] shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                        <GoogleBrandIcon className="h-4 w-4" />
+                        <span className="hidden sm:inline">Google Review</span>
+                        <span className="sm:hidden">Google</span>
+                      </span>
+                    </div>
+
+                    <div className="mt-3 flex min-w-0 gap-2">
+                      <span className={`shrink-0 select-none font-serif text-4xl font-bold leading-[0.75] ${
+                        index === 0 ? 'text-[#F2A8C8]' : 'text-[#EFCF8C]'
+                      }`}>“</span>
+                      <p className="min-w-0 break-normal pt-0.5 text-sm sm:text-[15px] lg:text-base font-medium leading-[1.62] text-[#263747] dark:text-slate-100">
+                        {review.text}
+                      </p>
+                    </div>
+
+                    <a
+                      href={review.googleReviewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-auto pt-3 pb-1 ml-9 inline-flex w-fit items-center gap-1.5 text-sm font-bold text-[#015DE4] underline decoration-2 underline-offset-2 transition-colors hover:text-[#003FAD] dark:text-blue-300 dark:hover:text-blue-200"
+                    >
+                      Read on Google <ExternalLink size={13} />
+                    </a>
+                  </motion.article>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

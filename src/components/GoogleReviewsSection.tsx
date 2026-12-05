@@ -150,97 +150,6 @@ interface CardInnerProps {
   desktopFullContent?: boolean
 }
 
-function ReviewCardInner({
-  review,
-  glowGradient,
-  isFeatured = false,
-  isExpanded = false,
-  desktopFullContent = false,
-}: CardInnerProps) {
-  return (
-    <div className="relative group/card w-full">
-      {/* Ambient Colored Glow behind Card */}
-      <div
-        className={`absolute -inset-3 rounded-[2rem] bg-gradient-to-tr ${glowGradient} blur-xl pointer-events-none transition-all duration-400 ${
-          isExpanded
-            ? 'opacity-100 scale-108 blur-2xl'
-            : 'opacity-50 dark:opacity-20 group-hover/card:opacity-85'
-        }`}
-      />
-
-      {/* Solid Card Surface with crisp typography */}
-      <div
-        className={`relative ${desktopFullContent ? 'h-auto min-h-0 justify-start gap-2.5 p-3.5' : 'h-full justify-between p-3.5'} flex flex-col rounded-[24px] border transition-[box-shadow,border-color,background-color] duration-300 ${
-          desktopFullContent
-            ? 'bg-white/82 dark:bg-slate-900/82 backdrop-blur-2xl border-white/90 dark:border-blue-400/25 shadow-[0_18px_46px_rgba(1,93,228,0.13),inset_0_1px_0_rgba(255,255,255,0.85)]'
-            : isExpanded
-            ? 'p-4 sm:p-5 bg-white dark:bg-[#111827] border-blue-300/90 dark:border-blue-600/70 shadow-[0_24px_50px_rgba(1,93,228,0.2),0_8px_20px_rgba(0,0,0,0.08)]'
-            : isFeatured
-            ? 'bg-white dark:bg-[#111827] border-blue-200/90 dark:border-blue-800/60 shadow-[0_12px_28px_rgba(1,93,228,0.1),0_1px_3px_rgba(0,0,0,0.03)]'
-            : 'bg-white dark:bg-[#111827] border-slate-100/90 dark:border-neutral-800 shadow-[0_10px_25px_rgba(0,0,0,0.06),0_1px_3px_rgba(0,0,0,0.02)]'
-        }`}
-      >
-        {/* Top Header: Customer Avatar with Google Badge, Name & Stars */}
-        <div className="flex flex-col items-center text-center">
-          <div className="relative mb-1">
-            <SkeletonImage
-              src={review.avatarUrl}
-              alt={review.author}
-              skeletonClassName="rounded-full"
-              containerClassName={`rounded-full transition-all duration-300 ${desktopFullContent ? 'w-10 h-10' : isExpanded ? 'w-12 h-12' : 'w-10 h-10'}`}
-              className={`rounded-full object-cover ring-2 ring-slate-100 dark:ring-neutral-800 shadow-sm transition-all duration-300 ${
-                desktopFullContent ? 'w-10 h-10 ring-2 ring-[#E8F1FF] dark:ring-blue-900/50' : isExpanded ? 'w-12 h-12 ring-3 ring-blue-100 dark:ring-blue-900/50' : 'w-10 h-10'
-              }`}
-              onError={(e) => {
-                ;(e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                  review.author
-                )}&background=015de4&color=fff&bold=true`
-              }}
-            />
-            {desktopFullContent && (
-              <span className="absolute -right-1 -bottom-1 w-[19px] h-[19px] rounded-full bg-white border border-white shadow-md flex items-center justify-center">
-                <GoogleIcon className="w-[13px] h-[13px]" />
-              </span>
-            )}
-          </div>
-
-          <h3
-            className={`font-bold text-[#111827] dark:text-white leading-tight ${
-              desktopFullContent ? 'text-[12px] max-w-none' : isExpanded ? 'text-sm max-w-none' : 'text-xs truncate max-w-[190px]'
-            }`}
-          >
-            {review.author}
-          </h3>
-
-          <StarRating rating={review.rating} size={desktopFullContent ? 11 : isExpanded ? 12 : 11} />
-        </div>
-
-        {/* Elevated Speech Bubble Surface holding original complete review text */}
-        <div
-          className={`relative mt-1.5 rounded-xl bg-slate-50/95 dark:bg-[#1a2234] border border-slate-100 dark:border-neutral-800 text-center flex flex-col justify-start transition-all duration-300 ${
-            desktopFullContent ? 'p-3 rounded-2xl bg-gradient-to-br from-[#FFF8ED]/90 via-white/85 to-[#E8F1FF]/80 dark:from-slate-800/90 dark:via-slate-800/80 dark:to-blue-950/60 border-white/90 dark:border-white/10' : isExpanded ? 'p-3.5 mt-2' : 'p-2.5'
-          }`}
-        >
-          {/* Complete Review Text */}
-          <p
-            className={`text-[#1F1614] dark:text-[#F1F5F9] leading-relaxed font-normal italic transition-all duration-300 ${
-              desktopFullContent
-                ? 'w-full text-center text-[12px] leading-[1.55] text-[#49352D] dark:text-slate-100'
-                : isExpanded
-                ? 'text-xs leading-relaxed max-h-none overflow-visible pr-1'
-                : 'text-[11px] leading-relaxed line-clamp-3'
-            }`}
-            style={desktopFullContent ? { overflowWrap: 'break-word' } : undefined}
-          >
-            &ldquo;{review.text}&rdquo;
-          </p>
-
-        </div>
-      </div>
-    </div>
-  )
-}
-
 // =========================================================================
 // MOBILE SIMPLE AUTO-ROTATING REVIEW CAROUSEL
 // - One review at a time; no swipe/drag required
@@ -305,7 +214,7 @@ function MobileInstantSwipeStack({ items }: { items: typeof REVIEW_ITEMS }) {
 
   useEffect(() => {
     if (isPaused || !isCarouselVisible || items.length < 2) return
-    const timer = window.setInterval(() => move(1), 5600)
+    const timer = window.setInterval(() => move(1), 3500)
     return () => window.clearInterval(timer)
   }, [isPaused, isCarouselVisible, items.length, move])
 
@@ -315,6 +224,9 @@ function MobileInstantSwipeStack({ items }: { items: typeof REVIEW_ITEMS }) {
       className="relative mx-auto flex w-full max-w-[440px] flex-col items-center px-1 pb-1 pt-2"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={() => setIsPaused(true)}
+      onTouchEnd={() => setIsPaused(false)}
+      onTouchCancel={() => setIsPaused(false)}
     >
       <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#015DE4]/10 bg-white/85 px-3.5 py-1.5 shadow-[0_5px_18px_rgba(1,93,228,0.07)] backdrop-blur-xl dark:border-blue-900/50 dark:bg-slate-900/85">
         <GoogleIcon className="h-4 w-4" />
@@ -462,7 +374,7 @@ function DesktopFocusCarousel({ items }: { items: typeof REVIEW_ITEMS }) {
 
   useEffect(() => {
     if (isPaused || !isCarouselVisible) return
-    const timer = window.setInterval(() => move(1), 6200)
+    const timer = window.setInterval(() => move(1), 3500)
     return () => window.clearInterval(timer)
   }, [isPaused, isCarouselVisible, move])
 
