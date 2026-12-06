@@ -151,45 +151,6 @@ export default function AboutSection() {
 
         {/* Video remains in its original left column (hidden for now); story is centered */}
         <div className="mb-14 grid grid-cols-1 items-stretch gap-8 lg:mb-16 lg:grid-cols-12 lg:gap-12">
-          <div className="hidden w-full lg:col-span-5">
-            <div className="lg:sticky lg:top-24">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="flex w-full justify-center"
-              >
-                <div className="group relative aspect-[9/16] w-full max-w-sm overflow-hidden rounded-3xl border-2 border-white/90 bg-neutral-950/20 shadow-2xl backdrop-blur-sm dark:border-white/10 sm:max-w-md lg:max-w-full">
-                  <motion.video
-                    ref={videoRef}
-                    aria-label="Hari Haran and his mother Ambika, founders of Happy Beginning, in Mogappair East, Chennai"
-                    muted
-                    playsInline
-                    autoPlay
-                    preload="auto"
-                    poster="/assets/about/starting_frame.webp"
-                    viewport={{ amount: 0.5, once: true }}
-                    onViewportEnter={handleViewportEnter}
-                    onLoadedData={handleVideoReady}
-                    onCanPlay={handleVideoReady}
-                    onCanPlayThrough={handleVideoReady}
-                    onPlaying={handleVideoPlaying}
-                    className="pointer-events-none h-full w-full select-none rounded-3xl object-cover opacity-100 transition-opacity duration-300"
-                  >
-                    <source src="/assets/about/founders_meeting.mp4" type="video/mp4" />
-                  </motion.video>
-                  <img
-                    src="/assets/about/ending_frame.webp"
-                    alt="Hari Haran and Ambika, founders of Happy Beginning"
-                    className={`pointer-events-none absolute inset-0 h-full w-full select-none rounded-3xl object-cover transition-opacity duration-500 ${showEndFrame ? 'opacity-100' : 'opacity-0'}`}
-                  />
-                  <div className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/20" />
-                </div>
-              </motion.div>
-            </div>
-          </div>
-
           <motion.div
             initial={{ opacity: 0, y: 18, scale: 0.985 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -218,34 +179,14 @@ export default function AboutSection() {
                 <div className="h-px bg-gradient-to-r from-transparent via-blue-200/70 to-transparent dark:via-blue-500/25" />
 
                 {/* Beat 1: Age 19 Box + Narrative */}
-                <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-8">
-                  <div className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-2xl border border-amber-200/75 bg-gradient-to-br from-[#FFF8EE] via-[#FEF3C7]/65 to-[#FFE5EC]/50 px-4 py-3.5 shadow-2xs dark:border-amber-500/20 dark:from-amber-950/40 dark:via-[#162040] dark:to-rose-950/30 lg:col-span-4 lg:h-full lg:flex-col lg:flex-nowrap lg:items-start lg:justify-center lg:p-6">
-                    <div className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#B45309] shadow-2xs dark:bg-white/10 dark:text-amber-300">
-                      <Flame size={12} />
-                      <span>Where It Started</span>
-                    </div>
-                    <div className="flex items-baseline gap-2 whitespace-nowrap lg:mt-2">
-                      <span
-                        className="text-4xl font-black leading-none tracking-tight text-[#1E100D] tabular-nums dark:text-white sm:text-5xl lg:text-6xl"
-                        style={{ fontFamily: 'var(--font-heading)' }}
-                      >
-                        19
-                      </span>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#604E4B] dark:text-slate-300 sm:text-xs">
-                        Years Old
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3 text-[15px] leading-[1.85] text-[#3E2F2C] dark:text-slate-200 sm:text-[16px] lg:col-span-8">
-                    <p>
-                      At just 19, Hari Haran dreamed of building something of his own through his love for food.
-                    </p>
-                    <p className="text-[#604E4B] dark:text-slate-300">
-                      His first non-veg restaurant failed to make a profit, and more failures followed.
-                      He had every reason to give up, but his dream meant too much to him.
-                    </p>
-                  </div>
+                <div className="mx-auto flex flex-col items-center justify-center space-y-3 text-center text-[15px] leading-[1.85] text-[#3E2F2C] dark:text-slate-200 sm:text-[16px] lg:col-span-8">
+                  <p>
+                    At just 19, Hari Haran dreamed of building something of his own through his love for food.
+                  </p>
+                  <p className="text-[#604E4B] dark:text-slate-300">
+                    His first non-veg restaurant failed to make a profit, and more failures followed.
+                    He had every reason to give up, but his dream meant too much to him.
+                  </p>
                 </div>
 
                 {/* Turning Point Highlight (Unboxed Editorial Pivot) */}
@@ -274,12 +215,12 @@ export default function AboutSection() {
                     </p>
                   </div>
 
-                  <div className="order-first relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-2xl border border-rose-200/75 bg-gradient-to-br from-[#FFE5EC]/70 via-[#FFFDF9] to-[#DCEBFF]/70 px-4 py-3.5 shadow-2xs dark:border-rose-400/20 dark:from-rose-950/35 dark:via-[#162040] dark:to-blue-950/45 lg:order-last lg:col-span-4 lg:h-full lg:flex-col lg:flex-nowrap lg:items-start lg:justify-center lg:p-6">
-                    <div className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#E11D48] shadow-2xs dark:bg-white/10 dark:text-rose-300">
-                      <Heart size={12} className="fill-current" />
-                      <span>A Fresh Start</span>
+                  <div className="order-first relative flex flex-col items-start justify-center gap-3 overflow-hidden rounded-2xl border border-rose-200/75 bg-gradient-to-br from-[#FFE5EC]/70 via-[#FFFDF9] to-[#DCEBFF]/70 px-4 py-3.5 shadow-2xs dark:border-rose-400/20 dark:from-rose-950/35 dark:via-[#162040] dark:to-blue-950/45 lg:order-last lg:col-span-4 lg:h-full lg:p-6">
+                    <div className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#B45309] shadow-2xs dark:bg-white/10 dark:text-amber-300">
+                      <Flame size={12} />
+                      <span>Restart</span>
                     </div>
-                    <div className="flex items-baseline gap-2 whitespace-nowrap lg:mt-2">
+                    <div className="flex items-baseline gap-2 whitespace-nowrap lg:mt-1">
                       <span
                         className="text-4xl font-black leading-none tracking-tight text-[#015de4] tabular-nums dark:text-blue-400 sm:text-5xl lg:text-6xl"
                         style={{ fontFamily: 'var(--font-heading)' }}
