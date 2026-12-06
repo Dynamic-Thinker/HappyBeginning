@@ -171,7 +171,7 @@ export default function Footer() {
           <div className="space-y-3 flex flex-col justify-between text-left">
             <div className="space-y-3">
               <h4 className="text-sm font-bold uppercase tracking-wider text-blue-200 mb-4">
-                Store Hours
+                Outlet Timing
               </h4>
               <p className="text-sm text-white/90 font-medium">
                 Daily: <span className="font-bold text-white">2:00 PM – 11:00 PM</span>

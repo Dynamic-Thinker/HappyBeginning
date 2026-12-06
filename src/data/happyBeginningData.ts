@@ -548,6 +548,7 @@ export const SHOP_INFO = {
   phonePrimary: '+91 90804 88727',
   phoneSecondary: '+91 89256 21118',
   phoneCall: '+919080488727',
+  phoneCallSecondary: '+918925621118',
   whatsappUrl: 'https://wa.me/919080488727?text=Hi%20Happy%20Beginning,%20I%20would%20like%20to%20order%20desserts!',
   swiggyUrl: 'https://www.swiggy.com/restaurants/chennai/mogappair/happy-beggining-1365735/dineout',
   zomatoUrl: 'https://www.zomato.com/chennai/happy-beginning-mogappair',

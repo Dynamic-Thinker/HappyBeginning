@@ -204,11 +204,11 @@ export default function AboutSection() {
                   <div className="mx-auto mt-5 h-px w-24 bg-gradient-to-r from-transparent via-[#015de4]/30 to-transparent dark:via-blue-400/30" />
                 </div>
 
-                {/* Beat 2: Age 23 Box + Mother & Son Co-Founders */}
+                {/* Beat 2: Age 22 Box + Mother & Son Co-Founders */}
                 <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-8">
                   <div className="order-last space-y-3 text-[15px] leading-[1.85] text-[#3E2F2C] dark:text-slate-200 sm:text-[16px] lg:order-first lg:col-span-8">
                     <p>
-                      At age 23, With the love and support of his mother and co-founder, Ambika, he dared to start again.
+                      At age 22, With the love and support of his mother and co-founder, Ambika, he dared to start again.
                     </p>
                     <p className="font-medium text-[#1E100D] dark:text-white">
                       Together, they built Happy Beginning in Mogappair East, Chennai.
@@ -225,7 +225,7 @@ export default function AboutSection() {
                         className="text-4xl font-black leading-none tracking-tight text-[#015de4] tabular-nums dark:text-blue-400 sm:text-5xl lg:text-6xl"
                         style={{ fontFamily: 'var(--font-heading)' }}
                       >
-                        23
+                        22
                       </span>
                       <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#604E4B] dark:text-slate-300 sm:text-xs">
                         Years Old
@@ -397,7 +397,7 @@ export default function AboutSection() {
               <a href="/menu" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#0756C9] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 hover:bg-blue-50">
                 View Our Menu <ArrowUpRight size={16} />
               </a>
-              <a href="https://www.google.com/maps/search/?api=1&query=Happy+Beginning+Mogappair+East+Chennai" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/45 bg-white/10 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/20">
+              <a href={SHOP_INFO.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/45 bg-white/10 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/20">
                 Visit Us in Mogappair East <ArrowUpRight size={16} />
               </a>
             </div>

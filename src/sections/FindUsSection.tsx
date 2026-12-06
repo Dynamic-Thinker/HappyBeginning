@@ -58,7 +58,7 @@ export default function FindUsSection() {
                   <div className="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
                     <Clock size={15} />
                   </div>
-                  <span className="text-xs font-bold text-[#1E100D] dark:text-white">Store Hours</span>
+                  <span className="text-xs font-bold text-[#1E100D] dark:text-white">Outlet Timing</span>
                 </div>
                 <p className="text-xs text-[#3E2F2C] dark:text-slate-300 font-medium">
                   Every day: <span className="font-bold text-[#015de4] dark:text-[#3b82f6]">2 PM – 11 PM</span>
@@ -79,6 +79,12 @@ export default function FindUsSection() {
                   className="text-xs font-bold text-[#015de4] hover:underline block truncate"
                 >
                   {SHOP_INFO.phonePrimary}
+                </a>
+                <a
+                  href={`tel:${SHOP_INFO.phoneCallSecondary}`}
+                  className="text-xs font-bold text-[#015de4] hover:underline block truncate"
+                >
+                  {SHOP_INFO.phoneSecondary}
                 </a>
                 <p className="text-[11px] text-[#604E4B] dark:text-slate-400 mt-0.5">Direct Counter Helpline</p>
               </div>
